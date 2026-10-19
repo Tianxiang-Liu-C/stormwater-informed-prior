@@ -86,6 +86,7 @@ Each step reads the outputs of earlier steps from `OUTPUT_ROOT`. Runtimes: Windo
 | 24 | `scripts/supplementary/plot_within_group_bubbles.py --all` | Supplementary Fig. 12 | 4 s |
 | 25 | `scripts/supplementary/make_si.py` (`--pptx` for a slide deck) | Supplementary Information in `SI_DIR` | 14 s |
 | 26 | `scripts/figures/fig1_scatter_inset.py`, `fig1_curves_panel_b.py`, `fig1_curves_panel_c.py` | Fig. 1 parts in `FIG_DIR/fig1_parts` | 4 s |
+| 27 | `scripts/figures/make_source_data.py` | Source data of Figs 1-4 (one Excel file per figure, one sheet per panel) in `OUTPUT_ROOT/source_data` | 2 s |
 
 All steps except 16 run with public data. Step 16 needs the Melbourne data (available on request) for the Melbourne
 results; without them it runs for the Netherlands only, with the same Dutch results. Steps 17, 18, 20, 23 and 25 draw
@@ -101,6 +102,7 @@ Main text
 | Fig. 2 (information groups) | `plot_information_groups_rmse.py --nse` | `part1_information_groups.py` |
 | Fig. 3 (prior combined with monitoring) | `plot_fig3_prior_then_assimilation.py --nofill --cd --ticks1 --dots --shade=inside` | `part1_prior_equivalent_events.py`, `part2_full_record.py` |
 | Fig. 4 (new regions) | `plot_fig4_transfer_events.py --two --box --plain` | `part3_transfer_events.py`, `part2_full_record.py` |
+| Source data of Figs 1-4 | `make_source_data.py` (the values plotted in each panel) | the inputs of each figure script |
 
 Supplementary Information (final numbering; `make_si.py` still writes the file names of the drafting order, listed
 in its docstring)
