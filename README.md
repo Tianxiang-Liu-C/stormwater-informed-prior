@@ -40,13 +40,14 @@ All file locations are in `config.py`. Each can be set with an environment varia
 
 | variable | default | content |
 |---|---|---|
-| `DATA_ROOT` | the authors' data folder | root of the input data (data/README.md) |
-| `NSQD_EVENTS`, `NSQD_EVENTS_ERA5` | under `DATA_ROOT/data/mechanism_variables/` | NSQD event table |
-| `NSQD_DERIVED` | `DATA_ROOT/hgb_six_pollutants_zero_history_era5_all_outputs` | NSQD site table and saved folds |
-| `NSQD_COORDS` | `DATA_ROOT/nearby_river_outputs/nsqd_site_coordinates_and_years.csv` | NSQD site coordinates |
-| `NATURAL_EARTH` | `DATA_ROOT/data/natural_earth` | map boundaries |
-| `NL_DIR` | `DATA_ROOT/australia_melbourne_validation/external_datasets/stowa_nl` | Dutch (STOWA) tables |
-| `MELB_DIR` | `DATA_ROOT/australia_melbourne_validation` | Melbourne tables (on request) |
+| `DATA_ROOT` | `./data` | the data package (data/README.md) |
+| `NSQD_EVENTS` | `DATA_ROOT/nsqd/nsqd_events.csv` | NSQD storm events |
+| `NSQD_SITE_TABLE` | `DATA_ROOT/nsqd/nsqd_site_table.csv` | NSQD sites: observed SMC and site information |
+| `NSQD_FOLDS` | `DATA_ROOT/nsqd/nsqd_folds.csv` | saved site-held-out folds |
+| `NSQD_COORDS` | `DATA_ROOT/nsqd/nsqd_site_coordinates.csv` | NSQD site coordinates |
+| `NATURAL_EARTH` | `DATA_ROOT/natural_earth` | map boundaries |
+| `NL_DIR` | `DATA_ROOT/netherlands` | Dutch (STOWA) samples and site table |
+| `MELB_DIR` | `DATA_ROOT/melbourne` | Melbourne tables (on request) |
 | `OUTPUT_ROOT` | `./outputs` | analysis outputs (CSV), in `mccarthy/`, `geo_smc/`, `part2_full_record/`, `part3_generalization/` |
 | `FIG_DIR` | `OUTPUT_ROOT/figures` | figures (PNG, PDF) |
 | `SI_DIR` | `OUTPUT_ROOT/SI` | Supplementary Information build |
@@ -159,7 +160,9 @@ Run on the authors' data with the pinned packages, this release reproduced the a
 
 ## Data
 
-See [data/README.md](data/README.md). NSQD and STOWA data are public; the Melbourne event data are available on request.
+The input tables (about 5 MB, described in [data/README.md](data/README.md)) are archived as a data package on Zenodo
+(DOI to be added); unpack it into `data/`. They are derived from public NSQD and STOWA data and public site
+information; the Melbourne event data are not public and are available from the data owners on request.
 
 ## Licence and citation
 

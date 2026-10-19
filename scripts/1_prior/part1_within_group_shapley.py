@@ -47,7 +47,7 @@ assert sum(len(v) for v in ITEMS["G1"].values()) == len(LP.CAT_NEW) and \
 def prepare():
     """Site tables per pollutant, exactly as in part1_information_groups.py."""
     K = G.thresholds()
-    src = pd.read_csv(C.SRC / "site_table.csv", dtype={C.SITE: str}, low_memory=False)
+    src = pd.read_csv(C.SITE_TABLE, dtype={C.SITE: str}, low_memory=False)
     raw = pd.read_csv(L.RAW, low_memory=False, usecols=[C.SITE, *L.COLS.values()], dtype={C.SITE: str})
     for q, c in L.COLS.items():
         raw[q] = L.parse(raw[c])

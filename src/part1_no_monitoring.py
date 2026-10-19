@@ -29,12 +29,12 @@ def external_tables(regions=("Melbourne", "Netherlands (SI)")):
     (so that the Netherlands analyses run without the Melbourne tables)."""
     ext = {}
     if "Melbourne" in regions:
-        m = pd.read_csv(MEL / "melbourne_nsqd_smc_input_table.csv")
+        m = pd.read_csv(MEL / "melbourne_site_table.csv")
         for p in ("TN", "TP", "TSS"):
             x = m[m[f"local_{p}_events"].fillna(0) >= 10]
             ext[("Melbourne", p)] = x.assign(obs=x[f"local_{p}_log_smc"])
     if "Netherlands (SI)" in regions:
-        n = pd.read_csv(NL / "nl_nsqd_smc_input_table.csv")
+        n = pd.read_csv(NL / "nl_site_table.csv")
         n = n[n.site_type.str.startswith("storm")]
         for p in C.POLS:
             x = n[n[f"local_{p}_events"].fillna(0) >= 5]

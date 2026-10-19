@@ -23,7 +23,7 @@ import pandas as pd                                              # noqa: E402
 import check_copollutant_leakage as L                            # noqa: E402
 import compute_equivalent_events as C                            # noqa: E402
 
-RAW = config.NSQD_EVENTS_ERA5
+RAW = config.NSQD_EVENTS
 KMAX, B, MIN_N, SEED = 60, 2000, 15, 20260929
 OUT = config.MCCARTHY_DIR
 

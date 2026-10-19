@@ -1,68 +1,148 @@
 # Data
 
-No data are stored in this repository. The scripts read the inputs below; their locations are set in `config.py`
-(each can be overridden with an environment variable of the same name). The default locations follow the authors'
-working layout under `DATA_ROOT`.
+The tables the code reads, in the folder layout of the archived data package (Zenodo; DOI to be added). Unpack the
+package into this folder (`DATA_ROOT`, default `./data`; locations in `config.py`, each can be overridden with an
+environment variable of the same name). The tables are the rows and columns of the authors' working tables that the
+analyses use, with the cell values unchanged; the sources of the original data are given below. Missing values are
+empty cells.
+
+```
+nsqd/nsqd_events.csv              one row per storm event (9,079 events at 594 NSQD sites)
+nsqd/nsqd_site_table.csv          one row per site and pollutant: observed SMC and site information (2,980 rows)
+nsqd/nsqd_folds.csv               saved site-held-out cross-validation folds (2,980 rows)
+nsqd/nsqd_site_coordinates.csv    one row per site (594 sites)
+netherlands/stowa_samples.csv     runoff samples at the 19 Dutch storm-sewer sites (1,050 samples)
+netherlands/nl_site_table.csv     one row per Dutch storm-sewer site (19 sites)
+natural_earth/                    map boundaries (Supplementary Fig. 1)
+melbourne/                        not included (section 3)
+```
+
+Pollutants: TSS, TN, TP (mg/L) and total Cu, Pb, Zn (µg/L). ln SMC is the natural logarithm of the site mean
+concentration in these units: the mean of the ln event mean concentrations (EMCs) of the site.
 
 ## 1. National Stormwater Quality Database (NSQD), USA
 
 Source: Pitt, R., Maestre, A. & Clary, J. *The National Stormwater Quality Database (NSQD), Version 4.02* (2018),
-<https://bmpdatabase.org/national-stormwater-quality-database> (public).
+<https://bmpdatabase.org/national-stormwater-quality-database> (public). Site information: public sources listed
+in the Methods.
 
-| config name | default path (under `DATA_ROOT`) | content |
+### nsqd_events.csv (`NSQD_EVENTS`)
+
+One row per storm event, as reported in the NSQD (column names as in the NSQD).
+
+| column | content |
+|---|---|
+| `LOCATION_Code` | NSQD site code |
+| `Start_Date` | event date (YYYY-MM-DD) |
+| `State`, `State_County`, `Jurisdiction_City` | state, county and city of the site |
+| `Lat_DD`, `Lon_DD` | site latitude and longitude (decimal degrees) |
+| `Runoff_mm` | event runoff depth (mm); used only for the volume-weighted comparison in `part1_mccarthy_threshold.py` |
+| `TSS (mg/L)`, `TN (mg/L)`, `Phosphorous Total as P (mg/L)`, `Copper Total (ug/L)`, `Lead Total After 1984 (ug/L)`, `Zinc Total (ug/L)` | EMCs; `<x` = below the detection limit x (set to x/2 in the analyses) |
+
+### nsqd_site_table.csv (`NSQD_SITE_TABLE`)
+
+One row per site and pollutant with at least one monitored event.
+
+| column | content |
+|---|---|
+| `LOCATION_Code`, `pollutant`, `State` | site, pollutant, state |
+| `target_log_monitoring_smc` | observed ln SMC (mean ln EMC of all monitored events); the analyses recompute it from `nsqd_events.csv` and keep the sites with at least the minimum number of events |
+
+The 30 site-information variables (Supplementary Table 2), in four groups. The NSQD gives no catchment boundaries, so
+the catchment variables (soil group, slope, tree canopy, traffic) are computed within a circle around the site whose
+area equals the drainage area. Tree canopy, socioeconomic and river variables are matched to the years in which the
+pollutant was monitored at the site.
+
+| group | column | content |
 |---|---|---|
-| `NSQD_EVENTS` | `data/mechanism_variables/new0526_with_all_mechanism_plus_nlcd_green_plus_catchment_hsg_slope_variables.csv` | one row per NSQD storm event with the site's attributes |
-| `NSQD_EVENTS_ERA5` | `data/mechanism_variables/new0526_..._slope_variables_with_era5_all_precip.csv` | the same events plus event runoff depth (`Runoff_mm`); read only by `part1_mccarthy_threshold.py` |
-| `NSQD_DERIVED` | `hgb_six_pollutants_zero_history_era5_all_outputs/` | `site_table.csv` (one row per site and pollutant: monitored ln SMC and the site information variables) and `<pollutant>/site_predictions.csv` (the saved site-held-out fold of every site, used by all NSQD models; columns `site`, `fold`, `events`) |
-| `NSQD_COORDS` | `nearby_river_outputs/nsqd_site_coordinates_and_years.csv` | site coordinates (`LOCATION_Code`, `nsqd_lat`, `nsqd_lon`) |
+| landscape | `Percentage_Residential`, `Percentage_Institutional`, `Percentage_Commercial`, `Percentage_Industrial`, `Percentage_Open_Space`, `Percentage_Freeway`, `Percentage_Water`, `Percentage_Unkown` | land use of the catchment (%), the eight classes reported in the NSQD (spelling as in the NSQD) |
+| landscape | `Drainage_Area_Acres` | drainage area (acres; NSQD) |
+| landscape | `hsg_runoff_score_catchment` | hydrologic soil group runoff score, catchment mean (1 = group A to 4 = group D; dual groups such as A/D counted as the second; gNATSGO) |
+| landscape | `nlcd_tree_canopy_mean_catchment` | tree canopy cover, catchment mean (%; USFS Tree Canopy Cover) |
+| landscape | `slope_mean_deg_catchment_gnatsgo` | mean slope of the catchment (degrees; gNATSGO) |
+| landscape | `log1p_aadt_len_density_catchment` | traffic density, ln(1 + annual average daily traffic × road length per catchment area) (2018 traffic volumes) |
+| socioeconomic | `tract_population_density`, `county_population_density` | population density of the census tract and county (persons per km²) |
+| socioeconomic | `tract_poverty_rate`, `county_poverty_rate` | share of persons below the poverty level (0-1) |
+| socioeconomic | `tract_mean_commute_time`, `county_mean_commute_time` | mean travel time to work (minutes) |
+| river field | `ref_river_flow_value` | ln stream flow (ft³/s) |
+| river field | `ref_river_conductance_value` | ln specific conductance (µS/cm) |
+| river field | `ref_river_do_value` | dissolved oxygen (mg/L) |
+| river field | `ref_river_ph_value` | pH |
+| river field | `ref_river_turbidity_value` | ln turbidity (NTU) |
+| river laboratory | `ref_river_tss_value`, `ref_river_TN_value`, `ref_river_TP_value` | ln TSS, ln TN (Kjeldahl-based), ln TP (mg/L) |
+| river laboratory | `ref_river_Cu_value`, `ref_river_Pb_value`, `ref_river_Zn_value` | ln total Cu, Pb, Zn (µg/L) |
 
-Columns used from the event table: `LOCATION_Code`, `Start_Date`, `State`, `State_County`, `Jurisdiction_City`,
-`Lat_DD`, `Lon_DD` and the concentrations `TSS (mg/L)`, `Phosphorous Total as P (mg/L)`, `TN (mg/L)`,
-`Copper Total (ug/L)`, `Lead Total After 1984 (ug/L)`, `Zinc Total (ug/L)` (values reported below detection as
-`<x` are set to x/2).
+Socioeconomic variables: IPUMS NHGIS (<https://www.nhgis.org>; Schroeder, J. et al. *IPUMS National Historical
+Geographic Information System: Version 20.0*, <https://doi.org/10.18128/D050.V20.0>), time-series tables of the
+1980-2000 US censuses and the 2006-2015 American Community Survey 5-year estimates for the census tract and county of
+the site. These values are a subset of NHGIS data published to meet journal requirements, as the NHGIS terms of use
+allow; cite NHGIS when using them.
+River variables: Water Quality Portal (<https://www.waterqualitydata.us>; Read, E. K. et al. *Water Resources
+Research* 53, 1735-1745 (2017)). For each indicator and each year in which the pollutant was monitored at the site,
+the median of the nearest stream station within 50 km that measured the indicator that year; these station-year
+medians are averaged over the monitoring years (at least three results in all; otherwise empty).
 
-Site information variables in `site_table.csv` (Supplementary Table 2): land-use percentages, drainage area,
-hydrologic soil group runoff score, tree canopy, catchment slope and traffic density (landscape); census-tract and
-county population density, poverty rate and commute time (socioeconomic); field and laboratory water quality at the
-nearest reference river station (river). They were compiled from the public sources listed in the Methods. The
-derived NSQD tables (event table with site information, site table, folds, coordinates) will be deposited with the
-archived release (Zenodo DOI to be added).
+### nsqd_folds.csv (`NSQD_FOLDS`)
+
+| column | content |
+|---|---|
+| `pollutant`, `site` | pollutant and NSQD site code |
+| `fold` | the saved site-held-out cross-validation fold (1-5) used by every NSQD model |
+| `events` | number of monitored events of the site for the pollutant |
+
+### nsqd_site_coordinates.csv (`NSQD_COORDS`)
+
+`LOCATION_Code`, `nsqd_lat`, `nsqd_lon` (decimal degrees): site coordinates, used for the distance to the nearest
+training site (`part3_generalization.py`).
 
 ## 2. Netherlands (STOWA stormwater quality database)
 
 Source: STOWA, *Kwaliteit afstromend hemelwater Nederland: database kwaliteit afstromend hemelwater* (2020-05),
 <https://www.stowa.nl/publicaties/kwaliteit-afstromend-hemelwater-nederland-database-kwaliteit-afstromend-hemelwater>
-(public; `STOWA_2020-05_Database_regenwater.zip`).
+(public): sheet 'Database numeriek' of `200213 DATABASE regenwater vs6_0_klein.xlsx` in
+`STOWA_2020-05_Database_regenwater.zip`.
 
-| config name | file (in `NL_DIR`) | content |
+### stowa_samples.csv (in `NL_DIR`)
+
+The runoff samples ('Type bemonsterd water' = 'Afstromend hemelwater') of the 19 storm-sewer sites, in the order of
+the STOWA sheet. The analyses form one event per site and day as the mean of the samples taken that day
+(`src/calibrate_nl_local.py`).
+
+| column | STOWA column | content |
 |---|---|---|
-| `NL_DIR` | `stowa_numeric.pkl` | the 'Database numeriek' sheet of the STOWA workbook as a pandas DataFrame; storm events are formed per location and day (`src/calibrate_nl_local.py`) |
-| `NL_DIR` | `nl_nsqd_smc_input_table.csv` | one row per Dutch location: site type, city, observed ln SMC and number of events per pollutant (`local_<p>_log_smc`, `local_<p>_events`; TN = Kjeldahl N) and the site information variables available in the Netherlands |
+| `location` | 'Plaats/gemeente' + ' \| ' + 'Locatie' | site |
+| `date` | 'Datum/tijd begin monstername' | sampling date (YYYY-MM-DD); empty where STOWA gives no date (these samples are not used) |
+| `TSS_mg_L` | 'onopgeloste bestanddelen' | suspended solids (mg/L) |
+| `TP_mg_L` | 'fosfaat totaal' | total phosphorus (mg P/L) |
+| `TN_Kjeldahl_mg_L` | 'stikstof Kjeldahl' | Kjeldahl nitrogen (mg N/L), used as TN |
+| `Cu_ug_L`, `Pb_ug_L`, `Zn_ug_L` | 'koper', 'lood', 'zink' | total Cu, Pb, Zn (µg/L) |
 
-`stowa_numeric.pkl` was made from `200213 DATABASE regenwater vs6_0_klein.xlsx` in the STOWA zip:
-`raw = pd.read_excel(xlsx, sheet_name="Database numeriek", header=None)`; row 1 holds the units and row 2 the column
-names (stripped of spaces); the data start in row 3; rows without `Plaats/gemeente` are dropped; the location is
-`loc = Plaats/gemeente + " | " + Locatie`; the table is saved with `DataFrame.to_pickle`.
-The Dutch site information table was compiled from the STOWA site descriptions (area type, location), CBS land use
-(Bestand Bodemgebruik) and neighbourhood statistics (Kerncijfers wijken en buurten: population density, share of
-households at or below 101% of the social minimum) and Rijkswaterstaat river water quality (Methods); it will be
-deposited with the archived release.
+### nl_site_table.csv (in `NL_DIR`)
 
-## 3. Melbourne, Australia
+One row per storm-sewer site.
+
+| column | content |
+|---|---|
+| `site` | site (= `location` in `stowa_samples.csv`) |
+| `city` | municipality: the local unit held out in the transfer analysis |
+| `site_type` | `storm_sewer` or `storm_sewer (road-dominated)` |
+| site-information variables | names and units as in `nsqd_site_table.csv`; available in the Netherlands: drainage area (STOWA site descriptions), population density and poverty rate (Statistics Netherlands, Kerncijfers wijken en buurten: neighbourhood for `tract_`, municipality for `county_`; poverty rate = share of households at or below 101% of the social minimum) and the river field and laboratory variables (Rijkswaterstaat); the other columns are empty |
+| `local_<p>_log_smc`, `local_<p>_events` | observed ln SMC and number of events of pollutant `<p>` at the site (TN = Kjeldahl N) |
+
+## 3. Melbourne, Australia (not included)
 
 The Melbourne event data underlying McCarthy et al. (2018) are not public; they are available from the data owners
-on reasonable request. With access, place in `MELB_DIR`:
+on reasonable request. With access, place two tables in `melbourne/` (`MELB_DIR`):
 
 | file | content |
 |---|---|
-| `melbourne_events.csv` | one row per site and storm event: `site`, `<p>_emc`, `<p>_n` for TSS, TN, TP |
-| `melbourne_nsqd_smc_input_table.csv` | one row per site: observed ln SMC and number of events per pollutant (`local_<p>_log_smc`, `local_<p>_events`) and the site information variables available in Melbourne |
+| `melbourne_events.csv` | one row per site and storm event: `site`, and for p = TSS, TN, TP: `<p>_emc` (EMC, mg/L) and `<p>_n` (number of samples in the event; events with fewer than three are not used) |
+| `melbourne_site_table.csv` | one row per site: `site`, the site-information variables available in Melbourne (names and units as in `nsqd_site_table.csv`; Australian Bureau of Statistics and Victoria's Water Measurement Information System) and `local_<p>_log_smc`, `local_<p>_events` for TSS, TN, TP |
 
 Without these files the transfer analysis (`scripts/3_transfer/part3_transfer_*.py`) runs for the Netherlands only;
 all NSQD and Netherlands steps run without them.
 
 ## 4. Natural Earth
 
-`NATURAL_EARTH` (default `DATA_ROOT/data/natural_earth/`): `ne_50m_admin_1_states_provinces_lakes.geojson` and
-`ne_110m_admin_0_countries.geojson` from <https://www.naturalearthdata.com> (public domain), for the site map
-(Supplementary Fig. 1).
+`ne_50m_admin_1_states_provinces_lakes.geojson` and `ne_110m_admin_0_countries.geojson` from
+<https://www.naturalearthdata.com> (public domain), for the site map (Supplementary Fig. 1).

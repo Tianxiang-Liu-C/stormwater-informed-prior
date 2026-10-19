@@ -32,7 +32,7 @@ W, HSEED = 20.0, 30001
 KS = np.arange(1, E.KMAX + 1)
 APPROACHES = ["Monitoring only", "No local data", "Retraining only", "Local mean", "National mean"]
 PRIORS_FILE = config.P3_DIR / "part3_transfer_priors.pkl"
-MELB_FILES = ("melbourne_events.csv", "melbourne_nsqd_smc_input_table.csv")
+MELB_FILES = ("melbourne_events.csv", "melbourne_site_table.csv")
 
 
 def regions_available():

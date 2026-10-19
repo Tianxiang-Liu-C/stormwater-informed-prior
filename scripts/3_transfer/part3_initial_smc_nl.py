@@ -46,7 +46,7 @@ def fit(X, y, w, seed):
 def main():
     K = G.thresholds()
     rng = np.random.default_rng(11)
-    src = pd.read_csv(C.SRC / "site_table.csv", dtype={C.SITE: str}, low_memory=False)
+    src = pd.read_csv(C.SITE_TABLE, dtype={C.SITE: str}, low_memory=False)
     raw = pd.read_csv(L.RAW, low_memory=False, usecols=[C.SITE, *L.COLS.values()], dtype={C.SITE: str})
     for q, c in L.COLS.items():
         raw[q] = L.parse(raw[c])
