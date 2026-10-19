@@ -64,7 +64,7 @@ Each step reads the outputs of earlier steps from `OUTPUT_ROOT`. Runtimes: Windo
 | 1 | `scripts/1_prior/part1_mccarthy_threshold.py` | `mccarthy/mccarthy_threshold_sites.csv` (minimum events per pollutant) | 9 s |
 | 2 | `scripts/1_prior/part1_geo_smc.py` | `geo_smc/part1_geo_smc.csv`, `part1_geo_smc_oof.csv` (site-held-out priors) | 16 s |
 | 3 | `scripts/1_prior/part1_information_groups.py` | `geo_smc/part1_information_groups_64.csv` | 8 min |
-| 4 | `scripts/1_prior/part1_within_group_shapley.py --jobs=N` (set `OMP_NUM_THREADS=1`) | `geo_smc/part1_within_group_shapley*.csv` | 35-65 min (8 workers; estimated from Pb, 5.5 min) |
+| 4 | `scripts/1_prior/part1_within_group_shapley.py --jobs=N` (set `OMP_NUM_THREADS=1`) | `geo_smc/part1_within_group_shapley*.csv` | 58 min (6 workers) |
 | 5 | `scripts/1_prior/part1_prior_equivalent_events.py` | `geo_smc/part1_prior_equivalent_events.csv`, `part1_monitoring_only_curves.csv` | 5 s |
 | 6 | `scripts/1_prior/part1_prior_equivalent_events_ci.py` | `geo_smc/part1_prior_equivalent_events_ci.csv` | 44 s |
 | 7 | `scripts/2_monitoring/part2_full_record.py` | `part2_full_record/part2_full_record_summary.csv`, `_curves.csv` | 5 s |
@@ -146,17 +146,16 @@ change results at the level of 1e-16 with a different number of threads.
 
 ## Reproducibility
 
-Run on the authors' data with the pinned packages, this release reproduced the authors' archived outputs:
-- steps 1-3 and 5-14: every CSV file byte for byte; step 4 was checked for one pollutant (Pb: Shapley values within
-  1e-16 of the archived run);
+Run on the data package (`data/`) with the pinned packages, this release reproduced the authors' archived outputs:
+- steps 1-14: every CSV file byte for byte, including the within-group Shapley values of step 4 (all six pollutants);
 - step 15: the Netherlands rows byte for byte (the archived files also contain a region that is no longer analysed);
 - step 16: `prior_err_abroad.csv` byte for byte; every per-seed and per-resample value in
   `transfer_five_approaches_seeds_boots.pkl` (the archived file also holds two approaches not reported in the paper);
   `fig4_transfer_events.csv` except 8 of its 81 numbers, which differ in the last digit (at most 4.4e-16) because
   the authors' scripts passed them through an intermediate CSV file that pandas does not read back exactly;
-- steps 17-26: every PNG file of Figs 1-4 and of the Supplementary Figures and every table of the Supplementary
-  Information byte for byte, with the archived output of step 4 for steps 24 and 25 (one value in
-  `si_what_sets_saving_points.csv` differs by 1.1e-16, for the same reason).
+- steps 17-27: every PNG file of Figs 1-4 and of the Supplementary Figures and every table of the Supplementary
+  Information byte for byte, and the same values in the source data (one value in `si_what_sets_saving_points.csv`
+  differs by 1.1e-16, for the same reason as in step 16).
 
 ## Data
 
