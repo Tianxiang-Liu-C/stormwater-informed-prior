@@ -1,0 +1,25 @@
+# analysis outputs, figures and the Supplementary Information build (default OUTPUT_ROOT)
+outputs/
+
+# data are not part of this repository (see data/README.md)
+data/*
+!data/README.md
+*.pkl
+*.csv
+*.xlsx
+*.zip
+*.geojson
+
+# figures and documents
+*.png
+*.pdf
+*.svg
+*.pptx
+*.docx
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
