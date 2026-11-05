@@ -1,10 +1,9 @@
 # Data
 
-The tables the code reads, in the folder layout of the archived data package (Zenodo; DOI to be added). Unpack the
-package into this folder (`DATA_ROOT`, default `./data`; locations in `config.py`, each can be overridden with an
-environment variable of the same name). The tables are the rows and columns of the authors' working tables that the
-analyses use, with the cell values unchanged; the sources of the original data are given below. Missing values are
-empty cells.
+The tables the code reads are in this folder (`DATA_ROOT`, default `./data`; locations in `config.py`, each can be
+overridden with an environment variable of the same name), except the Melbourne tables (section 3). The tables are the
+rows and columns of the authors' working tables that the analyses use, with the cell values unchanged; the sources of
+the original data are given below. Missing values are empty cells.
 
 ```
 nsqd/nsqd_events.csv              one row per storm event (9,079 events at 594 NSQD sites)

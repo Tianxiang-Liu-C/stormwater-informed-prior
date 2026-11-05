@@ -1,14 +1,14 @@
 # analysis outputs, figures and the Supplementary Information build (default OUTPUT_ROOT)
 outputs/
 
-# data are not part of this repository (see data/README.md)
-data/*
-!data/README.md
+# input data: the tables in data/ are part of this repository, except the Melbourne tables, which are not public
+# (data/README.md, section 3)
+data/melbourne/
+
+# intermediate and binary files elsewhere
 *.pkl
-*.csv
 *.xlsx
 *.zip
-*.geojson
 
 # figures and documents
 *.png

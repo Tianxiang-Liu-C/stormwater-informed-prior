@@ -1,2 +1,5 @@
 # keep LF line endings in the repository and in working copies on every platform
 * text=auto eol=lf
+# input data are stored byte for byte, without line-ending conversion
+data/** -text
+data/README.md text eol=lf

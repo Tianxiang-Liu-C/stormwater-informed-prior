@@ -2,7 +2,7 @@
 
 Every path below can be overridden with an environment variable of the same name (for example
 ``set DATA_ROOT=D:\\data\\stormwater`` or ``export OUTPUT_ROOT=/tmp/run1``). Without environment variables the
-inputs are read from the data package in ./data (data/README.md) and all outputs go to ./outputs in the repository.
+inputs are read from the tables in ./data (data/README.md) and all outputs go to ./outputs in the repository.
 
 Importing this module also puts src/ and the scripts/ folders on sys.path, so that every script can import the
 shared modules (src/) and the other analysis scripts by name. Run all scripts from the repository root:
@@ -22,7 +22,7 @@ def _path(name, default):
 
 
 # ------------------------------------------------------------------------------------------------------------ inputs
-# Root of the input data: the data package of the release (data/README.md), unpacked into ./data by default.
+# Root of the input data: the tables in ./data (data/README.md) by default.
 DATA_ROOT = _path("DATA_ROOT", REPO / "data")
 
 # NSQD: one row per storm event (concentrations, runoff depth, date, location); one row per site and pollutant with

@@ -26,7 +26,7 @@ scripts/3_transfer/       Part 3: NSQD reference errors and the new regions (pri
                           see its README)
 scripts/figures/          main figures (Figs 1-4)
 scripts/supplementary/    Supplementary figures and tables, and make_si.py (builds the Supplementary Information)
-data/README.md            the input data and where to obtain them
+data/                     input tables (NSQD, Netherlands, map boundaries); data/README.md describes every column
 ```
 
 Run every script from the repository root, e.g. `python scripts/1_prior/part1_mccarthy_threshold.py`. Each script
@@ -39,7 +39,7 @@ All file locations are in `config.py`. Each can be set with an environment varia
 
 | variable | default | content |
 |---|---|---|
-| `DATA_ROOT` | `./data` | the data package (data/README.md) |
+| `DATA_ROOT` | `./data` | the input tables (data/README.md) |
 | `NSQD_EVENTS` | `DATA_ROOT/nsqd/nsqd_events.csv` | NSQD storm events |
 | `NSQD_SITE_TABLE` | `DATA_ROOT/nsqd/nsqd_site_table.csv` | NSQD sites: observed SMC and site information |
 | `NSQD_FOLDS` | `DATA_ROOT/nsqd/nsqd_folds.csv` | saved site-held-out folds |
@@ -145,7 +145,7 @@ change results at the level of 1e-16 with a different number of threads.
 
 ## Reproducibility
 
-Run on the data package (`data/`) with the pinned packages, this release reproduced the authors' archived outputs:
+Run on the input tables in `data/` with the pinned packages, this release reproduced the authors' archived outputs:
 - steps 1-14: every CSV file byte for byte, including the within-group Shapley values of step 4 (all six pollutants);
 - step 15: the Netherlands rows byte for byte (the archived files also contain a region that is no longer analysed);
 - step 16: `prior_err_abroad.csv` byte for byte; every per-seed and per-resample value in
@@ -158,11 +158,13 @@ Run on the data package (`data/`) with the pinned packages, this release reprodu
 
 ## Data
 
-The input tables (about 5 MB, described in [data/README.md](data/README.md)) are archived as a data package on Zenodo
-(DOI to be added); unpack it into `data/`. They are derived from public NSQD and STOWA data and public site
-information; the Melbourne event data are not public and are available from the data owners on request.
+The input tables (about 5 MB) are in `data/` and described column by column in [data/README.md](data/README.md).
+They are derived from public NSQD and STOWA data and public site information; all NSQD and Netherlands analyses run
+from them as they are. The Melbourne event data are not public and are not included; they are available from the data
+owners on request (data/README.md, section 3).
 
 ## Licence and citation
 
-The code is released under the MIT License (`LICENSE`). The data package has its own terms (`data/README.md`).
+The code is released under the MIT License (`LICENSE`). The tables in `data/` are compiled from the public sources
+listed in `data/README.md`; reuse them under the terms of those sources and cite them.
 Citation: to be added at publication (Zenodo DOI).
