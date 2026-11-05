@@ -74,19 +74,19 @@ def rows_axis(ax, y, ks, title, lab, numbers=True, mondot=False):
             if "--noguide" not in sys.argv and not DOTS:
                 ax.plot([kk, kk], [yv - 0.45, yv + 0.45], color="0.82", lw=0.8, zorder=0.5)
             ax.scatter(kk, yv + YMON, s=22, color=MON, edgecolor="white", lw=0.5, zorder=4)
-            ax.text(kk + 0.25, yv + YMON, FMT.format(kk), ha="left", va="center", fontsize=5.8, color=MON_TXT)
+            ax.text(kk + 0.25, yv + YMON, FMT.format(kk), ha="left", va="center", fontsize=6.8, color=MON_TXT)
     else:
         ax.scatter(ks, y, marker="|", s=170, color=MON, lw=1.6, zorder=3)
     for kk, yv in zip(ks, y) if numbers and not mondot else ():
-        ax.text(kk, yv + 0.37, FMT.format(kk), ha="center", va="bottom", fontsize=5.9, color=MON_TXT)
+        ax.text(kk, yv + 0.37, FMT.format(kk), ha="center", va="bottom", fontsize=6.9, color=MON_TXT)
     for yv in y[:-1]:
         ax.axhline(yv - 0.5, color="0.93", lw=0.6, zorder=0)
     ax.set_xlim(-0.5, XMAX)
     ax.set_xticks(range(0, 13) if T1 else [0, 2, 4, 6, 8, 10, 12])
     ax.set_ylim(-0.6, len(P) - 0.35)
-    ax.set_yticks(y); ax.set_yticklabels(P, fontsize=7.2); ax.tick_params(axis="y", length=0)
+    ax.set_yticks(y); ax.set_yticklabels(P, fontsize=8.2); ax.tick_params(axis="y", length=0)
     ax.set_xlabel("Number of monitored events")
-    ax.set_title(title, loc="left", fontsize=7.5)
+    ax.set_title(title, loc="left", fontsize=8.5)
     ax.text(-0.14, 1.04, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")
 
 
@@ -98,7 +98,7 @@ def example_axis(ax, title, lab, target=False, ylab="Estimated / observed SMC\n(
     for v in (TLO, THI) if target else ():
         ax.axhline(v, color=TGT, ls=":", lw=1.1, zorder=2.5)
     if target and not CD:
-        ax.text(KPLOT, THI + 0.04, "width 1.0 (reference)", ha="right", va="bottom", fontsize=5.9,
+        ax.text(KPLOT, THI + 0.04, "width 1.0 (reference)", ha="right", va="bottom", fontsize=6.9,
                 color=C.TEXT2, zorder=6)
     if K0 and target:                                                  # combining panel: k = 0 is the prior
         ax.set_xlim(-0.7, KPLOT); ax.set_xticks([0, 2, 4, 6, 8, 10, 12, 14, 16])
@@ -107,12 +107,12 @@ def example_axis(ax, title, lab, target=False, ylab="Estimated / observed SMC\n(
     ax.set_ylim(0, 3.5)
     ax.set_xlabel("Number of monitored events, k")
     ax.set_ylabel(ylab)
-    ax.set_title(title, loc="left", fontsize=7.5)
+    ax.set_title(title, loc="left", fontsize=8.5)
     ax.text(-0.17, 1.04, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")
 
 
 def main():
-    plt.rcParams.update({"font.family": "Arial", "font.size": 7, "axes.linewidth": 0.6,
+    plt.rcParams.update({"font.family": "Arial", "font.size": 8, "axes.linewidth": 0.6,
                          "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                          "axes.spines.top": False, "axes.spines.right": False})
     r = pd.read_csv(G.OUT / "part1_prior_equivalent_events.csv")
@@ -124,7 +124,8 @@ def main():
     if INT:                                         # saving recomputed on whole events
         saved = need.rsub(need["Monitoring only"], axis=0).div(need["Monitoring only"], axis=0) * 100
     if CD or ED2:
-        fig = plt.figure(figsize=(7.2, 3.2))
+        FH = 3.4 if CD else 3.2     # fonts +1 pt: taller, so b's value labels stay clear of the dots in the next row
+        fig = plt.figure(figsize=(7.2, FH))
         gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1], wspace=0.28)
         ax = bx = cx = dx = None
         if CD:
@@ -152,10 +153,10 @@ def main():
             b0, b1 = np.interp(np.log(k), np.log(kf), f05), np.interp(np.log(k), np.log(kf), f95)
             ax.errorbar(k, (b0 + b1) / 2, yerr=(b1 - b0) / 2, fmt="none", ecolor=COL[lev], lw=1.6, capsize=2.5,
                         zorder=4)
-            ax.text(k + 0.25, b1 + 0.05, f"{k:.1f}", color=TXT[lev], fontsize=6.4, zorder=5)
+            ax.text(k + 0.25, b1 + 0.05, f"{k:.1f}", color=TXT[lev], fontsize=7.4, zorder=5)
         lo, hi = np.interp(np.log(kmon_ex), np.log(kf), f05), np.interp(np.log(kmon_ex), np.log(kf), f95)
         ax.plot([kmon_ex, kmon_ex], [lo, hi], color=MON, ls="--", lw=1.1, zorder=3)
-        ax.text(kmon_ex + 0.3, hi + 0.06, f"target precision\nreached at k = {kmon_ex:.1f}", fontsize=6.2,
+        ax.text(kmon_ex + 0.3, hi + 0.06, f"target precision\nreached at k = {kmon_ex:.1f}", fontsize=7.2,
                 color=MON_TXT, va="bottom")
         example_axis(ax, f"The prior expressed as monitored events, {EX}", "a")
     # ---- c: monitoring combined with the prior; k = 0 = the prior alone
@@ -188,7 +189,7 @@ def main():
         lines = [("Events needed", C.TEXT2), (FMT.format(kmon_ex), MON_TXT)] + \
                 [(f"{FMT.format(need.at[EX, APP[l]])} (−{saved.at[EX, APP[l]]:.0f}%)", TXT[l]) for l in LEVELS]
         for j, (txt, col) in enumerate(lines):
-            cx.text(0.98, 0.97 - 0.075 * j, txt, transform=cx.transAxes, ha="right", va="top", fontsize=6.3,
+            cx.text(0.98, 0.97 - 0.075 * j, txt, transform=cx.transAxes, ha="right", va="top", fontsize=7.3,
                     color=col)
         example_axis(cx, f"Monitoring combined with the prior, {EX}", "a" if CD else "c", True,
                      "Estimated / observed SMC\n(90% interval)")
@@ -196,11 +197,11 @@ def main():
         if K0 and SHADE:                            # shaded column at k = 0: the prior, before any monitoring
             cx.axvspan(-0.62, 0.55, color="0.92", lw=0, zorder=0)
         if K0 and SHADE == "inside":
-            cx.text(-0.035, 0.985, "Prior", transform=cx.get_xaxis_transform(), ha="center", va="top", fontsize=6.3,
+            cx.text(-0.035, 0.985, "Prior", transform=cx.get_xaxis_transform(), ha="center", va="top", fontsize=7.3,
                     color=C.TEXT2)
         elif K0:                                    # tick 0 = the prior: second, smaller line under the 0
             cx.annotate("(prior)", xy=(0, 0), xycoords=("data", "axes fraction"), xytext=(0, -15),
-                        textcoords="offset points", ha="center", va="top", fontsize=5.9, color=C.TEXT2)
+                        textcoords="offset points", ha="center", va="top", fontsize=6.9, color=C.TEXT2)
     # ---- b, d: all pollutants
     y = np.arange(len(P))[::-1]
     kmon = need.loc[P, "Monitoring only"].to_numpy(float)
@@ -215,10 +216,10 @@ def main():
             ym = yv + DY[lev]
             if LABELS == "two":
                 if kq[lev] < 1.0:
-                    dx.text(kq[lev] + 0.3, ym, "0", va="center", ha="left", fontsize=5.8,
+                    dx.text(kq[lev] + 0.3, ym, "0", va="center", ha="left", fontsize=6.8,
                             color=TXT[lev], bbox=dict(fc="white", ec="none", pad=0.3), zorder=5)
                 else:
-                    dx.text(kq[lev] - 0.3, ym, FMT.format(kq[lev]), va="center", ha="right", fontsize=5.8,
+                    dx.text(kq[lev] - 0.3, ym, FMT.format(kq[lev]), va="center", ha="right", fontsize=6.8,
                             color=TXT[lev], zorder=5)
             elif LABELS == "drop":
                 for xv, y0, col in ((km, yv - 0.3, MON), (kq[lev], ym, COL[lev])):
@@ -231,10 +232,10 @@ def main():
                 pass
             elif np.isfinite(kk):
                 bx.scatter(kk, yv, s=22, color=COL[lev], edgecolor="white", lw=0.5, zorder=4)
-                bx.text(kk + 0.35, yv, f"{kk:.1f}", va="center", ha="left", fontsize=5.8, color=TXT[lev])
+                bx.text(kk + 0.35, yv, f"{kk:.1f}", va="center", ha="left", fontsize=6.8, color=TXT[lev])
             else:                                                              # worth less than one event
                 bx.scatter(0.3, yv, s=20, marker="<", color=COL[lev], lw=0, zorder=4)
-                bx.text(0.6, yv, "<1", va="center", ha="left", fontsize=5.8, color=TXT[lev])
+                bx.text(0.6, yv, "<1", va="center", ha="left", fontsize=6.8, color=TXT[lev])
             if dx is None:
                 continue
             if not DOTS:
@@ -243,14 +244,14 @@ def main():
             if LABELS != "all":
                 continue
             if DOTS:                                # every value written to the right of its own dot
-                dx.text(kq + 0.25, yv, "0" if kq < 1.0 else FMT.format(kq), va="center", ha="left", fontsize=5.8,
+                dx.text(kq + 0.25, yv, "0" if kq < 1.0 else FMT.format(kq), va="center", ha="left", fontsize=6.8,
                         color=TXT[lev], zorder=5)
                 continue
             if kq < 1.0:
-                dx.text(kq + 0.3, yv, f"{kq:.0f}", va="center", ha="left", fontsize=5.8, color=TXT[lev],
+                dx.text(kq + 0.3, yv, f"{kq:.0f}", va="center", ha="left", fontsize=6.8, color=TXT[lev],
                         bbox=dict(fc="white", ec="none", pad=0.3), zorder=5)
             else:
-                dx.text(kq - 0.3, yv, FMT.format(kq), va="center", ha="right", fontsize=5.8, color=TXT[lev], zorder=5)
+                dx.text(kq - 0.3, yv, FMT.format(kq), va="center", ha="right", fontsize=6.8, color=TXT[lev], zorder=5)
     handles = [plt.Rectangle((0, 0), 1, 1, fc=C.BAND_MONITORING, ec="black", lw=0.6) if FILLS else
                Line2D([0], [0], color=MON, lw=MLW)] + \
               [Line2D([0], [0], color=COL[l], marker="o", ms=4, lw=1.3) for l in LEVELS] + \
@@ -273,13 +274,15 @@ def main():
         if not MONDOT:
             labels[1] = "Events needed, monitoring only"
     fig.legend(handles, labels,
-               loc="upper center", bbox_to_anchor=(0.5, 0.997), ncol=4 if CD else 3, frameon=False, fontsize=6.4,
+               loc="upper center", bbox_to_anchor=(0.5, 0.997), ncol=4 if CD else 3, frameon=False, fontsize=7.4,
                handlelength=1.6, columnspacing=1.6, handletextpad=0.4)
     if CD and K0:                                   # room for the '(prior)' line under tick 0; x labels kept level
         for a_ in (cx, dx):
             a_.xaxis.labelpad = 11
     if CD or ED2:
-        fig.subplots_adjust(top=0.78, bottom=0.16 if (CD and K0) else 0.14, left=0.09, right=0.985)
+        FH = fig.get_size_inches()[1]   # top and bottom margins kept at their 3.2-in absolute sizes
+        fig.subplots_adjust(top=1 - 0.704 / FH, bottom=(0.512 if (CD and K0) else 0.448) / FH, left=0.09,
+                            right=0.985)
     else:
         fig.subplots_adjust(top=0.88, bottom=0.08, left=0.09, right=0.985)
     config.FIG_DIR.mkdir(parents=True, exist_ok=True)

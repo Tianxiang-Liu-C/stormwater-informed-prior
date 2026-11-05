@@ -1,7 +1,6 @@
 # stormwater-informed-prior
 
-Code for the manuscript *Prior knowledge reduces the storm events needed to characterize urban stormwater quality*
-(working title; in preparation for *Nature Water*).
+Code for the manuscript *Prior knowledge reduces the storm events needed to characterize urban stormwater quality*.
 
 A site mean concentration (SMC) of urban stormwater needs many monitored storms because event mean concentrations
 (EMCs) vary widely between storms. The analysis treats a prediction of the SMC from site information as a **prior SMC**

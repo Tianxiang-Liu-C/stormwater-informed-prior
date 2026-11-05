@@ -41,7 +41,7 @@ def key(gs):
 
 
 def main():
-    plt.rcParams.update({"font.family": "Arial", "font.size": 7.5, "axes.spines.top": False, "axes.spines.right": False,
+    plt.rcParams.update({"font.family": "Arial", "font.size": 8.5, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.linewidth": 0.7})
     r = pd.read_csv(G.OUT / "part1_information_groups_64.csv")
     if POL:
@@ -93,7 +93,7 @@ def main():
             ax.scatter(x, row.rel, s=MS, facecolor="none", edgecolor="0.3", lw=0.45, zorder=4)
     yb = 0 if NSE else 1
     ax.axhline(yb, color="0.6", ls="--", lw=0.7, zorder=0)
-    ax.text(6.55, yb, "national\nmean", ha="right", va="bottom", fontsize=6, color="0.45")
+    ax.text(6.55, yb, "national\nmean", ha="right", va="bottom", fontsize=7, color="0.45")
     ax.set_xticks(range(7))
     ax.set_xlabel("Number of available information groups")
     ax.set_ylabel("Out-of-fold NSE" if NSE else "RMSE relative to NSQD national mean")
@@ -120,10 +120,10 @@ def main():
         bx.plot(m.index, m.values, "-o", color=COL[gname], lw=1.5, ms=3.2, mec="white", mew=0.4, zorder=3)
         bx.axhline(0, color="0.5", ls="--", lw=0.6, zorder=0)
         bx.text(0.97, 0.95, f"mean {rr.gain.mean():.2f}" if NSE else f"mean {rr.gain.mean():.0f}%",
-                transform=bx.transAxes, ha="right", va="top", fontsize=6.2, color="0.3")
-        bx.set_title(LAB[gname].replace(" co-", "\nco-"), fontsize=6.6, pad=3, linespacing=1.05)
+                transform=bx.transAxes, ha="right", va="top", fontsize=7.2, color="0.3")
+        bx.set_title(LAB[gname].replace(" co-", "\nco-"), fontsize=7.6, pad=3, linespacing=1.05)
         bx.set_xticks(range(6)); bx.set_xlim(-0.4, 5.4); bx.set_ylim(lo - pad, hi + pad)
-        bx.tick_params(labelsize=6.2, pad=1.5)
+        bx.tick_params(labelsize=7.2, pad=1.5)
         if j % 3:
             bx.set_yticklabels([])
         if j // 3 == 0:
@@ -132,11 +132,11 @@ def main():
             bx.text(-0.42, 1.12, "b", transform=bx.transAxes, fontsize=10, fontweight="bold")
         if j == 3:
             bx.set_ylabel("Gain in NSE when the group is added" if NSE else "RMSE reduction when added (%)",
-                          y=1.12, fontsize=7.2)
+                          y=1.12, fontsize=8.2)
         if j == 4:
             bx.set_xlabel("Number of groups already available")
     h1 = [plt.Rectangle((0, 0), 1, 1, color=COL[g], label=LAB[g]) for g in NAMES]
-    fig.legend(handles=h1, loc="upper center", ncol=3, frameon=False, fontsize=6.4, bbox_to_anchor=(0.5, 0.99),
+    fig.legend(handles=h1, loc="upper center", ncol=3, frameon=False, fontsize=7.4, bbox_to_anchor=(0.5, 0.99),
                handlelength=1.0, columnspacing=1.2)
     fig.subplots_adjust(left=0.08, right=0.99, top=0.82, bottom=0.14)
     tag = ("nse_" if NSE else "rmse_") + (POL or "mean")

@@ -58,15 +58,15 @@ def bars(ax, r):
             ax.errorbar(x, z.k, yerr=[[max(z.k - z.lo, 0)], [max(z.hi - z.k, 0)]], fmt="none", ecolor="0.2",
                         elinewidth=0.5, capsize=1.3, capthick=0.5, zorder=3)
             ax.text(x, max(z.hi, z.k) + 0.25, "0" if z.k == 0 else f"{z.k:.1f}", ha="center", va="bottom",
-                    fontsize=5.5, rotation=90, color=C.TEXT2)
+                    fontsize=6.5, rotation=90, color=C.TEXT2)
             top = max(top, z.hi)
-        ax.text(x0, -0.085, f"n = {n}", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=5.8,
+        ax.text(x0, -0.085, f"n = {n}", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=6.8,
                 color="0.4")
     frame(ax)
     ax.set_xticklabels([p for _, p in GROUPS])
     for t, xx in (("Netherlands (target city held out)", XS[:6].mean()),
                   ("Melbourne (target site held out)", XS[6:].mean())):
-        ax.text(xx, -0.2, t, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=6.5, color=C.TEXT2)
+        ax.text(xx, -0.2, t, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=7.5, color=C.TEXT2)
     ax.set_ylim(0, np.ceil(top * 1.18))
     ax.set_ylabel("Number of monitored events needed")
 
@@ -108,16 +108,16 @@ def bars_region(ax, r, ds, ymax, bw=0.86, step=4, gw=0.8):
             ax.errorbar(x, z.k, yerr=[[max(z.k - z.lo, 0)], [max(z.hi - z.k, 0)]], fmt="none", ecolor="0.2",
                         elinewidth=0.5, capsize=1.3, capthick=0.5, zorder=3)
             ax.text(x, max(z.hi, z.k) + 0.25, "0" if z.k == 0 else f"{z.k:.1f}", ha="center", va="bottom",
-                    fontsize=5.5, rotation=90, color=C.TEXT2)
+                    fontsize=6.5, rotation=90, color=C.TEXT2)
         ax.annotate(f"n = {int(g.sites.iloc[0])}", xy=(x0, 0), xycoords=("data", "axes fraction"), xytext=(0, -13),
-                    textcoords="offset points", ha="center", va="top", fontsize=5.8, color="0.4")
+                    textcoords="offset points", ha="center", va="top", fontsize=6.8, color="0.4")
     ax.set_xticks(range(len(ps)))
     ax.set_xticklabels(ps)
     ax.tick_params(axis="x", length=0)
     ax.set_xlim(-0.55, len(ps) - 0.45)
     ax.set_ylim(0, ymax)
     ax.yaxis.set_major_locator(MultipleLocator(step))
-    ax.set_title(f"{ds} (target {'city' if ds == 'Netherlands' else 'site'} held out)", loc="left", fontsize=7)
+    ax.set_title(f"{ds} (target {'city' if ds == 'Netherlands' else 'site'} held out)", loc="left", fontsize=8)
 
 
 def summary(ax, r, part=None):
@@ -135,7 +135,7 @@ def summary(ax, r, part=None):
     names = ["United\nStates\n(Fig. 3)", "New region,\nno local\ndata", "New region,\nretrained\nlocally"]
     ax.axhline(0, color="0.3", lw=0.5, zorder=1)
     if part != "top":
-        ax.text(-0.45, 1.5, "Monitoring only", fontsize=5.6, color="0.4", ha="left", va="bottom")
+        ax.text(-0.45, 1.5, "Monitoring only", fontsize=6.6, color="0.4", ha="left", va="bottom")
     box = "--box" in sys.argv
     if box:                                                 # box = quartiles, whiskers 1.5 IQR; every case drawn
         tint = {"0.6": "0.9", STY[A[1]][0]: "#C9DDEF", STY[A[2]][0]: "#EBCFDF"}
@@ -155,13 +155,13 @@ def summary(ax, r, part=None):
             ax.plot(i + off[j], v[idx], mk, ms=4.0 if mk != "s" else 3.5, color=pcol, mec="white", mew=0.4,
                     zorder=3)
             if "--label" in sys.argv and (v[idx] < 0 or v[idx] > 99.9):      # name only the extreme cases
-                ax.text(i + off[j] - 0.08, v[idx], names_pt[i][idx], fontsize=5.6, va="center", ha="right",
+                ax.text(i + off[j] - 0.08, v[idx], names_pt[i][idx], fontsize=6.6, va="center", ha="right",
                         color="0.25" if col == "0.6" else col)
         med = np.median(v)
         if not box:
             ax.plot([i - 0.3, i + 0.3], [med, med], color="0.1", lw=1.2, zorder=4, solid_capstyle="butt")
         if part != "top":
-            ax.text(i + 0.33, med, f"{med:.0f}%", fontsize=6.3, va="center", ha="left", color="0.1")
+            ax.text(i + 0.33, med, f"{med:.0f}%", fontsize=7.3, va="center", ha="left", color="0.1")
     ax.set_xlim(-0.5, 2.75)
     if part == "top":                                       # broken axis: upper strip with the 100% cases
         ax.set_ylim(92, 106)
@@ -170,13 +170,13 @@ def summary(ax, r, part=None):
         ax.spines["bottom"].set_visible(False)
         return
     ax.set_xticks(range(3))
-    ax.set_xticklabels(names, fontsize=5.9)
+    ax.set_xticklabels(names, fontsize=6.9)
     ax.tick_params(axis="x", length=0)
     ax.set_ylim(-18, 50) if part == "bottom" else ax.set_ylim(-20, 108)
     ax.set_ylabel("Share of monitored events saved (%)")
     if "--polcol" in sys.argv:                              # pollutant colours, legend in the empty upper middle
         ph = [plt.Line2D([0], [0], ls="", marker="o", color=c, ms=4) for c in PCOL.values()]
-        ax.legend(ph, list(PCOL), loc="upper center", ncol=3, frameon=False, fontsize=5.8, handletextpad=0.2,
+        ax.legend(ph, list(PCOL), loc="upper center", ncol=3, frameon=False, fontsize=6.8, handletextpad=0.2,
                   columnspacing=0.8, borderaxespad=0.2, bbox_to_anchor=(0.5, 0.97))
 
 
@@ -206,32 +206,32 @@ def summary_dots(ax, r):
     for m, c in zip(meds, cols):
         ax.plot(m, ymed, "D", ms=4.2, color=c, mec="0.15", mew=0.5, zorder=4)
     for i, (m, c) in enumerate(zip(meds, cols)):                 # median values in a column on the right
-        ax.text(62 + 15 * i, ymed, f"{m:.0f}%", fontsize=6.2, va="center", ha="center", color=c,
+        ax.text(62 + 15 * i, ymed, f"{m:.0f}%", fontsize=7.2, va="center", ha="center", color=c,
                 fontweight="bold")
     ax.set_yticks([yy for *_, yy in rows] + [ymed])
-    ax.set_yticklabels([p for _, p, _ in rows] + ["Median"], fontsize=6.5)
+    ax.set_yticklabels([p for _, p, _ in rows] + ["Median"], fontsize=7.5)
     ax.tick_params(axis="y", length=0)
     for reg in POLS:
         ym = np.mean([yy for d, _, yy in rows if d == reg])
         ax.text(-0.2, ym, reg, transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center",
-                fontsize=6.3, color=C.TEXT2)
+                fontsize=7.3, color=C.TEXT2)
     ax.set_ylim(ymed + 0.8, -1.4)
     ax.set_xlim(-25, 108)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xlabel("Share of monitored events saved (%)")
-    ax.text(1.5, -0.95, "Monitoring only", fontsize=5.6, color="0.4", ha="left", va="center")
+    ax.text(1.5, -0.95, "Monitoring only", fontsize=6.6, color="0.4", ha="left", va="center")
     ax.spines["left"].set_visible(False)
 
 
 def main():
-    plt.rcParams.update({"font.family": "Arial", "font.size": 7, "axes.linewidth": 0.5, "xtick.major.width": 0.5,
+    plt.rcParams.update({"font.family": "Arial", "font.size": 8, "axes.linewidth": 0.5, "xtick.major.width": 0.5,
                          "ytick.major.width": 0.5, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
                          "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
     r = pd.read_csv(OUT / "fig4_transfer_events.csv")
     h = [plt.Rectangle((0, 0), 1, 1, facecolor=STY[a][0], edgecolor=STY[a][1], lw=0.5) for a in A]
     lab = [LAB[a] for a in A]
     if "--two" in sys.argv:                                # two rows: a Netherlands; b Melbourne + c summary
-        fig = plt.figure(figsize=(183 * MM, 112 * MM))
+        fig = plt.figure(figsize=(183 * MM, 120 * MM))
         gs = fig.add_gridspec(2, 2, height_ratios=[0.9, 1], width_ratios=[1, 1], hspace=0.42, wspace=0.28)
         ax = fig.add_subplot(gs[0, :])
         bx = fig.add_subplot(gs[1, 0])
@@ -258,9 +258,9 @@ def main():
             cx = fig.add_subplot(gs[1, 1])
             (summary_dots if dots else summary)(cx, r)
             title_ax = cx
-        title_ax.set_title("Share saved, by pollutant" if dots else "Summary", loc="left", fontsize=7)
-        for x_, t, dx in ((ax, "a", -0.07), (bx, "b", -0.15), (title_ax, "c", -0.3 if dots else -0.17)):
-            x_.text(dx, 1.06 if x_ is not title_ax or not brk else 1.3, t, transform=x_.transAxes, fontsize=8,
+        title_ax.set_title("Share saved, by pollutant" if dots else "Summary", loc="left", fontsize=8)
+        for x_, t, dx in ((ax, "a", -0.075), (bx, "b", -0.171), (title_ax, "c", -0.3 if dots else -0.2)):
+            x_.text(dx, 1.06 if x_ is not title_ax or not brk else 1.3, t, transform=x_.transAxes, fontsize=9,
                     fontweight="bold")
         if dots:
             mk = [plt.Line2D([0], [0], ls="", marker="o", color="0.62", ms=3.8),
@@ -276,9 +276,9 @@ def main():
         if not plain:
             h = [x for pair in zip(h, mk) for x in pair]    # row 1: bars; row 2: region markers
             lab = [x for pair in zip(lab, ml) for x in pair]
-        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=6.2, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=7.2, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.4, handletextpad=0.4, columnspacing=1.6)
-        fig.subplots_adjust(top=0.91 if plain else 0.885, bottom=0.11, left=0.075, right=0.99)
+        fig.subplots_adjust(top=0.908 if plain else 0.885, bottom=0.103, left=0.075, right=0.99)
         out = config.FIG_DIR / ("fig4_transfer_events" if plain else
                      "fig4_transfer_two_rows" + ("_box" if "--box" in sys.argv else "")
                      + ("_label" if "--label" in sys.argv else "") + ("_polcol" if "--polcol" in sys.argv else "")
@@ -295,13 +295,13 @@ def main():
         plt.setp(bx.get_yticklabels(), visible=False)
         ax.set_ylabel("Number of monitored events needed")
         summary(cx, r)
-        cx.set_title("Summary", loc="left", fontsize=7)
+        cx.set_title("Summary", loc="left", fontsize=8)
         for x_, t, dx in ((ax, "a", -0.13), (bx, "b", -0.1), (cx, "c", -0.36)):
-            x_.text(dx, 1.06, t, transform=x_.transAxes, fontsize=8, fontweight="bold")
+            x_.text(dx, 1.06, t, transform=x_.transAxes, fontsize=9, fontweight="bold")
         h += [plt.Line2D([0], [0], ls="", marker="^", color="0.45", ms=3.6),
               plt.Line2D([0], [0], ls="", marker="s", color="0.45", ms=3.2)]
         lab += ["Netherlands (c)", "Melbourne (c)"]
-        fig.legend(h, lab, loc="upper center", ncol=5, frameon=False, fontsize=6.2, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(h, lab, loc="upper center", ncol=5, frameon=False, fontsize=7.2, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.4, handletextpad=0.4, columnspacing=1.0)
         fig.subplots_adjust(top=0.84, bottom=0.2, left=0.065, right=0.995)
         out = config.FIG_DIR / "fig4_transfer_abc"
@@ -313,18 +313,18 @@ def main():
         bars(bx, r)
         bx.set_ylabel("Number of monitored events needed")
         for x_, t, dx in ((ax, "a", -0.27), (bx, "b", -0.09)):
-            x_.text(dx, 1.03, t, transform=x_.transAxes, fontsize=8, fontweight="bold")
+            x_.text(dx, 1.03, t, transform=x_.transAxes, fontsize=9, fontweight="bold")
         h += [plt.Line2D([0], [0], ls="", marker="^", color="0.45", ms=3.6),
               plt.Line2D([0], [0], ls="", marker="s", color="0.45", ms=3.2)]
         lab += ["Netherlands (a)", "Melbourne (a)"]
-        fig.legend(h, lab, loc="upper center", ncol=5, frameon=False, fontsize=6.2, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(h, lab, loc="upper center", ncol=5, frameon=False, fontsize=7.2, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.4, handletextpad=0.4, columnspacing=1.0)
         fig.subplots_adjust(top=0.87, bottom=0.22, left=0.075, right=0.995)
         out = config.FIG_DIR / "fig4_transfer_summary_events"
     elif SINGLE:
         fig, bx = plt.subplots(figsize=(183 * MM, 72 * MM))
         bars(bx, r)
-        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=6.3, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=7.3, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.5, handletextpad=0.5, columnspacing=1.2)
         fig.subplots_adjust(top=0.87, bottom=0.2, left=0.07, right=0.995)
         out = config.FIG_DIR / "fig4_transfer_events_single"
@@ -336,11 +336,11 @@ def main():
         priors(ax, iv)
         bars(bx, r)
         for x_, t in ((ax, "a"), (bx, "b")):
-            x_.text(-0.065, 1.03, t, transform=x_.transAxes, fontsize=8, fontweight="bold")
+            x_.text(-0.065, 1.03, t, transform=x_.transAxes, fontsize=9, fontweight="bold")
         h += [plt.Rectangle((0, 0), 1, 1, facecolor="0.9", edgecolor="none"),
               plt.Line2D([0], [0], color=C.TARGET_LINE, ls=":", lw=0.8)]
         lab += ["Same prior in the United States (a)", "Target interval, width 1.0 (a)"]
-        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=6.3, bbox_to_anchor=(0.5, 1.0),
+        fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, fontsize=7.3, bbox_to_anchor=(0.5, 1.0),
                    handlelength=1.5, handletextpad=0.5, columnspacing=1.2)
         fig.subplots_adjust(top=0.9, bottom=0.115, left=0.085, right=0.995)
         out = config.FIG_DIR / "fig4_transfer_prior_events"
