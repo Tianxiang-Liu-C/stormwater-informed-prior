@@ -164,4 +164,5 @@ information; the Melbourne event data are not public and are available from the 
 
 ## Licence and citation
 
-To be added at publication (Zenodo DOI).
+The code is released under the MIT License (`LICENSE`). The data package has its own terms (`data/README.md`).
+Citation: to be added at publication (Zenodo DOI).
