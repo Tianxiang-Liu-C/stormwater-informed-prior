@@ -15,6 +15,7 @@ import pandas as pd                                              # noqa: E402
 
 import part2_full_record as P2                                   # noqa: E402
 import part3_events_by_method as E                               # noqa: E402
+import precision as PR                                           # noqa: E402
 
 C, L, G = P2.C, P2.L, P2.G
 SIG2 = (np.arcsinh(0.5) / 1.6449) ** 2
@@ -22,8 +23,8 @@ MULT = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 4.0)
 
 
 def width(err):
-    q = np.quantile(err.reshape(-1, err.shape[2]), [0.05, 0.95], axis=0)
-    return np.exp(q[1]) - np.exp(q[0])
+    """spread per k of the pooled estimates (precision.spread)"""
+    return PR.spread(err.reshape(-1, err.shape[2]), axis=0)
 
 
 def k_with_prior(dev, e0, P0, R, ks):

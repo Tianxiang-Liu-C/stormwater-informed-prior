@@ -1,0 +1,461 @@
+site,cluster,pollutant,value,small
+Um1 Umeå Ind. 1,Umeå,TSS,173.35394601813462,0
+Um1 Umeå Ind. 1,Umeå,TSS,148.00695331372205,0
+Um1 Umeå Ind. 1,Umeå,TSS,267.6090708313289,0
+Um2 Umeå Ind. 2,Umeå,TSS,669.8842566727338,0
+Um2 Umeå Ind. 2,Umeå,TSS,99.84550765519722,0
+Um2 Umeå Ind. 2,Umeå,TSS,147.04532875264047,0
+Um3 Umeå PL,Umeå,TSS,115.03616552529598,0
+Um3 Umeå PL,Umeå,TSS,35.14144537996546,0
+Um3 Umeå PL,Umeå,TSS,492.6393642305408,0
+Os2 A Östersund,Östersund,TSS,79.0,0
+Os2 A Östersund,Östersund,TSS,41.0,0
+Os2 A Östersund,Östersund,TSS,18.0,0
+Os2 A Östersund,Östersund,TSS,68.0,0
+Os2 A Östersund,Östersund,TSS,112.0,0
+Os2 A Östersund,Östersund,TSS,50.0,0
+Os4 B Östersund,Östersund,TSS,101.0,0
+Os4 B Östersund,Östersund,TSS,12.0,0
+Os4 B Östersund,Östersund,TSS,28.0,0
+Os4 B Östersund,Östersund,TSS,72.8,0
+Os4 B Östersund,Östersund,TSS,91.0,0
+Os4 B Östersund,Östersund,TSS,42.0,0
+Os1 C Östersund,Östersund,TSS,75.0,0
+Os1 C Östersund,Östersund,TSS,48.0,0
+Os1 C Östersund,Östersund,TSS,131.0,0
+Os1 C Östersund,Östersund,TSS,303.0,0
+Os1 C Östersund,Östersund,TSS,75.0,0
+Os3 D Östersund,Östersund,TSS,84.0,0
+Os3 D Östersund,Östersund,TSS,60.0,0
+Os3 D Östersund,Östersund,TSS,29.0,0
+Os3 D Östersund,Östersund,TSS,36.0,0
+Os3 D Östersund,Östersund,TSS,80.0,0
+Os3 D Östersund,Östersund,TSS,54.3,0
+Va1 Växjo Wetland,Växjö,TSS,555.0,0
+Va1 Växjo Wetland,Växjö,TSS,169.5,0
+Va1 Växjo Wetland,Växjö,TSS,52.58333333,0
+Va1 Växjo Wetland,Växjö,TSS,180.0,0
+Va1 Växjo Wetland,Växjö,TSS,270.0,0
+Va1 Växjo Wetland,Växjö,TSS,270.0,0
+Va1 Växjo Wetland,Växjö,TSS,38.0,0
+Va1 Växjo Wetland,Växjö,TSS,63.0,0
+Va1 Växjo Wetland,Växjö,TSS,58.4,0
+Va1 Växjo Wetland,Växjö,TSS,87.0,0
+Va1 Växjo Wetland,Växjö,TSS,578.875,0
+Ma Malmö,Malmö,TSS,160.0,0
+Ma Malmö,Malmö,TSS,41.0,0
+Ma Malmö,Malmö,TSS,22.0,0
+Ma Malmö,Malmö,TSS,39.0,0
+Ma Malmö,Malmö,TSS,42.0,0
+Ma Malmö,Malmö,TSS,370.0,0
+Ma Malmö,Malmö,TSS,86.0,0
+Ma Malmö,Malmö,TSS,130.0,0
+Ma Malmö,Malmö,TSS,86.0,0
+Ma Malmö,Malmö,TSS,140.0,0
+Ma Malmö,Malmö,TSS,97.0,0
+Ma Malmö,Malmö,TSS,260.0,0
+Ma Malmö,Malmö,TSS,30.0,0
+Ma Malmö,Malmö,TSS,52.0,0
+Ma Malmö,Malmö,TSS,6.9,0
+Lu Luleå SH road,Luleå,TSS,104.0,0
+Lu Luleå SH road,Luleå,TSS,120.0,0
+Lu Luleå SH road,Luleå,TSS,101.0,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,24.0,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,35.75,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,66.9,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,79.4,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,317.5,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,210.0,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,180.0,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,870.0,0
+Su2 Sundsvall Bridge,Sundsvall,TSS,1100.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,9.8,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,100.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,140.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,190.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,560.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,380.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,280.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,110.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,32.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,22.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,48.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,52.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,40.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,TSS,180.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,350.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,410.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,75.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,180.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,1300.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,2000.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,930.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,TSS,35.0,0
+Va2 Växjö Biofilter,Växjö,TSS,120.0,0
+Va2 Växjö Biofilter,Växjö,TSS,210.0,0
+Va2 Växjö Biofilter,Växjö,TSS,13.0,0
+Va2 Växjö Biofilter,Växjö,TSS,3.2,0
+Va2 Växjö Biofilter,Växjö,TSS,8.0,0
+Va2 Växjö Biofilter,Växjö,TSS,22.0,0
+Va2 Växjö Biofilter,Växjö,TSS,28.0,0
+Va2 Växjö Biofilter,Växjö,TSS,12.0,0
+Va2 Växjö Biofilter,Växjö,TSS,84.0,0
+Va2 Växjö Biofilter,Växjö,TSS,240.0,0
+Va2 Växjö Biofilter,Växjö,TSS,71.0,0
+Va2 Växjö Biofilter,Växjö,TSS,220.0,0
+St Stockholm,Stockholm,TSS,160.0,0
+St Stockholm,Stockholm,TSS,120.0,0
+St Stockholm,Stockholm,TSS,18.0,0
+St Stockholm,Stockholm,TSS,184.0,0
+St Stockholm,Stockholm,TSS,30.0,0
+St Stockholm,Stockholm,TSS,370.0,0
+St Stockholm,Stockholm,TSS,110.0,0
+St Stockholm,Stockholm,TSS,95.0,0
+Um1 Umeå Ind. 1,Umeå,Cu,65.38496281717863,0
+Um1 Umeå Ind. 1,Umeå,Cu,30.35388492247008,0
+Um1 Umeå Ind. 1,Umeå,Cu,48.58009992518861,0
+Um2 Umeå Ind. 2,Umeå,Cu,109.93113431975056,0
+Um2 Umeå Ind. 2,Umeå,Cu,29.32732667694629,0
+Um2 Umeå Ind. 2,Umeå,Cu,46.41055103443953,0
+Um3 Umeå PL,Umeå,Cu,34.542335562987745,0
+Um3 Umeå PL,Umeå,Cu,10.67168847150259,0
+Um3 Umeå PL,Umeå,Cu,54.27881313131314,0
+Os2 A Östersund,Östersund,Cu,15.057644432578716,0
+Os2 A Östersund,Östersund,Cu,13.379363638550563,0
+Os2 A Östersund,Östersund,Cu,3.717802891228896,0
+Os2 A Östersund,Östersund,Cu,12.539822150190831,0
+Os2 A Östersund,Östersund,Cu,11.75046809233474,0
+Os2 A Östersund,Östersund,Cu,19.044386950331365,0
+Os4 B Östersund,Östersund,Cu,12.334770518915867,0
+Os4 B Östersund,Östersund,Cu,5.6167709169940006,0
+Os4 B Östersund,Östersund,Cu,5.886047240326286,0
+Os4 B Östersund,Östersund,Cu,11.77312229177761,0
+Os4 B Östersund,Östersund,Cu,10.79749347832258,0
+Os4 B Östersund,Östersund,Cu,12.360455518706113,0
+Os1 C Östersund,Östersund,Cu,29.099145404174912,0
+Os1 C Östersund,Östersund,Cu,45.760619425881856,0
+Os1 C Östersund,Östersund,Cu,60.828542550205306,0
+Os1 C Östersund,Östersund,Cu,74.48011920480708,0
+Os1 C Östersund,Östersund,Cu,35.40979093900963,0
+Os3 D Östersund,Östersund,Cu,20.849586433108545,0
+Os3 D Östersund,Östersund,Cu,33.47634597926101,0
+Os3 D Östersund,Östersund,Cu,11.410802000420386,0
+Os3 D Östersund,Östersund,Cu,24.95202760180783,0
+Os3 D Östersund,Östersund,Cu,71.2111418447583,0
+Os3 D Östersund,Östersund,Cu,26.885733647044106,0
+Va1 Växjo Wetland,Växjö,Cu,99.16666667,0
+Va1 Växjo Wetland,Växjö,Cu,41.0,0
+Va1 Växjo Wetland,Växjö,Cu,14.33333333,0
+Va1 Växjo Wetland,Växjö,Cu,37.0,0
+Va1 Växjo Wetland,Växjö,Cu,48.0,0
+Va1 Växjo Wetland,Växjö,Cu,56.0,0
+Va1 Växjo Wetland,Växjö,Cu,12.8,0
+Va1 Växjo Wetland,Växjö,Cu,20.0,0
+Va1 Växjo Wetland,Växjö,Cu,17.6,0
+Va1 Växjo Wetland,Växjö,Cu,25.0,0
+Va1 Växjo Wetland,Växjö,Cu,130.375,0
+Ma Malmö,Malmö,Cu,33.2,0
+Ma Malmö,Malmö,Cu,22.3,0
+Ma Malmö,Malmö,Cu,12.4,0
+Ma Malmö,Malmö,Cu,18.7,0
+Ma Malmö,Malmö,Cu,24.6,0
+Ma Malmö,Malmö,Cu,114.0,0
+Ma Malmö,Malmö,Cu,32.2,0
+Ma Malmö,Malmö,Cu,57.6,0
+Ma Malmö,Malmö,Cu,34.7,0
+Ma Malmö,Malmö,Cu,43.5,0
+Ma Malmö,Malmö,Cu,37.2,0
+Ma Malmö,Malmö,Cu,75.3,0
+Ma Malmö,Malmö,Cu,21.5,0
+Ma Malmö,Malmö,Cu,31.6,0
+Ma Malmö,Malmö,Cu,7.71,0
+Lu Luleå SH road,Luleå,Cu,22.0,0
+Lu Luleå SH road,Luleå,Cu,5.6,0
+Lu Luleå SH road,Luleå,Cu,10.0,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,14.4333333333333,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,17.725,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,39.02,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,31.76,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,49.2416666666667,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,40.4,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,39.1,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,135.0,0
+Su2 Sundsvall Bridge,Sundsvall,Cu,183.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,50.4,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,59.3,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,56.3,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,69.2,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,48.5,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,83.8,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,65.6,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,82.2,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,76.7,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,26.4,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,31.5,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,44.7,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,47.8,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,49.1,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Cu,54.9,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,47.4,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,23.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,60.7,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,62.1,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,79.8,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,157.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,202.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,78.4,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,157.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Cu,137.0,0
+Va2 Växjö Biofilter,Växjö,Cu,30.6,0
+Va2 Växjö Biofilter,Växjö,Cu,37.7,0
+Va2 Växjö Biofilter,Växjö,Cu,43.4,0
+Va2 Växjö Biofilter,Växjö,Cu,9.91,0
+Va2 Växjö Biofilter,Växjö,Cu,12.7,0
+Va2 Växjö Biofilter,Växjö,Cu,6.75,0
+Va2 Växjö Biofilter,Växjö,Cu,26.8,0
+Va2 Växjö Biofilter,Växjö,Cu,11.6,0
+Va2 Växjö Biofilter,Växjö,Cu,8.42,0
+Va2 Växjö Biofilter,Växjö,Cu,22.4,0
+Va2 Växjö Biofilter,Växjö,Cu,49.7,0
+Va2 Växjö Biofilter,Växjö,Cu,14.6,0
+Va2 Växjö Biofilter,Växjö,Cu,31.1,0
+St Stockholm,Stockholm,Cu,37.8,0
+St Stockholm,Stockholm,Cu,31.2,0
+St Stockholm,Stockholm,Cu,8.56,0
+St Stockholm,Stockholm,Cu,31.7,0
+St Stockholm,Stockholm,Cu,25.1,0
+St Stockholm,Stockholm,Cu,61.2,0
+St Stockholm,Stockholm,Cu,136.0,0
+St Stockholm,Stockholm,Cu,19.2,0
+Um1 Umeå Ind. 1,Umeå,Pb,7.251080642440431,0
+Um1 Umeå Ind. 1,Umeå,Pb,7.376811922053435,0
+Um1 Umeå Ind. 1,Umeå,Pb,14.764800005092964,0
+Um2 Umeå Ind. 2,Umeå,Pb,23.29930606493412,0
+Um2 Umeå Ind. 2,Umeå,Pb,5.440494676601023,0
+Um2 Umeå Ind. 2,Umeå,Pb,11.19750076212756,0
+Um3 Umeå PL,Umeå,Pb,3.729582470669428,0
+Um3 Umeå PL,Umeå,Pb,1.818325852763385,0
+Um3 Umeå PL,Umeå,Pb,13.250706060606063,0
+Os2 A Östersund,Östersund,Pb,4.20837203263538,0
+Os2 A Östersund,Östersund,Pb,2.3669054607125903,0
+Os2 A Östersund,Östersund,Pb,1.0143136880547112,0
+Os2 A Östersund,Östersund,Pb,2.5554979401718243,0
+Os2 A Östersund,Östersund,Pb,3.381517991382156,0
+Os2 A Östersund,Östersund,Pb,4.175775558784076,0
+Os4 B Östersund,Östersund,Pb,4.817051834862363,0
+Os4 B Östersund,Östersund,Pb,0.95,0
+Os4 B Östersund,Östersund,Pb,2.1142577963578373,0
+Os4 B Östersund,Östersund,Pb,2.7910465206055104,0
+Os4 B Östersund,Östersund,Pb,3.202538099321354,0
+Os4 B Östersund,Östersund,Pb,2.304693161887592,0
+Os1 C Östersund,Östersund,Pb,9.318319223904348,0
+Os1 C Östersund,Östersund,Pb,4.45300877853831,0
+Os1 C Östersund,Östersund,Pb,11.888154235120226,0
+Os1 C Östersund,Östersund,Pb,9.438543494687725,0
+Os1 C Östersund,Östersund,Pb,5.264588783243204,0
+Os3 D Östersund,Östersund,Pb,3.5066361756224635,0
+Os3 D Östersund,Östersund,Pb,2.0399871157532328,0
+Os3 D Östersund,Östersund,Pb,1.4731008737268878,0
+Os3 D Östersund,Östersund,Pb,1.3829410062238667,0
+Os3 D Östersund,Östersund,Pb,8.843644432178158,0
+Os3 D Östersund,Östersund,Pb,2.5,0
+Va1 Växjo Wetland,Växjö,Pb,41.66666667,0
+Va1 Växjo Wetland,Växjö,Pb,13.4,0
+Va1 Växjo Wetland,Växjö,Pb,4.73333333,0
+Va1 Växjo Wetland,Växjö,Pb,11.0,0
+Va1 Växjo Wetland,Växjö,Pb,22.0,0
+Va1 Växjo Wetland,Växjö,Pb,27.0,0
+Va1 Växjo Wetland,Växjö,Pb,4.1,0
+Va1 Växjo Wetland,Växjö,Pb,3.3,0
+Va1 Växjo Wetland,Växjö,Pb,4.42,0
+Va1 Växjo Wetland,Växjö,Pb,5.91666667,0
+Va1 Växjo Wetland,Växjö,Pb,46.45,0
+Ma Malmö,Malmö,Pb,11.1,0
+Ma Malmö,Malmö,Pb,3.92,0
+Ma Malmö,Malmö,Pb,2.68,0
+Ma Malmö,Malmö,Pb,3.87,0
+Ma Malmö,Malmö,Pb,4.9,0
+Ma Malmö,Malmö,Pb,57.1,0
+Ma Malmö,Malmö,Pb,11.7,0
+Ma Malmö,Malmö,Pb,15.0,0
+Ma Malmö,Malmö,Pb,9.1,0
+Ma Malmö,Malmö,Pb,16.5,0
+Ma Malmö,Malmö,Pb,10.5,0
+Ma Malmö,Malmö,Pb,24.5,0
+Ma Malmö,Malmö,Pb,3.27,0
+Ma Malmö,Malmö,Pb,14.1,0
+Ma Malmö,Malmö,Pb,1.24,0
+Lu Luleå SH road,Luleå,Pb,10.0,0
+Lu Luleå SH road,Luleå,Pb,2.6,0
+Lu Luleå SH road,Luleå,Pb,3.9,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,0.924666666666667,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,1.71633333333333,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,3.875,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,4.486,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,8.4975,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,6.86,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,9.15,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,28.6,0
+Su2 Sundsvall Bridge,Sundsvall,Pb,36.8,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,3.03,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,6.48,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,6.37,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,6.93,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,5.55,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,14.9,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,11.3,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,12.5,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,5.45,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,3.16,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,1.86,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,4.47,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,5.07,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,4.94,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Pb,7.98,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,14.6,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,7.51,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,19.9,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,14.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,40.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,45.5,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,67.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,37.2,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,66.6,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Pb,44.1,0
+Va2 Växjö Biofilter,Växjö,Pb,7.34,0
+Va2 Växjö Biofilter,Växjö,Pb,8.16,0
+Va2 Växjö Biofilter,Växjö,Pb,6.61,0
+Va2 Växjö Biofilter,Växjö,Pb,0.542,0
+Va2 Växjö Biofilter,Växjö,Pb,2.3,0
+Va2 Växjö Biofilter,Växjö,Pb,0.513,0
+Va2 Växjö Biofilter,Växjö,Pb,2.21,0
+Va2 Växjö Biofilter,Växjö,Pb,1.9,0
+Va2 Växjö Biofilter,Växjö,Pb,0.853,0
+Va2 Växjö Biofilter,Växjö,Pb,5.0,0
+Va2 Växjö Biofilter,Växjö,Pb,18.7,0
+Va2 Växjö Biofilter,Växjö,Pb,3.23,0
+Va2 Växjö Biofilter,Växjö,Pb,10.9,0
+St Stockholm,Stockholm,Pb,6.12,0
+St Stockholm,Stockholm,Pb,4.02,0
+St Stockholm,Stockholm,Pb,0.822,0
+St Stockholm,Stockholm,Pb,4.5,0
+St Stockholm,Stockholm,Pb,1.69,0
+St Stockholm,Stockholm,Pb,10.1,0
+St Stockholm,Stockholm,Pb,5.61,0
+St Stockholm,Stockholm,Pb,3.46,0
+Um1 Umeå Ind. 1,Umeå,Zn,333.75183875729255,0
+Um1 Umeå Ind. 1,Umeå,Zn,194.2913736344485,0
+Um1 Umeå Ind. 1,Umeå,Zn,270.2830327456475,0
+Um2 Umeå Ind. 2,Umeå,Zn,384.09096409969897,0
+Um2 Umeå Ind. 2,Umeå,Zn,82.14952122342773,0
+Um2 Umeå Ind. 2,Umeå,Zn,138.91863828885613,0
+Um3 Umeå PL,Umeå,Zn,203.16662950575997,0
+Um3 Umeå PL,Umeå,Zn,54.27776230569948,0
+Um3 Umeå PL,Umeå,Zn,301.45463458110527,0
+Os2 A Östersund,Östersund,Zn,132.3266662445486,0
+Os2 A Östersund,Östersund,Zn,156.14923042846365,0
+Os2 A Östersund,Östersund,Zn,39.96189657957733,0
+Os2 A Östersund,Östersund,Zn,112.66932884464887,0
+Os2 A Östersund,Östersund,Zn,93.09284448708232,0
+Os2 A Östersund,Östersund,Zn,141.7344820522292,0
+Os4 B Östersund,Östersund,Zn,124.0673806814951,0
+Os4 B Östersund,Östersund,Zn,91.59747464036217,0
+Os4 B Östersund,Östersund,Zn,85.28365243410093,0
+Os4 B Östersund,Östersund,Zn,133.3434497837766,0
+Os4 B Östersund,Östersund,Zn,136.13029704588814,0
+Os4 B Östersund,Östersund,Zn,133.7377999985125,0
+Os1 C Östersund,Östersund,Zn,284.89773807076,0
+Os1 C Östersund,Östersund,Zn,616.7630471128014,0
+Os1 C Östersund,Östersund,Zn,500.65692721367566,0
+Os1 C Östersund,Östersund,Zn,1082.6211987269323,0
+Os1 C Östersund,Östersund,Zn,387.2533180476518,0
+Os3 D Östersund,Östersund,Zn,81.73370517558435,0
+Os3 D Östersund,Östersund,Zn,94.15861488316926,0
+Os3 D Östersund,Östersund,Zn,47.986841149937405,0
+Os3 D Östersund,Östersund,Zn,45.52032650188256,0
+Os3 D Östersund,Östersund,Zn,969.9334483297712,0
+Os3 D Östersund,Östersund,Zn,82.88645903049196,0
+Va1 Växjo Wetland,Växjö,Zn,703.33333333,0
+Va1 Växjo Wetland,Växjö,Zn,275.0,0
+Va1 Växjo Wetland,Växjö,Zn,106.16666667,0
+Va1 Växjo Wetland,Växjö,Zn,280.0,0
+Va1 Växjo Wetland,Växjö,Zn,360.0,0
+Va1 Växjo Wetland,Växjö,Zn,490.0,0
+Va1 Växjo Wetland,Växjö,Zn,124.5,0
+Va1 Växjo Wetland,Växjö,Zn,250.0,0
+Va1 Växjo Wetland,Växjö,Zn,176.0,0
+Va1 Växjo Wetland,Växjö,Zn,169.66666667,0
+Va1 Växjo Wetland,Växjö,Zn,882.5,0
+Ma Malmö,Malmö,Zn,190.0,0
+Ma Malmö,Malmö,Zn,81.3,0
+Ma Malmö,Malmö,Zn,57.4,0
+Ma Malmö,Malmö,Zn,96.3,0
+Ma Malmö,Malmö,Zn,133.0,0
+Ma Malmö,Malmö,Zn,792.0,0
+Ma Malmö,Malmö,Zn,183.0,0
+Ma Malmö,Malmö,Zn,262.0,0
+Ma Malmö,Malmö,Zn,195.0,0
+Ma Malmö,Malmö,Zn,253.0,0
+Ma Malmö,Malmö,Zn,169.0,0
+Ma Malmö,Malmö,Zn,416.0,0
+Ma Malmö,Malmö,Zn,76.9,0
+Ma Malmö,Malmö,Zn,135.0,0
+Ma Malmö,Malmö,Zn,37.3,0
+Lu Luleå SH road,Luleå,Zn,97.0,0
+Lu Luleå SH road,Luleå,Zn,21.0,0
+Lu Luleå SH road,Luleå,Zn,37.0,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,198.333333333333,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,180.416666666667,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,265.6,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,282.4,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,349.666666666667,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,423.0,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,422.0,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,1570.0,0
+Su2 Sundsvall Bridge,Sundsvall,Zn,1310.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,167.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,187.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,165.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,182.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,134.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,403.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,281.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,264.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,244.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,113.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,108.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,116.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,128.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,146.0,0
+Su1 Sundsvall 1200 Ecovault,Sundsvall,Zn,207.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,314.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,195.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,341.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,291.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,578.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,748.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,1020.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,460.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,847.0,0
+Su3 Sundsvall 1400 Ecovault,Sundsvall,Zn,706.0,0
+Va2 Växjö Biofilter,Växjö,Zn,166.0,0
+Va2 Växjö Biofilter,Växjö,Zn,204.0,0
+Va2 Växjö Biofilter,Växjö,Zn,250.0,0
+Va2 Växjö Biofilter,Växjö,Zn,76.0,0
+Va2 Växjö Biofilter,Växjö,Zn,151.0,0
+Va2 Växjö Biofilter,Växjö,Zn,38.0,0
+Va2 Växjö Biofilter,Växjö,Zn,160.0,0
+Va2 Växjö Biofilter,Växjö,Zn,89.5,0
+Va2 Växjö Biofilter,Växjö,Zn,63.8,0
+Va2 Växjö Biofilter,Växjö,Zn,199.0,0
+Va2 Växjö Biofilter,Växjö,Zn,365.0,0
+Va2 Växjö Biofilter,Växjö,Zn,90.3,0
+Va2 Växjö Biofilter,Växjö,Zn,206.0,0
+St Stockholm,Stockholm,Zn,136.0,0
+St Stockholm,Stockholm,Zn,114.0,0
+St Stockholm,Stockholm,Zn,30.3,0
+St Stockholm,Stockholm,Zn,135.0,0
+St Stockholm,Stockholm,Zn,58.9,0
+St Stockholm,Stockholm,Zn,268.0,0
+St Stockholm,Stockholm,Zn,302.0,0
+St Stockholm,Stockholm,Zn,81.1,0

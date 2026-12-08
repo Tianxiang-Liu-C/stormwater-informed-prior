@@ -1,12 +1,12 @@
 """Fig. 4 (transfer to new regions), Nature double column (183 mm).
 Paper version: --two --box --plain -> <FIG_DIR>/fig4_transfer_events.png/.pdf
-  a, b  Monitored events needed to reach the target precision in the Netherlands (target city held out; a) and
-        Melbourne (target site held out; b): monitoring only, the US prior (site information without co-pollutants)
+  a, b  Monitored events needed to reach the target precision in the Netherlands (a) and Melbourne (b), each site
+        held out in turn: monitoring only, the US prior (site information without co-pollutants)
         with no local data, and the prior retrained with the other local sites.
   c     Share of monitored events saved: the same prior within the United States (Fig. 3; part2_full_record_summary.csv)
         and in the new regions without and with local retraining (box plots).
-Numbers: <OUTPUT_ROOT>/part3_generalization/fig4_transfer_events.csv (20-seed means, 95% intervals from 500
-unit-cluster bootstrap resamples), written by the transfer analysis (scripts/3_transfer/README.md).
+Numbers: <OUTPUT_ROOT>/part3_generalization/fig4_transfer_events.csv (events needed, 95% intervals from 500
+cluster bootstrap resamples of cities or sites), written by the transfer analysis (scripts/3_transfer/README.md).
 Other layouts (drafts): default (a priors / b bars; needs fig4_prior_intervals.csv), --abc, --summary, --single."""
 import sys
 from pathlib import Path
@@ -27,7 +27,7 @@ OUT = config.P3_DIR
 A = ["Monitoring only", "Site information, no local data", "Site information, retrained with other local sites"]
 STY = {A[0]: ("white", "0.2"), A[1]: (C.TR_NONE_MODEL, "0.25"), A[2]: (C.ADAPTED, "0.25")}
 LAB = {A[0]: "Monitoring only", A[1]: "Site information (no co-pollutants), no local data",
-       A[2]: "Site information, retrained with other local sites"}
+       A[2]: "Site information (no co-pollutants), retrained with other local sites"}
 PRI = {"No local data": A[1], "Retrained": A[2]}
 POLS = {"Netherlands": ("TSS", "TN", "TP", "Cu", "Pb", "Zn"), "Melbourne": ("TSS", "TN", "TP")}
 MM = 1 / 25.4
@@ -64,7 +64,7 @@ def bars(ax, r):
                 color="0.4")
     frame(ax)
     ax.set_xticklabels([p for _, p in GROUPS])
-    for t, xx in (("Netherlands (target city held out)", XS[:6].mean()),
+    for t, xx in (("Netherlands (target site held out)", XS[:6].mean()),
                   ("Melbourne (target site held out)", XS[6:].mean())):
         ax.text(xx, -0.2, t, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=7.5, color=C.TEXT2)
     ax.set_ylim(0, np.ceil(top * 1.18))
@@ -117,7 +117,7 @@ def bars_region(ax, r, ds, ymax, bw=0.86, step=4, gw=0.8):
     ax.set_xlim(-0.55, len(ps) - 0.45)
     ax.set_ylim(0, ymax)
     ax.yaxis.set_major_locator(MultipleLocator(step))
-    ax.set_title(f"{ds} (target {'city' if ds == 'Netherlands' else 'site'} held out)", loc="left", fontsize=8)
+    ax.set_title(f"{ds} (target site held out)", loc="left", fontsize=8)
 
 
 def summary(ax, r, part=None):
@@ -133,9 +133,8 @@ def summary(ax, r, part=None):
     for a in A[1:]:
         cols.append((None, (100 * (k[A[0]] - k[a]) / k[A[0]]).to_numpy(), STY[a][0], k.index.get_level_values(0)))
     names = ["United\nStates\n(Fig. 3)", "New region,\nno local\ndata", "New region,\nretrained\nlocally"]
-    ax.axhline(0, color="0.3", lw=0.5, zorder=1)
-    if part != "top":
-        ax.text(-0.45, 1.5, "Monitoring only", fontsize=6.6, color="0.4", ha="left", va="bottom")
+    ax.axhline(0, color="0.55", ls=(0, (3, 2)), lw=0.7, zorder=1)   # 0 = no events saved (monitoring only); grey
+    # dashed and unlabelled, as in Supplementary Fig. 7c (the y axis already measures the saving against monitoring only)
     box = "--box" in sys.argv
     if box:                                                 # box = quartiles, whiskers 1.5 IQR; every case drawn
         tint = {"0.6": "0.9", STY[A[1]][0]: "#C9DDEF", STY[A[2]][0]: "#EBCFDF"}
@@ -162,6 +161,9 @@ def summary(ax, r, part=None):
             ax.plot([i - 0.3, i + 0.3], [med, med], color="0.1", lw=1.2, zorder=4, solid_capstyle="butt")
         if part != "top":
             ax.text(i + 0.33, med, f"{med:.0f}%", fontsize=7.3, va="center", ha="left", color="0.1")
+    allv = np.concatenate([np.asarray(c[1], float) for c in cols])
+    lo = min(-18.0, float(np.floor(allv.min())) - 4)        # every case drawn: no clipping at either end
+    hi = max(50.0, 10 * float(np.ceil((allv[allv < 92].max() + 5) / 10)))   # break above the largest share < 92%
     ax.set_xlim(-0.5, 2.75)
     if part == "top":                                       # broken axis: upper strip with the 100% cases
         ax.set_ylim(92, 106)
@@ -172,7 +174,7 @@ def summary(ax, r, part=None):
     ax.set_xticks(range(3))
     ax.set_xticklabels(names, fontsize=6.9)
     ax.tick_params(axis="x", length=0)
-    ax.set_ylim(-18, 50) if part == "bottom" else ax.set_ylim(-20, 108)
+    ax.set_ylim(lo, hi) if part == "bottom" else ax.set_ylim(lo - 2, 108)
     ax.set_ylabel("Share of monitored events saved (%)")
     if "--polcol" in sys.argv:                              # pollutant colours, legend in the empty upper middle
         ph = [plt.Line2D([0], [0], ls="", marker="o", color=c, ms=4) for c in PCOL.values()]

@@ -1,16 +1,16 @@
 """Supplementary Fig. 7 (file name Fig_S18_..., the numbering before the final SI order): storm events needed in the
 new regions with monitoring only and four priors (Fig. 4 shows three of these five approaches).
 
-a, b  Netherlands (target city held out) and Melbourne (target site held out): events needed with
+a, b  Netherlands and Melbourne (each site held out in turn): events needed with
       monitoring only; without other local sites: the NSQD national mean (prior 1) and prior 2 (site information without
       co-pollutants); with other local sites: prior 2 retrained on the NSQD and the other local sites, and the mean SMC of
-      the other local sites. Bars, means over 20 resamplings of events (seeds 777-796); error bars, 95% intervals from 500
-      unit-cluster resamplings (cities or sites), as in Fig. 4.
+      the other local sites. Bars, events needed; error bars, 95% intervals from 500 cluster resamplings (cities or
+      sites), as in Fig. 4.
 c     Share of the monitored events saved relative to monitoring only for each prior; points, region-pollutant
       combinations; bars and numbers, medians.
 
 Inputs (<OUTPUT_ROOT>/part3_generalization, written by the transfer analysis, scripts/3_transfer/README.md):
-transfer_five_approaches_seeds_boots.pkl (per-seed events needed and paired bootstrap draws, seeds 777-796) and
+transfer_five_approaches_seeds_boots.pkl (events needed and the paired bootstrap resamples) and
 fig4_transfer_events.csv; the three approaches shared with Fig. 4 must reproduce fig4_transfer_events.csv exactly
 (checked below). Outputs: transfer_five_approaches.csv (Supplementary Table 4), <FIG_DIR>/<NAME>.png/.pdf, copied to
 <SI_DIR>.
@@ -113,7 +113,7 @@ for i, a in enumerate(pri):
     cx.text(i, 104, f"{med:.0f}%", ha="center", va="bottom", fontsize=6.2, color="0.1")
 cx.axhline(0, color="0.55", ls=(0, (3, 2)), lw=0.7, zorder=1)
 cx.set_xlim(-0.6, len(pri) - 0.4)
-cx.set_ylim(-20, 112)
+cx.set_ylim(min(-20.0, float(np.floor(t[t.approach.isin(pri)].share.min())) - 4), 112)   # every case drawn
 cx.set_xticks(range(len(pri)))
 cx.set_xticklabels(["Prior 1", "Prior 2", "Prior 2\nretrained", "Local\nmean"], fontsize=6.0)
 cx.tick_params(axis="x", length=0)

@@ -10,6 +10,7 @@ full-record mean ln EMC:
                     US model
   Local mean        unweighted mean ln SMC of the n units' sites (n >= 1)
 su2 = NSQD 'Background (monitored)' P0; tau2 = C * (NSQD 'Background (new state)' P0 - su2), C = 4 for the Netherlands
+(both over all NSQD sites with at least the minimum number of events: P0_ref_threshold_sites of p0_reference_nsqd.csv)
 (another continent). R = pooled within-site variance of ln EMC of all other units.
 Crossover = first n from which the local mean is at least as accurate as the better of the two US-based priors.
 Error = RMSE of ln SMC over target sites (subsets averaged within a site); 95% interval from resampling target units.
@@ -42,7 +43,7 @@ def subsets(units, n, rng):
 
 def main():
     rng = np.random.default_rng(SEED)
-    p0ref = pd.read_csv(E.OUT / "p0_reference_nsqd.csv").set_index(["pollutant", "prior"]).P0_ref
+    p0ref = pd.read_csv(E.OUT / "p0_reference_nsqd.csv").set_index(["pollutant", "prior"]).P0_ref_threshold_sites
     evs = E.event_tables(tuple(FILES))
     rows, summ = [], []
     for ds, f in FILES.items():

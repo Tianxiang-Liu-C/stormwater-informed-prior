@@ -29,6 +29,7 @@ import compute_equivalent_events as C                            # noqa: E402
 import check_copollutant_leakage as L                            # noqa: E402
 import part1_geo_smc as G                                        # noqa: E402
 import part2_full_record as T                                    # noqa: E402
+import precision as PR                                           # noqa: E402
 
 PRIOR = "National mean" if "--national" in sys.argv else "Background"   # prior used for every pollutant
 TAG = "_national" if PRIOR == "National mean" else ""
@@ -135,19 +136,20 @@ def main():
             lr = (est[a] - ref[:, None, None]).reshape(-1, T.KMAX)
             q = np.exp(np.quantile(lr, [0.05, 0.5, 0.95], axis=0))
             width = q[2] - q[0]
-            kint, kfrac = T.first_k(width)
+            sp = PR.spread(lr, axis=0)
+            kint, kfrac = T.first_k(sp)
             if a != "Monitoring only":
-                q0 = np.exp(np.quantile(ev[PRIOR].to_numpy(float) - ref, [0.05, 0.95]))
-                if q0[1] - q0[0] < 1.0:
+                if PR.spread(ev[PRIOR].to_numpy(float) - ref) < PR.TARGET:
                     kint, kfrac = 0, 0.0
                 cov = (np.abs(est[a] - ref[:, None, None]) <= 1.645 * np.sqrt(pvar[a])[:, None, :]).reshape(-1, T.KMAX).mean(0)
             else:
                 cov = np.full(T.KMAX, np.nan)
             rmse = np.sqrt(np.mean(lr ** 2, axis=0))
             curves.append(pd.DataFrame({"pollutant": p, "scenario": a, "k": ks, "q05": q[0], "q50": q[1], "q95": q[2],
-                                        "width": width, "rmse": rmse, "coverage90": cov}))
+                                        "width": width, "factor": np.exp(sp), "rmse": rmse, "coverage90": cov}))
             rows.append(dict(pollutant=p, scenario=a, sites=N, k_needed=kint, k_needed_interp=kfrac,
-                             width_k3=width[2], width_k10=width[9], rmse_k3=rmse[2], coverage_k3=cov[2]))
+                             width_k3=width[2], width_k10=width[9], factor_k3=float(np.exp(sp[2])),
+                             factor_k10=float(np.exp(sp[9])), rmse_k3=rmse[2], coverage_k3=cov[2]))
         print(p, "done", flush=True)
     r = pd.DataFrame(rows)
     mon = r[r.scenario.eq("Monitoring only")].set_index("pollutant").k_needed_interp

@@ -2,14 +2,16 @@
 other local sites'); step 16a of the release (README).
 
 Sites: the Dutch storm-sewer sites and the Melbourne sites with at least the NSQD minimum number of events of the
-pollutant (part1_mccarthy_threshold.py); local unit = Dutch city or Melbourne site. For each region and pollutant:
+pollutant (part1_mccarthy_threshold.py). Each site is held out in turn as the target; the other local sites are all
+other sites of the region. For each region and pollutant:
   prior 1                  NSQD national mean: mean ln SMC of the NSQD sites
-  prior 2, no local data   gradient boosting on all NSQD sites with the site-information variables also available
-                           in the region, NSQD site weights 1 / (tau2 + R / n) (equation (3))
+  prior 2, no local data   gradient boosting on all NSQD sites with the 16 site-information variables also available
+                           in the region (part3_transfer.REGIONAL_VARIABLES), NSQD site weights 1 / (tau2 + R / n)
   prior 2, retrained       the same model refitted on the NSQD sites together with the other local sites, whose
-                           weights are multiplied by W = 20; refitted for every hold-out set of one local unit (the
-                           target) and of two (the target and the other local unit whose error enters P0)
-The mean of other local sites needs no fit (part3_transfer.local_mean).
+                           weights are multiplied by W = 20; refitted for every hold-out set of one site (the target)
+                           and of two (the target and the other local site whose error enters P0)
+The mean of other local sites needs no fit (part3_transfer.local_mean). The bootstrap cluster of every site (Dutch
+city, Melbourne site) is stored for the 95% intervals (part3_transfer_events.py).
 Inputs: NSQD tables, the regional site tables (part1_no_monitoring.external_tables), the event thresholds
 (<OUTPUT_ROOT>/mccarthy). Check: prior 2 without local data at the Dutch sites equals 'Model: Context' of
 part3_initial_smc_nl_city_sites.csv (step 14).
@@ -61,8 +63,11 @@ def main():
             wu = 1 / (tau2 + R / n)
             x = ext[(EXT_KEY[ds], p)].copy()
             x = x[x[f"local_{p}_events"].fillna(0) >= K[p]].reset_index(drop=True)
-            unit = (x.city if ds == "Netherlands" else x.site).to_numpy().astype(object)
+            unit = x.site.to_numpy().astype(object)
+            cluster = (x.city if ds == "Netherlands" else x.site).to_numpy().astype(object)
+            assert len(set(unit)) == len(unit)
             fb = [c for c in G.FEAT if c in x.columns and x[c].notna().any()]
+            assert fb == T.REGIONAL_VARIABLES, (ds, p, fb)
             obs = x.obs.to_numpy(float)
             wn = 1 / (tau2 + R / x[f"local_{p}_events"].to_numpy(float))
             Xall, Xn = d[fb].to_numpy(float), x[fb].astype(float).to_numpy()
@@ -77,9 +82,9 @@ def main():
                     tr = ~np.isin(unit, H)
                     m = T.hfit(np.vstack([Xall, Xn[tr]]), np.r_[y, obs[tr]], np.r_[wu, T.W * wn[tr]])
                     fits[frozenset(H)] = m.predict(Xn)
-            out[(ds, p)] = dict(site=x.site.to_numpy().astype(object), unit=unit, obs=obs, us=us, nat=float(y.mean()),
-                                retrained=fits, variables=fb)
-            print(f"{ds} {p}: {len(x)} sites, {len(units)} units, {len(fits)} retrained fits, "
+            out[(ds, p)] = dict(site=x.site.to_numpy().astype(object), unit=unit, cluster=cluster, obs=obs, us=us,
+                                nat=float(y.mean()), retrained=fits, variables=fb)
+            print(f"{ds} {p}: {len(x)} sites, {len(set(cluster))} clusters, {len(fits)} retrained fits, "
                   f"{time.time() - t0:.0f} s", flush=True)
     T.PRIORS_FILE.write_bytes(pickle.dumps(out))
     print("saved", T.PRIORS_FILE)

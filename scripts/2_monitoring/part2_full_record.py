@@ -32,6 +32,7 @@ import pandas as pd                                              # noqa: E402
 import compute_equivalent_events as C                            # noqa: E402
 import check_copollutant_leakage as L                            # noqa: E402
 import part1_geo_smc as G                                        # noqa: E402
+import precision as PR                                           # noqa: E402
 
 KMAX, B, SEED, MIN_EVENTS = 30, 1000, 20261002, 20
 OUT = config.P2_DIR
@@ -41,14 +42,15 @@ APPROACHES = ["Monitoring only", *PRIORS]
 
 
 def first_k(width):
+    """width = spread per k (precision.spread); first k below the target, with the log-k interpolated value."""
     ks = np.arange(1, len(width) + 1)
-    ok = np.flatnonzero(width < 1.0)
+    ok = np.flatnonzero(width < PR.TARGET)
     if not len(ok):
         return np.inf, np.inf
     j = ok[0]
     if j == 0:
         return 1, 1.0
-    frac = np.exp(np.interp(1.0, [width[j], width[j - 1]], [np.log(ks[j]), np.log(ks[j - 1])]))
+    frac = np.exp(np.interp(PR.TARGET, [width[j], width[j - 1]], [np.log(ks[j]), np.log(ks[j - 1])]))
     return int(ks[j]), float(frac)
 
 
@@ -88,12 +90,14 @@ def main():
             lr = (est[a] - ref[:, None, None]).reshape(-1, KMAX)
             q = np.exp(np.quantile(lr, [0.05, 0.5, 0.95], axis=0))
             width = q[2] - q[0]
-            kint, kfrac = first_k(width)
-            w0 = np.nan
+            sp = PR.spread(lr, axis=0)
+            kint, kfrac = first_k(sp)
+            w0 = s0 = np.nan
             if a in PRIORS:                      # k = 0: the prior alone
                 q0 = np.exp(np.quantile(ev[PRIORS[a]].to_numpy(float) - ref, [0.05, 0.95]))
                 w0 = q0[1] - q0[0]
-                if w0 < 1.0:
+                s0 = PR.spread(ev[PRIORS[a]].to_numpy(float) - ref)
+                if s0 < PR.TARGET:
                     kint, kfrac = 0, 0.0
             if a == "Monitoring only":
                 cov = np.full(KMAX, np.nan)
@@ -102,12 +106,15 @@ def main():
                 ok = np.abs(est[a] - ref[:, None, None]) <= 1.645 * np.sqrt(Pk)[:, None, :]
                 cov = ok.reshape(-1, KMAX).mean(axis=0)
             curves.append(pd.DataFrame({"pollutant": p, "approach": a, "k": ks, "q05": q[0], "q50": q[1], "q95": q[2],
-                                        "width": width, "coverage90": cov}))
+                                        "width": width, "factor": np.exp(sp), "coverage90": cov}))
             rows.append(dict(pollutant=p, approach=a, sites=len(ev), R=R,
                              P0=float(np.mean(P0[a])) if a in P0 else np.nan,
                              k0=float(np.mean(Ri / P0[a])) if a in P0 else np.nan,
                              k_needed=kint, k_needed_interp=kfrac, width_k0=w0, width_k3=width[2],
-                             coverage_k3=cov[2], coverage_k10=cov[9]))
+                             factor_k0=float(np.exp(s0)), factor_k1=float(np.exp(sp[0])), factor_k3=float(np.exp(sp[2])),
+                             coverage_k3=cov[2], coverage_k10=cov[9],
+                             coverage_k0=float(np.mean(np.abs(ev[PRIORS[a]].to_numpy(float) - ref) <= 1.645 * np.sqrt(P0[a])))
+                             if a in PRIORS else np.nan))       # the prior alone (Supplementary Table 11, k = 0)
         print(p, "done", flush=True)
     r = pd.DataFrame(rows)
     mon = r[r.approach.eq("Monitoring only")].set_index("pollutant").k_needed_interp

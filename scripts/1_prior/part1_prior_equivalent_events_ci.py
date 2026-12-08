@@ -1,9 +1,17 @@
 """Site-bootstrap 95% intervals for the equivalent events of each prior (full-record benchmark, as
-part1_prior_equivalent_events.py). Per site, B_DRAW draws of k events (k = 1..KMAX, with replacement) give the
-monitoring-only errors; the prior error is ln(prediction / full-record SMC). In each of NBOOT replicates the sites are
-resampled with replacement, both widths (90% interval of the ratio) are recomputed from the resampled sites only, and
-k_eq (and the monitoring-only k to width 1.0) is re-derived with the same log-k interpolation.
-Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (Supplementary Table 3)."""
+part1_prior_equivalent_events.py).
+
+Worth quoted in the paper (Methods, equation (5); columns k_eq_mse, lo_mse, hi_mse on the rows of the three priors):
+k_eq_mse = rbar / mse in closed form. In each of NBOOT_MSE replicates the evaluation sites are resampled with
+replacement (the same resampled sites for the three priors) and rbar and mse are recomputed from them; no events are
+resampled. These replicates use their own random generator (SEED_MSE), so the columns below do not depend on them.
+
+Comparison (columns k_eq, lo, hi, share_below_1): per site, B_DRAW draws of k events (k = 1..KMAX, with replacement)
+give the monitoring-only errors; the prior error is ln(prediction / full-record SMC). In each of NBOOT replicates the
+sites are resampled with replacement, the F90 (precision.spread) of monitoring only and of each prior is recomputed
+from the resampled sites only, and k_eq (k_eq_factor of part1_prior_equivalent_events.py; for monitoring only, the
+events to the target precision) is re-derived with the same log-k interpolation.
+Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (Supplementary Fig. 6 and Table 3)."""
 import sys
 from pathlib import Path
 
@@ -16,20 +24,21 @@ import pandas as pd                                              # noqa: E402
 import compute_equivalent_events as C                            # noqa: E402
 import check_copollutant_leakage as L                            # noqa: E402
 import part1_geo_smc as G                                        # noqa: E402
-from part1_prior_equivalent_events import k_eq, LEVELS, MIN_EVENTS   # noqa: E402
+import precision as PR                                           # noqa: E402
+from part1_prior_equivalent_events import k_eq, k_eq_mse, LEVELS, MIN_EVENTS   # noqa: E402
 
-KMAX, B_DRAW, NBOOT, SEED = 30, 200, 500, 7
+KMAX, B_DRAW, NBOOT, SEED = 30, 1000, 500, 7
+NBOOT_MSE, CHUNK_MSE, SEED_MSE = 200000, 20000, 20261128   # closed-form worth: site resamples (drawn in chunks) and their own generator
 
 
 def widths(errs):
-    """errs: sites x draws x k (ln error) -> width per k of the pooled ratio."""
-    e = np.exp(errs.reshape(-1, errs.shape[-1]))
-    q = np.quantile(e, [0.05, 0.95], axis=0)
-    return q[1] - q[0]
+    """errs: sites x draws x k (ln error) -> spread per k of the pooled estimates (precision.spread)."""
+    return PR.spread(errs.reshape(-1, errs.shape[-1]), axis=0)
 
 
 def main():
     rng = np.random.default_rng(SEED)
+    rng_mse = np.random.default_rng(SEED_MSE)       # separate stream: the draws of rng are unchanged
     oof = pd.read_csv(G.OUT / "part1_geo_smc_oof.csv", dtype={"site": str})
     raw = pd.read_csv(L.RAW, low_memory=False, usecols=[C.SITE, *L.COLS.values()], dtype={C.SITE: str})
     rows = []
@@ -39,17 +48,28 @@ def main():
         t = oof[oof.pollutant.eq(p) & oof.n_events.ge(MIN_EVENTS)].reset_index(drop=True)
         n = len(t)
         err = np.empty((n, B_DRAW, KMAX))
+        var_n = np.empty(n)                         # within-site variance of ln EMC (divisor n), for k_eq_mse
         for i, s in enumerate(t.site):
             v = lc.get_group(s).to_numpy(float)
             err[i] = np.cumsum(v[rng.integers(0, len(v), (B_DRAW, KMAX))], axis=1) / np.arange(1, KMAX + 1) - v.mean()
+            var_n[i] = v.var()
         lr = {lev: (t[lev] - t.obs).to_numpy(float) for lev in LEVELS}
+        kbs = {lev: [] for lev in LEVELS}           # closed-form worth: the same resampled sites for the three priors
+        for _ in range(NBOOT_MSE // CHUNK_MSE):
+            bi = rng_mse.integers(0, n, (CHUNK_MSE, n))
+            for lev in LEVELS:
+                kbs[lev].append(var_n[bi].mean(axis=1) / (lr[lev][bi] ** 2).mean(axis=1))
+        mse_ci = {}
+        for lev in LEVELS:
+            kb = np.concatenate(kbs[lev])
+            mse_ci[lev] = dict(k_eq_mse=k_eq_mse(var_n, lr[lev]), lo_mse=np.quantile(kb, 0.025),
+                               hi_mse=np.quantile(kb, 0.975))
 
         def stats(idx):
             wm = widths(err[idx])
-            out = {"Monitoring only": k_eq(wm, 1.0)}
+            out = {"Monitoring only": k_eq(wm, PR.TARGET)}
             for lev in LEVELS:
-                q = np.quantile(np.exp(lr[lev][idx]), [0.05, 0.95])
-                out[lev] = k_eq(wm, q[1] - q[0])
+                out[lev] = k_eq(wm, PR.spread(lr[lev][idx]))
             return out
 
         point = stats(np.arange(n))
@@ -60,7 +80,8 @@ def main():
             rows.append(dict(pollutant=p, method=m, sites=n, k_eq=point[m],
                              lo=np.nanquantile(b, 0.025) if b.notna().any() else np.nan,
                              hi=np.nanquantile(b, 0.975) if b.notna().any() else np.nan,
-                             share_below_1=below1))
+                             share_below_1=below1,
+                             **mse_ci.get(m, dict(k_eq_mse=np.nan, lo_mse=np.nan, hi_mse=np.nan))))
         print(p, n, "sites done", flush=True)
     r = pd.DataFrame(rows)
     r.to_csv(G.OUT / "part1_prior_equivalent_events_ci.csv", index=False)
@@ -69,6 +90,11 @@ def main():
                        (f" ({100 * z.share_below_1:.0f}% <1)" if z.share_below_1 > 0 else ""), axis=1)
     print(r.pivot(index="method", columns="pollutant", values="txt").loc[["Monitoring only", *LEVELS],
                                                                          list(C.POLS)].to_string())
+    r["txt"] = r.apply(lambda z: f"{z.k_eq_mse:.1f} [{z.lo_mse:.1f}, {z.hi_mse:.1f}]", axis=1)
+    print()
+    print("worth in monitored events, closed form (k_eq_mse; Methods, equation (5)), 95% interval from",
+          NBOOT_MSE, "site resamples")
+    print(r.pivot(index="method", columns="pollutant", values="txt").loc[LEVELS, list(C.POLS)].to_string())
 
 
 if __name__ == "__main__":

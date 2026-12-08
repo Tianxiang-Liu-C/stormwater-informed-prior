@@ -22,6 +22,7 @@ import pandas as pd                                              # noqa: E402
 
 import check_copollutant_leakage as L                            # noqa: E402
 import compute_equivalent_events as C                            # noqa: E402
+import precision as PR                                           # noqa: E402
 
 RAW = config.NSQD_EVENTS
 KMAX, B, MIN_N, SEED = 60, 2000, 15, 20260929
@@ -36,9 +37,9 @@ def first_k(emc, vol, rng, geometric=False):
     else:
         truth = (emc * vol).sum() / vol.sum()
         ratio = np.cumsum(emc[idx] * vol[idx], axis=1) / np.cumsum(vol[idx], axis=1) / truth
-    q = np.quantile(ratio, [0.05, 0.95], axis=0)
-    ok = np.flatnonzero(q[1] - q[0] < 1.0)
-    return (ok[0] + 1 if len(ok) else np.nan), q[1] - q[0]
+    s = PR.spread(np.log(ratio), axis=0)                 # 90% of the estimates within a factor exp(s)
+    ok = np.flatnonzero(s < PR.TARGET)
+    return (ok[0] + 1 if len(ok) else np.nan), s
 
 
 def main():
@@ -83,7 +84,7 @@ def main():
                                       r.groupby("pollutant").k_equal.quantile(.75).astype(str),
         "vol-weighted / geometric mean": np.exp(vol.groupby("pollutant").ln_ratio_vw_to_geomean.median()),
     }).T[P]
-    print(f"McCarthy criterion (90% ratio interval width < 1.0), sites with >= {MIN_N} events")
+    print(f"Target precision (90% of estimates within a factor {PR.FACTOR:.2f}), sites with >= {MIN_N} events")
     print(t.to_string())
     ev = pd.read_csv(RAW, low_memory=False, dtype={C.SITE: str})
     print("\nNSQD sites with at least k events (any runoff):")

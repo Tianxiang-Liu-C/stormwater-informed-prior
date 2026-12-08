@@ -3,15 +3,17 @@ prior saves in the new regions (the NSQD counterpart is plot_si_saving_factors_u
 Events needed (fraction of monitoring only)
 a, against the prior's error, with the Kalman-filter theory for a prior variance stated equal to the actual error:
    1 - (sigma*/RMSE)^2;
-b, the same fraction against the prior variance stated to the filter relative to the realized prior MSE (b); dashed,
-   monitoring only; black dashed, the USA fit of Supplementary Fig. 9b;
-c, against the theory with the stated variance (a = MSE/sigma*^2, b = P0/MSE; f_needed = smallest f from which
+b, the same fraction against the prior variance stated to the filter relative to the realized prior MSE (b), each
+   relative to its R, because the filter weighs the prior against each event by P0/R and R without local data comes
+   from the NSQD: b = (P0 / R given to the filter) / (MSE / realized R); dashed, monitoring only; black dashed, the
+   USA fit of Supplementary Fig. 9b;
+c, against the theory with the stated variance (a = MSE/sigma*^2, b as in b; f_needed = smallest f from which
    a(1 + f a b^2)/(1 + f a b)^2 stays <= 1; Supplementary Note 1).
 
 Colour = how prior 2 (site information, trained on NSQD) was used (no local data / retrained with other local sites);
 marker = region.
-Inputs: <OUTPUT_ROOT>/part3_generalization/fig4_transfer_events.csv (20-seed means) and prior_err_abroad.csv (prior
-errors and stated variances), written by the transfer analysis (scripts/3_transfer/README.md);
+Inputs: <OUTPUT_ROOT>/part3_generalization/fig4_transfer_events.csv (events needed) and prior_err_abroad.csv (prior
+errors, stated variances and R), written by the transfer analysis (scripts/3_transfer/README.md);
 <OUTPUT_ROOT>/Fig_S16_what_sets_saving_usa_bfit_events.csv (plot_si_saving_factors_us.py).
 Outputs: si_what_sets_saving_points.csv, <FIG_DIR>/<NAME>.png/.pdf, copied to <SI_DIR>.
 """
@@ -56,13 +58,16 @@ kmon = ev[ev.approach == "Monitoring only"].set_index(["dataset", "pollutant"]).
 rows = []
 for (ds, pol), g in err.groupby(["dataset", "pollutant"]):
     g = g.set_index("prior")
-    for lab, p0lab, evlab, col in (
-            ("US prior, no local data", "P0 used: US no local (state held out)", "Site information, no local data", NOLOC),
-            ("Retrained", "P0 used: retrained (mean over targets)", "Site information, retrained with other local sites", RETR)):
+    for lab, p0lab, rlab, evlab, col in (
+            ("US prior, no local data", "P0 used: US no local (state held out)", "R used: US no local (NSQD)",
+             "Site information, no local data", NOLOC),
+            ("Retrained", "P0 used: retrained (mean over targets)", "R used: retrained (mean over targets)",
+             "Site information, retrained with other local sites", RETR)):
         rmse = g.at[lab, "rmse_nc"]
         p0 = g.at[p0lab, "rmse"] ** 2                          # stored as an SD
+        r_used, r_real = g.at[rlab, "rmse"], g.at["R (mean within-site var ln EMC)", "rmse"]   # stored as variances
         k = ev[(ev.dataset == ds) & (ev.pollutant == pol) & (ev.approach == evlab)].k.iloc[0]
-        a, b = rmse ** 2 / SIG2, p0 / rmse ** 2
+        a, b = rmse ** 2 / SIG2, (p0 / r_used) / (rmse ** 2 / r_real)    # stated P0/R relative to realized MSE/R
         rows.append(dict(ds=ds, pollutant=pol, approach=lab, col=col, rmse=rmse, a=a, b=b,
                          f_obs=k / kmon[(ds, pol)], f_honest=f_needed(a, 1.0), f_pred=f_needed(a, b)))
 ab = pd.DataFrame(rows)
@@ -72,7 +77,7 @@ NAME = "Fig_S17_what_sets_saving_new_regions"
 ab["shift"] = ab.f_obs - ab.f_honest
 LBL = {("Netherlands", "TSS", "US prior, no local data"): "NL TSS", ("Netherlands", "TN", "US prior, no local data"): "NL TN",
        ("Melbourne", "TSS", "US prior, no local data"): "Melb. TSS", ("Melbourne", "TSS", "Retrained"): "Melb. TSS",
-       ("Netherlands", "Zn", "US prior, no local data"): "NL Zn",
+       ("Netherlands", "Zn", "US prior, no local data"): "NL Zn", ("Netherlands", "TN", "Retrained"): "NL TN",
        ("Melbourne", "TN", "Retrained"): "Melb. TN"}
 
 
@@ -99,7 +104,7 @@ pa.text(1.98, 0.93, "theory", fontsize=5.8, color="black", ha="right", va="top")
 pa.set_xlim(0, 2.0)
 pts(pa, "rmse", "f_obs", {("Netherlands", "TSS", "US prior, no local data"): (-0.2, 0.1),
                           ("Netherlands", "TN", "US prior, no local data"): (-0.12, 0.17),
-                          ("Melbourne", "TSS", "US prior, no local data"): (0.28, 0.12),
+                          ("Melbourne", "TSS", "US prior, no local data"): (0.45, -0.02),
                           ("Melbourne", "TSS", "Retrained"): (0.45, -0.1),
                           ("Netherlands", "Zn", "US prior, no local data"): (0.12, -0.17)})
 pa.set_xlabel("Prior error (RMSE of ln SMC)")
@@ -118,12 +123,12 @@ yb = uf.c0 + uf.cL * Lx ** 2 * (Lx < 0) + uf.cR * Lx ** 2 * (Lx > 0)
 pb.plot(xb, yb, color="0.15", lw=1.0, ls=(0, (4, 2)), zorder=2)
 pb.text(xb[0] * 1.25, yb[0], "USA fit", fontsize=5.8, color="0.15", ha="left", va="center")
 pb.set_xscale("log")
-pb.set_xlim(0.12, 14); pb.set_ylim(-0.05, 1.5)
+pb.set_xlim(0.08, 14); pb.set_ylim(-0.05, 1.5)
 pb.set_xticks([0.25, 0.5, 1, 2, 4, 8]); pb.set_xticklabels(["0.25", "0.5", "1", "2", "4", "8"]); pb.minorticks_off()
-pts(pb, "b", "f_obs", {("Netherlands", "TSS", "US prior, no local data"): (0.72, 0.08),
+pts(pb, "b", "f_obs", {("Netherlands", "TSS", "US prior, no local data"): (1.0, 0.14),
                        ("Netherlands", "TN", "US prior, no local data"): (1.25, 0.12),
-                       ("Melbourne", "TSS", "US prior, no local data"): (0.6, 0.12),
-                       ("Melbourne", "TSS", "Retrained"): (0.6, -0.12),
+                       ("Melbourne", "TSS", "US prior, no local data"): (2.4, 0.10),
+                       ("Melbourne", "TSS", "Retrained"): (2.4, -0.12),
                        ("Netherlands", "Zn", "US prior, no local data"): (0.55, -0.14),
                        ("Melbourne", "TN", "Retrained"): (1.8, 0.1)})
 pb.text(0.95, 1.49, "← more certain", fontsize=5.6, color="0.35", ha="right", va="top")
@@ -132,16 +137,17 @@ pb.set_xlabel("Stated prior variance / realized prior MSE")
 pb.set_ylabel("Events needed\n(fraction of monitoring only)")
 pb.set_title("Stated prior variance", fontsize=7.5)
 
-pc.plot([-0.05, 1.5], [-0.05, 1.5], color="black", lw=0.9, zorder=1)
+pc.plot([-0.05, 1.6], [-0.05, 1.6], color="black", lw=0.9, zorder=1)
 pc.text(1.29, 0.92, "1:1", fontsize=5.8, color="black", ha="right", va="top")
-pts(pc, "f_pred", "f_obs", {("Netherlands", "TSS", "US prior, no local data"): (-0.17, 0.1),
+pts(pc, "f_pred", "f_obs", {("Netherlands", "TSS", "US prior, no local data"): (-0.08, -0.13),
                             ("Netherlands", "TN", "US prior, no local data"): (-0.25, 0.12),
                             ("Melbourne", "TN", "Retrained"): (0.2, 0.08),
-                            ("Melbourne", "TSS", "US prior, no local data"): (-0.3, 0.1),
-                            ("Netherlands", "Zn", "US prior, no local data"): (0.08, -0.18)})
+                            ("Melbourne", "TSS", "US prior, no local data"): (-0.3, -0.12),
+                            ("Netherlands", "Zn", "US prior, no local data"): (0.08, -0.18),
+                            ("Netherlands", "TN", "Retrained"): (0.12, 0.12)})
 rr = np.corrcoef(ab.f_obs, ab.f_pred)[0, 1]
 pc.text(0.97, 0.04, f"r = {rr:.2f}", transform=pc.transAxes, fontsize=5.8, color="0.25", ha="right", va="bottom")
-pc.set_xlim(-0.05, 1.5)
+pc.set_xlim(-0.05, 1.6)                                  # every case drawn (Dutch TSS without local data at 1.51)
 pc.set_xlabel("Theory from error and stated variance")
 pc.set_title("Error and stated variance", fontsize=7.5)
 for ax, l in zip((pa, pb, pc), "abc"):

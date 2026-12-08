@@ -35,7 +35,7 @@ LEVEL = {"National mean": "National-mean prior", "Background": "Background prior
          "Background + co-monitored": "Co-monitored prior"}
 A4 = {"Monitoring only": "Monitoring only",
       "Site information, no local data": "Site information (no co-pollutants), no local data",
-      "Site information, retrained with other local sites": "Site information, retrained with other local sites"}
+      "Site information, retrained with other local sites": "Site information (no co-pollutants), retrained with other local sites"}
 REGIONS = {"Netherlands": ("TSS", "TN", "TP", "Cu", "Pb", "Zn"), "Melbourne": ("TSS", "TN", "TP")}
 
 
@@ -123,33 +123,37 @@ def fig2():
 
 
 def fig3():
+    """As drawn by plot_fig3_prior_then_assimilation.py --f90 --stated0 (2026-11-30): lines, 1/F90(k) to F90(k) (the
+    range extending by the same factor above and below 1 that contains 90% of the estimates); bars at k = 0, each
+    prior's stated 90% interval exp(+-1.645 sqrt(P0)), P0 the mean over sites as given to the filter."""
     cv = pd.read_csv(config.P2_DIR / "part2_full_record_curves.csv")
     sm = pd.read_csv(config.P2_DIR / "part2_full_record_summary.csv")
-    pr = pd.read_csv(config.GEO_DIR / "part1_prior_equivalent_events.csv")
     rows = []
     for app in PRIOR:
         if app != "Monitoring only":
-            z = pr[pr.pollutant.eq("TSS") & pr.level.map(LEVEL).eq(app)].iloc[0]
-            rows.append({"Approach": PRIOR[app], "Monitored events, k": 0, "5th percentile": z.q05,
-                         "Median": z.q50, "95th percentile": z.q95})
+            f0 = float(np.exp(1.6448536 * np.sqrt(sm[sm.pollutant.eq("TSS") & sm.approach.eq(app)].P0.iloc[0])))
+            rows.append({"Approach": PRIOR[app], "Monitored events, k": 0, "Lower end (ratio)": 1 / f0,
+                         "Upper end (ratio)": f0})
         c = cv[cv.pollutant.eq("TSS") & cv.approach.eq(app) & cv.k.le(16)]
-        rows += [{"Approach": PRIOR[app], "Monitored events, k": int(k), "5th percentile": lo, "Median": np.nan,
-                  "95th percentile": hi} for k, lo, hi in zip(c.k, c.q05, c.q95)]
+        rows += [{"Approach": PRIOR[app], "Monitored events, k": int(k), "Lower end (ratio)": 1 / f,
+                  "Upper end (ratio)": f} for k, f in zip(c.k, c.factor)]
     a = pd.DataFrame(rows)
     s = sm.assign(Approach=sm.approach.map(PRIOR)).rename(columns={
         "pollutant": "Pollutant", "sites": "Sites", "k_needed_interp": "Events needed",
         "saved_pct": "Share of events saved (%)"})
     s = s.set_index(["Pollutant", "approach"]).loc[[(p, ap) for p in P for ap in PRIOR]].reset_index()
     cols = ["Pollutant", "Approach", "Sites", "Events needed", "Share of events saved (%)"]
-    write(3, [("Fig. 3a", "TSS: 5th and 95th percentiles of the estimated / observed SMC (90% interval, lines) against "
-                          "the number of monitored events k, with monitoring only and with each prior; k = 0, the prior "
-                          "alone (median and 90% interval across sites)"),
+    write(3, [("Fig. 3a", "TSS: estimated / observed SMC against the number of monitored events k, with monitoring only "
+                          "and with each prior. k >= 1 (lines): the range, extending by the same factor F90 above and "
+                          "below 1, that contains 90% of the estimates (1/F90 to F90). k = 0 (bars): each prior alone, "
+                          "its stated 90% interval exp(+-1.645 sqrt(P0)) with P0 the mean prior error variance over sites. "
+                          "Target precision (dotted lines): 0.618 to 1.618, a ratio range 1.0 wide"),
               ("Fig. 3a events needed", "TSS: events needed to reach the target precision (dashed lines) and the share "
                                         "saved relative to monitoring only (text, top right)"),
               ("Fig. 3b", "events needed with monitoring only and with each prior, all pollutants (0 = the prior alone "
                           "meets the target); sites with at least 20 events")],
           {"Fig. 3a": a, "Fig. 3a events needed": s[s.Pollutant.eq("TSS")][cols[1:]], "Fig. 3b": s[cols]},
-          {"5th percentile": "0.000", "Median": "0.000", "95th percentile": "0.000", "Events needed": "0.00",
+          {"Lower end (ratio)": "0.000", "Upper end (ratio)": "0.000", "Events needed": "0.00",
            "Share of events saved (%)": "0.0"})
 
 
@@ -160,9 +164,9 @@ def fig4():
         g = r[r.dataset.eq(ds)].set_index(["pollutant", "approach"]).loc[[(p, a) for p in REGIONS[ds] for a in A4]]
         sheets[name] = pd.DataFrame({
             "Pollutant": g.index.get_level_values(0), "Approach": [A4[a] for a in g.index.get_level_values(1)],
-            "Events needed (mean of 20 resamplings)": g.k.to_numpy(), "95% interval, lower": g.lo.to_numpy(),
+            "Events needed": g.k.to_numpy(), "95% interval, lower": g.lo.to_numpy(),
             "95% interval, upper": g.hi.to_numpy(), "Sites (n)": g.sites.to_numpy(),
-            "Cities" if ds == "Netherlands" else "Local units (sites)": g.units.to_numpy()})
+            "Cities (resampled)" if ds == "Netherlands" else "Sites (resampled)": g.units.to_numpy()})
     sm = pd.read_csv(config.P2_DIR / "part2_full_record_summary.csv")
     hs = sm[sm.approach == "Background prior"].drop_duplicates("pollutant")
     k = r.pivot_table(index=["dataset", "pollutant"], columns="approach", values="k")
@@ -179,20 +183,23 @@ def fig4():
                     "Upper quartile": st["q3"], "Lower whisker": st["whislo"], "Upper whisker": st["whishi"]})
     sheets["Fig. 4c"] = c
     sheets["Fig. 4c box"] = pd.DataFrame(box)
-    write(4, [("Fig. 4a", "Netherlands (target city held out): events needed to reach the target precision, mean of "
-                          "20 independent resamplings of events, and 95% interval from resampling cities; 0 = the prior "
+    write(4, [("Fig. 4a", "Netherlands (each site held out in turn): events needed to reach the target precision and "
+                          "95% interval from resampling cities; 0 = the prior "
                           "alone meets the target; n = number of sites"),
-              ("Fig. 4b", "Melbourne, Australia (target site held out): as a, with the interval from resampling sites"),
+              ("Fig. 4b", "Melbourne, Australia (each site held out in turn): as a, with the interval from resampling "
+                          "sites"),
               ("Fig. 4c", "share of the monitored events saved relative to monitoring only by prior 2: within the United "
                           "States (six pollutants, Fig. 3b) and in the new regions without and with retraining on the "
                           "other local sites (nine region-pollutant combinations)"),
               ("Fig. 4c box", "box-plot statistics as drawn: median, quartiles and whiskers at 1.5 times the "
                               "interquartile range")],
           sheets,
-          {"Events needed (mean of 20 resamplings)": "0.00", "95% interval, lower": "0.00", "95% interval, upper": "0.00",
+          {"Events needed": "0.00", "95% interval, lower": "0.00", "95% interval, upper": "0.00",
            "Share of events saved (%)": "0.0", "Median (value shown)": "0.0", "Lower quartile": "0.0",
            "Upper quartile": "0.0", "Lower whisker": "0.0", "Upper whisker": "0.0"})
 
 
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4()
+    fig1(); fig2(); fig3()
+    # Fig. 4 (new regions, 2026-11-30 design) is written by make_source_data_fig4.py next to the figure script (fig4_v43.py);
+    # fig4() above belongs to the earlier Fig. 4 (Netherlands, Melbourne, box plots) and is no longer called.

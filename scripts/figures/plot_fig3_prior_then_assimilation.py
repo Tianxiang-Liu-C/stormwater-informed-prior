@@ -1,21 +1,29 @@
 """Figure 3 (2 x 2): top row = the prior, bottom row = assimilation; TSS as the worked example.
 a TSS: monitoring-only median and 90% interval of estimate / site SMC vs k; each prior drawn at the k whose
   monitoring-only interval has the same width (its equivalent events); red dashed = target precision reached by
-  monitoring only (90% interval narrower than 1.0; McCarthy et al. 2018).
+  monitoring only (90% of the estimates within a factor of 1.62 of the observed SMC).
 b Equivalent events of each prior, all pollutants.
 c TSS: monitoring combined with each prior (precision-weighted updating); dashed =
   target precision reached, in the colour of each method; text = events needed (reduction vs monitoring only).
 d Events needed with each prior, all pollutants.
 Red ticks in b and d = events monitoring only needs. Priors are offset vertically in b and d in the same order.
---cd: main-text Fig. 3 = c, d relabelled a, b.  --worth: a, b only (prior worth; Supplementary Fig. 6).
+--cd: main-text Fig. 3 = c, d relabelled a, b.
+--worth: the worth of each prior in monitored events (Supplementary Fig. 6), two panels with their own content;
+  the worth is k_eq = R / P0 as the filter uses them (part2_prior_worth_ci.py; Methods, equation (5)), not the
+  F90-based equivalent events that a and b of the 2 x 2 figure draw.
+  a TSS: error standard deviation of the monitoring-only estimate on the ln scale, sqrt(R / k), against k; each
+    prior is a marker on the curve at k = its worth, where monitoring only is as uncertain as the prior.
+  b Worth of each prior, all pollutants, with 95% intervals from resampling sites (part2_prior_worth_ci.py);
+    black ticks = events monitoring only needs.
 Bars at k = 0 (the prior alone), tick 0 labelled '0' over a smaller '(prior)' (--nok0 drops them);
   --int: events needed as the first whole event meeting the target; --labels=two|drop: in d, only monitoring only and
   the fewest events are labelled (two), or no numbers and dashed drop lines to the axis instead (drop).
 Paper versions:
-  Fig. 3                      --nofill --cd --ticks1 --dots --shade=inside
-                              -> <FIG_DIR>/fig3_prior_then_assimilation_nofill_cd_t1_dots_shade_inside.png/.pdf
+  Fig. 3                      --f90 --nofill --cd --ticks1 --dots --shade=inside --stated0
+                              -> <FIG_DIR>/fig3_prior_then_assimilation_f90_nofill_cd_t1_dots_shade_inside_stated0.png/.pdf
   Supplementary Fig. 6        --nofill --worth  -> <FIG_DIR>/prior_worth_events_nofill.png/.pdf
-Inputs: part1_prior_equivalent_events.py, part1_monitoring_only_curves.csv, part2_full_record.py."""
+Inputs: part1_prior_equivalent_events.py, part1_monitoring_only_curves.csv, part2_full_record.py; with --worth also
+part1_prior_equivalent_events_ci.py."""
 import sys
 from pathlib import Path
 
@@ -60,11 +68,17 @@ MONDOT = CD and ("--mondot" in sys.argv or DOTS)    # b: monitoring only as a do
 YMON = 0.33
 if MONDOT:
     DY = dict(zip(LEVELS, [0.11, -0.11, -0.33]))
+F90 = "--f90" in sys.argv                           # --f90: panel a draws 1/F90 to F90, the band the target is tested on
 K0 = "--nok0" not in sys.argv                       # prior-alone intervals at k = 0 in the combining panel
 LABELS = next((a.split("=")[1] for a in sys.argv if a.startswith("--labels=")), "all")   # all | two | drop
-SUF = ("" if FILLS else "_nofill") + ("_cd" if CD else "") + ("_int" if INT else "_t1" if T1 else "") + ("_dots" if DOTS else "_mondot" if MONDOT else "") + "".join("_shade_" + x.split("=")[1] for x in sys.argv if x.startswith("--shade=")) + ("_noguide" if "--noguide" in sys.argv else "") + \
+SUF = ("_f90" if F90 else "") + ("" if FILLS else "_nofill") + ("_cd" if CD else "") + ("_int" if INT else "_t1" if T1 else "") + ("_dots" if DOTS else "_mondot" if MONDOT else "") + "".join("_shade_" + x.split("=")[1] for x in sys.argv if x.startswith("--shade=")) + ("_noguide" if "--noguide" in sys.argv else "") + \
       ("" if LABELS == "all" else f"_{LABELS}")
+STATED0 = "--stated0" in sys.argv                   # --stated0: bars at k = 0 = each prior's stated 90% interval, exp(+-1.645 sqrt(P0)) (as Fig. 1a)
+SUF += "_stated0" if STATED0 else ""
+WORTHCOL = "--worthcol" in sys.argv                 # --worthcol: panel a lists each prior's worth (R/P0, column k0) next to the events needed
+SUF += "_worthcol" if WORTHCOL else ""
 NAME = "prior_worth_events" if ED2 else "fig3_prior_then_assimilation"
+WORTH = ED2 and not CD                              # --worth: a, b drawn by worth_example() and worth_rows()
 FMT = "{:.0f}" if INT else "{:.1f}"
 
 
@@ -97,6 +111,10 @@ def example_axis(ax, title, lab, target=False, ylab="Estimated / observed SMC\n(
     ax.axhline(1.0, color="#555555", lw=0.5, zorder=2)
     for v in (TLO, THI) if target else ():
         ax.axhline(v, color=TGT, ls=":", lw=1.1, zorder=2.5)
+    if target and CD:                               # what the two dotted lines are: the observed SMC times or divided by 1.62
+        for v, s_ in ((THI, "×1.62"), (TLO, "÷1.62")):
+            ax.text(1.008, v, s_, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=7.3,
+                    color=TGT, clip_on=False)
     if target and not CD:
         ax.text(KPLOT, THI + 0.04, "width 1.0 (reference)", ha="right", va="bottom", fontsize=6.9,
                 color=C.TEXT2, zorder=6)
@@ -109,6 +127,45 @@ def example_axis(ax, title, lab, target=False, ylab="Estimated / observed SMC\n(
     ax.set_ylabel(ylab)
     ax.set_title(title, loc="left", fontsize=8.5)
     ax.text(-0.17, 1.04, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")
+
+
+def worth_example(ax, t):
+    """--worth, panel a (TSS). Lines: the 90% interval of the estimate/observed ratio expected with monitoring only,
+    exp(+-1.645 sqrt(R / k)), with R the within-site variance used by the filter. Each prior: a bar for its own 90%
+    interval, exp(+-1.645 sqrt(P0)) (as at k = 0 in Fig. 3a), drawn at its worth k_eq = R / P0
+    (part2_prior_worth_ci.csv; Methods, equation (5)), where the band is equally wide; the bar ends are computed as
+    exp(+-1.645 sqrt(R / k_eq)), which equals the prior's interval to within 0.1% (k_eq is the mean over sites of
+    R_i / P0_i), so each bar sits exactly on the band."""
+    sm_ = pd.read_csv(T.OUT / "part2_full_record_summary.csv")
+    R = float(sm_.loc[sm_.pollutant.eq(EX), "R"].iloc[0])
+    w = pd.read_csv(T.OUT / "part2_prior_worth_ci.csv")
+    w = w[w.pollutant.eq(EX)].set_index("level")
+    kf = np.exp(np.linspace(0, np.log(KPLOT), 400))
+    hi = np.exp(1.6448536 * np.sqrt(R / kf))
+    ax.plot(kf, hi, color=MON, lw=MLW, zorder=2); ax.plot(kf, 1 / hi, color=MON, lw=MLW, zorder=2)
+    for lev in LEVELS:
+        k = w.at[lev, "k_eq"]; f0 = float(np.exp(1.6448536 * np.sqrt(R / k)))
+        ax.errorbar(k, (1 / f0 + f0) / 2, yerr=(f0 - 1 / f0) / 2, fmt="none", ecolor=COL[lev], lw=1.6, capsize=2.5,
+                    zorder=4)
+        ax.text(k + 0.25, f0 + 0.05, f"{k:.1f}", color=TXT[lev], fontsize=7.4, zorder=5)
+    example_axis(ax, f"The prior expressed as monitored events, {EX}", "a",
+                 ylab="Estimated / observed SMC\n(90% interval)")
+
+
+def worth_rows(bx, r, y, kmon):
+    """--worth, panel b. Worth k_eq = R / P0 of each prior (dot and number; part2_prior_worth_ci.csv), all
+    pollutants. The number is written to the right of the dot, or to its left where the monitoring-only tick of the
+    row (at kmon) is in the way."""
+    ci = pd.read_csv(T.OUT / "part2_prior_worth_ci.csv")
+    gap, wchar = 0.35, 0.25                         # label offset and width per character, in x units of this panel
+    for lev in LEVELS:
+        z = ci[ci.level.eq(lev)].set_index("pollutant").loc[P]
+        for kk, yv, km in zip(z.k_eq.to_numpy(float), y + DY[lev], kmon):
+            bx.scatter(kk, yv, s=22, color=COL[lev], edgecolor="white", lw=0.5, zorder=4)
+            txt = f"{kk:.1f}"
+            left = kk + gap - 0.15 < km < kk + gap + wchar * len(txt) + 0.15   # the tick would cross the number
+            bx.text(kk - gap if left else kk + gap, yv, txt, va="center", ha="right" if left else "left",
+                    fontsize=6.8, color=TXT[lev], zorder=5)
 
 
 def main():
@@ -143,13 +200,15 @@ def main():
     c = mo[mo.pollutant.eq(EX) & mo.k.le(KPLOT)]
     kf = np.exp(np.linspace(0, np.log(KPLOT), 400))                       # band interpolated on ln k, as k_eq is
     f05, f50, f95 = (np.interp(np.log(kf), np.log(c.k), c[q]) for q in ("q05", "q50", "q95"))
-    if ax is not None:
+    if WORTH:
+        worth_example(ax, t)
+    elif ax is not None:
         if FILLS:
             ax.fill_between(kf, f05, f95, color=C.BAND_MONITORING, lw=0, zorder=1)
         ax.plot(kf, f50, color=MON, lw=1.0, zorder=2)
         ax.plot(kf, f05, color=MON, lw=MLW, zorder=2); ax.plot(kf, f95, color=MON, lw=MLW, zorder=2)
         for lev in LEVELS:                 # bar = the prior's 90% interval width, placed on the band at its k_eq
-            k = t.at[lev, "k_eq_width"]
+            k = t.at[lev, "k_eq_factor"]
             b0, b1 = np.interp(np.log(k), np.log(kf), f05), np.interp(np.log(k), np.log(kf), f95)
             ax.errorbar(k, (b0 + b1) / 2, yerr=(b1 - b0) / 2, fmt="none", ecolor=COL[lev], lw=1.6, capsize=2.5,
                         zorder=4)
@@ -162,6 +221,8 @@ def main():
     # ---- c: monitoring combined with the prior; k = 0 = the prior alone
     def band(a):
         g = cv[cv.pollutant.eq(EX) & cv.approach.eq(a) & cv.k.le(KPLOT)]
+        if F90:
+            return g.k.to_numpy(float), 1 / g.factor.to_numpy(float), g.factor.to_numpy(float)
         return g.k.to_numpy(float), g.q05.to_numpy(float), g.q95.to_numpy(float)
     if cx is not None:
         k, l, h = band("Monitoring only")
@@ -178,7 +239,11 @@ def main():
             cx.plot(k, l, color=COL[lev], lw=lw, zorder=3); cx.plot(k, h, color=COL[lev], lw=lw, zorder=3)
             if K0:
                 e = t.loc[lev]
-                cx.errorbar(dxk, e.q50, yerr=[[e.q50 - e.q05], [e.q95 - e.q50]], fmt="o", color=COL[lev], ms=3,
+                lo0, hi0 = (1 / e.factor, e.factor) if F90 else (e.q05, e.q95)
+                if STATED0:                         # the prior as given to the filter: mean P0 over sites
+                    f0 = float(np.exp(1.6448536 * np.sqrt(sm.loc[sm.pollutant.eq(EX) & sm.approach.eq(a), "P0"].iloc[0])))
+                    lo0, hi0 = 1 / f0, f0
+                cx.errorbar(dxk, e.q50, yerr=[[e.q50 - lo0], [hi0 - e.q50]], fmt="none" if STATED0 else "o", color=COL[lev], ms=3,
                             mec="white", mew=0.5, lw=1.3, capsize=2, zorder=4)
             drops.append((a, COL[lev], k, l, h))
         for kn in sorted({need.at[EX, d[0]] for d in drops}):      # dashed: target reached; shared k alternates colours
@@ -191,7 +256,14 @@ def main():
         for j, (txt, col) in enumerate(lines):
             cx.text(0.98, 0.97 - 0.075 * j, txt, transform=cx.transAxes, ha="right", va="top", fontsize=7.3,
                     color=col)
+        if WORTHCOL:                                # worth of each prior before monitoring, R/P0 (equation (5))
+            k0 = sm[sm.pollutant.eq(EX)].set_index("approach").k0
+            wl = [("Prior worth", C.TEXT2), ("", MON_TXT)] + [(f"{k0[APP[l]]:.1f}", TXT[l]) for l in LEVELS]
+            for j, (txt, col) in enumerate(wl):
+                cx.text(0.60, 0.97 - 0.075 * j, txt, transform=cx.transAxes, ha="right", va="top", fontsize=7.3,
+                        color=col)
         example_axis(cx, f"Monitoring combined with the prior, {EX}", "a" if CD else "c", True,
+                     "Estimated / observed SMC\n(90% interval)" if STATED0 else "Estimated / observed SMC\n(band containing 90% of estimates)" if F90 else
                      "Estimated / observed SMC\n(90% interval)")
         SHADE = next((x.split("=")[1] for x in sys.argv if x.startswith("--shade=")), "")   # tick | inside
         if K0 and SHADE:                            # shaded column at k = 0: the prior, before any monitoring
@@ -207,6 +279,8 @@ def main():
     kmon = need.loc[P, "Monitoring only"].to_numpy(float)
     if bx is not None:
         rows_axis(bx, y, kmon, "What the prior is worth", "b")
+    if WORTH:
+        worth_rows(bx, r, y, kmon)
     if dx is not None:
         rows_axis(dx, y, kmon, "Events needed with the prior", "b" if CD else "d", numbers=LABELS != "drop",
                   mondot=MONDOT)
@@ -225,10 +299,10 @@ def main():
                 for xv, y0, col in ((km, yv - 0.3, MON), (kq[lev], ym, COL[lev])):
                     dx.plot([xv, xv], [y0, -0.6], color=col, ls=(0, (2, 2)), lw=0.6, alpha=0.7, zorder=0.5)
     for lev in LEVELS:
-        kw = r[r.level.eq(lev)].set_index("pollutant").loc[P].k_eq_width.to_numpy(float)
+        kw = r[r.level.eq(lev)].set_index("pollutant").loc[P].k_eq_factor.to_numpy(float)
         kn = need.loc[P, APP[lev]].to_numpy(float)
         for kk, kq, km, yv in zip(kw, kn, kmon, y + DY[lev]):
-            if bx is None:
+            if bx is None or WORTH:
                 pass
             elif np.isfinite(kk):
                 bx.scatter(kk, yv, s=22, color=COL[lev], edgecolor="white", lw=0.5, zorder=4)
@@ -264,12 +338,12 @@ def main():
     if CD:      # row 1 = the four approaches in the order of Fig. 2 (no information -> all six groups),
                 # row 2 = the symbols; legend fills by column, so interleave the two rows
         handles = handles + [Line2D([0], [0], color=TGT, ls=":", lw=1.1), Line2D([], [], lw=0)]
-        labels = labels + ["Target interval (width 1.0)", ""]
+        labels = labels + ["Target precision (within a factor of 1.62)", ""]
         if MONDOT:                                  # monitoring only is a dot in b: no separate tick symbol
             handles[0] = Line2D([0], [0], color=MON, lw=MLW, marker="o", ms=4)
             del handles[4], labels[4]
             handles.append(Line2D([], [], lw=0)); labels.append("")
-        order = [0, 4, 1, 5, 2, 6, 3, 7]
+        order = [0, 4, 1, 6, 2, 5, 3, 7]          # target precision under prior 2, the widest column
         handles, labels = [handles[i] for i in order], [labels[i] for i in order]
         if not MONDOT:
             labels[1] = "Events needed, monitoring only"

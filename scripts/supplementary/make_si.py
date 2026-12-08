@@ -162,35 +162,35 @@ def t_keq():
     d = pd.read_csv(G.OUT / "part1_prior_equivalent_events_ci.csv").set_index(["method", "pollutant"])
     s = pd.read_csv(T.OUT / "part2_full_record_summary.csv").pivot(index="pollutant", columns="approach", values="k_needed_interp")
     eq = pd.read_csv(G.OUT / "part1_prior_equivalent_events.csv").set_index(["level", "pollutant"])
-    k0 = pd.read_csv(T.OUT / "part2_full_record_summary.csv").pivot(index="pollutant", columns="approach", values="k0")
-    rows = [dict(Quantity="Monitoring only, events to target", **{p: f"{s.at[p, 'Monitoring only']:.1f}" for p in P})]
+    w = pd.read_csv(T.OUT / "part2_prior_worth_ci.csv").set_index(["level", "pollutant"])
+    # 95% site-bootstrap intervals of the other rows (part2_saved_ci.py)
+    b = pd.read_csv(T.OUT / "part2_saved_ci.csv").set_index(["pollutant", "approach", "quantity"])
+    bi = lambda p, a, q, v, nd=1: ci(v, b.at[(p, a, q), "lo"], b.at[(p, a, q), "hi"], nd)   # noqa: E731
+    rows = [dict(Quantity="Monitoring only, events to target",
+                 **{p: bi(p, "Monitoring only", "events needed", s.at[p, "Monitoring only"]) for p in P})]
     for lev in LEVELS:
-        cells = {}
-        for p in P:
-            k = eq.at[(lev, p), "k_eq_width"]; z = d.loc[(lev, p)]
-            lo = "<1" if z.share_below_1 > 0.025 else f"{z.lo:.1f}"
-            cells[p] = "<1" if not np.isfinite(k) else f"{k:.1f} [{lo}, {z.hi:.1f}]"
-        rows.append(dict(Quantity=f"{LAB[lev]}, worth in events", **cells))
-        rows.append(dict(Quantity=f"{LAB[lev]}, R/P0 (theory)",
-                         **{p: f"{k0.at[p, APP[lev]]:.1f}" for p in P}))
+        # worth = R / P0 as used by the filter (Methods, equation (5)), with its site-bootstrap interval
+        worth = {p: w.at[(lev, p), "k_eq"] for p in P}
+        rows.append(dict(Quantity=f"{LAB[lev]}, worth in events",
+                         **{p: ci(worth[p], w.at[(lev, p), "lo"], w.at[(lev, p), "hi"]) for p in P}))
         need = {p: s.at[p, APP[lev]] for p in P}
         saved = {p: s.at[p, "Monitoring only"] - need[p] for p in P}
-        rows.append(dict(Quantity=f"{LAB[lev]}, events needed", **{p: f"{need[p]:.1f}" for p in P}))
-        rows.append(dict(Quantity=f"{LAB[lev]}, events saved", **{p: f"{saved[p]:.1f}" for p in P}))
+        a = APP[lev]
+        rows.append(dict(Quantity=f"{LAB[lev]}, events saved", **{p: bi(p, a, "events saved", saved[p]) for p in P}))
+        # no ratio when the prior alone meets the target: the saving is then capped by the events monitoring only needs
         rows.append(dict(Quantity=f"{LAB[lev]}, events saved / worth",
-                         **{p: (f"{saved[p] / eq.at[(lev, p), 'k_eq_width']:.2f}"
-                                if np.isfinite(eq.at[(lev, p), "k_eq_width"]) and eq.at[(lev, p), "k_eq_width"] >= 1 else "–")
+                         **{p: (bi(p, a, "events saved / worth", saved[p] / worth[p], 2) if need[p] > 0 else "–")
                             for p in P}))
     table("Table_S4_equivalent_events", pd.DataFrame(rows),
-          "Supplementary Table 4 | Worth of each prior in monitored events. Worth estimated from the resampled "
-          "intervals (Supplementary Fig. 13; equations (7) and (8)), with 95% intervals from resampling sites, and the worth implied by "
-          "the Kalman filter, R/P0, with R and P0 averaged over sites (Methods); events needed with each prior (Fig. 3b), "
-          "events saved relative to monitoring only and their ratio to the worth. <1, worth less than one event; –, "
-          "ratio not given for a worth below one event.")
+          "Supplementary Table 4 | Worth of each prior in monitored events. Worth in events, k_eq = R/P0, the number of "
+          "monitored events the Kalman filter counts each prior as (Methods, equation (5); Supplementary Fig. 6); "
+          "events saved relative to monitoring only (Fig. 3b) and their ratio to the worth; \u2013, the prior alone "
+          "meets the target, so that the saving is capped by the events needed with monitoring only. Brackets, 95% "
+          "intervals from resampling sites.")
 
 
 def t_fig5():
-    # values of Fig. 4 and Supplementary Fig. 18 (plot_si_transfer_five_approaches.py; 20 seeds, 500 unit resamplings)
+    # values of Fig. 4 and Supplementary Fig. 18 (plot_si_transfer_five_approaches.py; one run, 500 cluster resamplings)
     r = pd.read_csv(D3 / "transfer_five_approaches.csv")
     lab = {"Monitoring only": "Monitoring only", "National mean": "Prior 1: NSQD national mean, no other local sites",
            "No local data": "Prior 2, no other local sites", "Retraining only": "Prior 2 retrained with other local sites",
@@ -204,9 +204,9 @@ def t_fig5():
                                                     if p in z.index else "–" for p in P}))
     table("Table_S5_events_new_regions", pd.DataFrame(rows),
           "Supplementary Table 5 | Events needed in new regions with 95% intervals. Values of Fig. 4 and Supplementary "
-          "Fig. 18: events needed to reach the target precision in the Netherlands (target city held out) and Melbourne "
-          "(target site held out) with monitoring only and with each prior; means over 20 resamplings of events, with 95% "
-          "intervals from 500 resamplings of cities (Netherlands) or sites (Melbourne). 0, the prior alone meets the target "
+          "Fig. 18: events needed to reach the target precision in the Netherlands and Melbourne (each site held out in "
+          "turn) with monitoring only and with each prior, with 95% intervals from 500 resamplings of cities "
+          "(Netherlands) or sites (Melbourne). 0, the prior alone meets the target "
           "and the interval stays within it as events are added.")
 
 
@@ -224,8 +224,9 @@ def t_drift():
           "Supplementary Table 7 | Monitoring in time order. Monitoring only and prior 2 (site information without "
           "co-pollutants) updated with events in random or "
           "chronological order, assuming a constant SMC (process noise Q = 0) or a drifting SMC (Kalman filter, Q "
-          "chosen leaving the site out). Cells, coverage of the nominal 90% interval for the next 10 events after 10 "
-          f"events / log-RMSE after 20 events. Sites with at least 30 dated events (n = {', '.join(f'{p} {sites[p]}' for p in P)}).")
+          "chosen leaving the site out). Cells, coverage of the nominal 90% interval for the mean of the next 10 events "
+          "after 10 events / log-RMSE against the mean of the next 10 events after 20 events. "
+          f"Sites with at least 30 dated events (n = {', '.join(f'{p} {sites[p]}' for p in P)}).")
 
 
 def t_multi():
@@ -321,7 +322,7 @@ def f_groups():
     r = pd.read_csv(G.OUT / "part1_information_groups_64.csv")
     r["groups"] = r.subset.apply(lambda s: [] if s == "none" else s.split("+"))
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 5.0), sharex=True)
-    for ax, p in zip(axes.ravel(), P):
+    for ax, p, lab in zip(axes.ravel(), P, "abcdef"):
         t = r[r.pollutant.eq(p)]
         for nn, g in t.groupby("n_groups"):
             g = g.sort_values("nse"); placed = []
@@ -340,6 +341,7 @@ def f_groups():
                 ax.scatter(x, row.nse, s=26, facecolor="none", edgecolor="0.3", lw=0.35, zorder=4)
         ax.axhline(0, color="0.6", ls="--", lw=0.6, zorder=0)
         ax.set_title(f"{p}  (n = {int(t.sites.iloc[0])})", fontsize=7.2); ax.set_xticks(range(7))
+        ax.text(-0.14, 1.06, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")   # panel letters (2026-11-30)
     for ax in axes[1]:
         ax.set_xlabel("Number of available information groups")
     for ax in axes[:, 0]:
@@ -353,13 +355,14 @@ def f_groups():
              "combinations of the six information groups (Fig. 2a for each pollutant); marker segments show the groups "
              "used; 0, NSQD national mean.")
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6), sharex=True, sharey=True)
-    for ax, p in zip(axes.ravel(), P):
+    for ax, p, lab in zip(axes.ravel(), P, "abcdef"):
         t = r[r.pollutant.eq(p)]
         gains = _gains(t, "nse")
         for g in GN:
             m = gains[g].groupby("size").gain.mean()
             ax.plot(m.index, m.values, "-o", color=GCOL[g], lw=1.3, ms=3, mec="white", mew=0.4)
         ax.axhline(0, color="0.5", ls="--", lw=0.6); ax.set_title(p, fontsize=7.2); ax.set_xticks(range(6))
+        ax.text(-0.14, 1.06, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")   # panel letters (2026-11-30)
     for ax in axes[1]:
         ax.set_xlabel("Number of groups already available")
     for ax in axes[:, 0]:
@@ -374,16 +377,21 @@ def f_groups():
 
 
 def f_assim():
+    """Supplementary Fig. 5: Fig. 3a for every pollutant, drawn as Fig. 3a (plot_fig3_prior_then_assimilation.py
+    --f90 --stated0): lines, 1/F90(k) to F90(k) (the range containing 90% of the estimates, the same factor above and
+    below 1); bars at k = 0, each prior's 90% interval from its error variance, exp(+-1.645 sqrt(P0)) with P0 the
+    mean over sites as used by the filter."""
     cv = pd.read_csv(T.OUT / "part2_full_record_curves.csv"); s = pd.read_csv(T.OUT / "part2_full_record_summary.csv")
-    eq = pd.read_csv(G.OUT / "part1_prior_equivalent_events.csv")
     tlo, thi = (np.sqrt(5) - 1) / 2, (np.sqrt(5) + 1) / 2
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.9), sharex=True, sharey=True)
-    for ax, p, lab in zip(axes.ravel(), P, "abcdef"):
+    for j, (ax, p, lab) in enumerate(zip(axes.ravel(), P, "abcdef")):
         t = s[s.pollutant.eq(p)].set_index("approach")
 
         def band(a):
             g = cv[cv.pollutant.eq(p) & cv.approach.eq(a) & cv.k.le(16)]
-            return g.k.to_numpy(float), g.q05.to_numpy(float), g.q95.to_numpy(float)
+            f = g.factor.to_numpy(float)
+            return g.k.to_numpy(float), 1 / f, f
+        ax.axvspan(-0.62, 0.55, color="0.92", lw=0, zorder=0)            # k = 0: the prior, before any monitoring
         k, l, h = band("Monitoring only")
         ax.plot(k, l, color=MON, lw=1.1); ax.plot(k, h, color=MON, lw=1.1)
         kn = t.at["Monitoring only", "k_needed_interp"]
@@ -391,19 +399,22 @@ def f_assim():
         for lev, dx in zip(LEVELS, (-0.35, 0.0, 0.35)):
             k, l, h = band(APP[lev]); c = COL[lev]
             ax.plot(k, l, color=c, lw=1.2); ax.plot(k, h, color=c, lw=1.2)
-            e = eq[eq.pollutant.eq(p) & eq.level.eq(lev)].iloc[0]
-            ax.errorbar(dx, e.q50, yerr=[[e.q50 - e.q05], [e.q95 - e.q50]], fmt="o", color=c, ms=2.6, mec="white",
-                        mew=0.4, lw=1.1, capsize=1.6)
+            f0 = float(np.exp(1.6448536 * np.sqrt(t.at[APP[lev], "P0"])))
+            ax.errorbar(dx, (1 / f0 + f0) / 2, yerr=(f0 - 1 / f0) / 2, fmt="none", ecolor=c, lw=1.1, capsize=1.6)
             kq = t.at[APP[lev], "k_needed_interp"]
             if kq > 0:
                 ax.plot([kq] * 2, [np.interp(kq, k, l), np.interp(kq, k, h)], color=c, ls="--", lw=1.0)
         for v in (tlo, thi):
             ax.axhline(v, color=TGT, ls=":", lw=0.9)
+        if j % 3 == 2:                                  # what the dotted lines are, on the right-hand panels
+            for v, s_ in ((thi, "\u00d71.62"), (tlo, "\u00f71.62")):
+                ax.text(1.01, v, s_, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=6.4,
+                        color=TGT, clip_on=False)
         ax.axhline(1, color="0.45", lw=0.4)
         txt = [(f"{t.at['Monitoring only', 'k_needed_interp']:.1f}", MON)] + \
               [("0" if t.at[APP[l], "k_needed_interp"] == 0 else f"{t.at[APP[l], 'k_needed_interp']:.1f}", COL[l]) for l in LEVELS]
-        for j, (s_, c) in enumerate(txt):
-            ax.text(0.97, 0.96 - 0.085 * j, s_, transform=ax.transAxes, ha="right", va="top", fontsize=6.2,
+        for i, (s_, c) in enumerate(txt):
+            ax.text(0.97, 0.96 - 0.085 * i, s_, transform=ax.transAxes, ha="right", va="top", fontsize=6.2,
                     color="#6E6E6E" if c == NAT else c)
         ax.set_title(f"{p}  (n = {int(t.at['Monitoring only', 'sites'])})", fontsize=7.2)
         ax.text(-0.14, 1.06, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")
@@ -414,15 +425,18 @@ def f_assim():
         ax.set_ylabel("Estimated / observed SMC\n(90% interval)")
     h = [Line2D([], [], color=MON, lw=1.1, label="Monitoring only")] + \
         [Line2D([], [], color=COL[l], lw=1.2, label=LAB[l]) for l in LEVELS] + \
-        [Line2D([], [], color=TGT, ls=":", lw=0.9, label="Width 1.0 (reference)")]
+        [Line2D([], [], color=TGT, ls=":", lw=0.9, label="Target precision (within a factor of 1.62)")]
     fig.legend(handles=h, loc="upper center", ncol=5, frameon=False, fontsize=6.3, bbox_to_anchor=(0.5, 1.0))
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.09, hspace=0.36, wspace=0.12)
+    fig.subplots_adjust(left=0.09, right=0.965, top=0.88, bottom=0.09, hspace=0.36, wspace=0.12)
     fig_done(fig, "Fig_S5_assimilation_all_pollutants",
-             "Supplementary Fig. 5 | Monitoring combined with the prior, all pollutants. a–f, TSS, TN, TP, Cu, Pb and Zn, "
-             "as Fig. 3a: 90% interval of estimated/observed SMC against monitored events; bars at k = 0, the prior alone; "
-             "dotted lines, an interval 1.0 wide centred on 1 (0.62–1.62), for reference; dashed lines, events at which "
-             "the interval becomes narrower than 1.0, the target precision, wherever it lies; numbers, events needed (0, the "
-             "prior alone meets the target).")
+             "Supplementary Fig. 5 | Monitoring combined with the prior, all pollutants. a\u2013f, TSS, TN, TP, Cu, Pb and "
+             "Zn, as Fig. 3a. Bars at k = 0 (shaded), each prior alone: the 90% range expected from its error variance "
+             "(Fig. 1a; Methods). Solid lines (k \u2265 1), the range, extending by the same factor above and below 1, "
+             "that contains 90% of the ratios of the estimated to the observed SMC after k monitored events, for "
+             "monitoring only and for the posterior SMC from each prior. Dotted lines, target precision (0.62\u20131.62, "
+             "the same factor, 1.62, above and below 1); dashed lines, events needed; numbers, events needed (0, the "
+             "prior alone meets the target). Bars cut at the top of the vertical axis extend to 4.1 (Cu, prior 1), 5.3 and "
+             "3.7 (Pb, priors 1 and 2) and 4.2 (Zn, prior 1).")
 
 
 SITE_DEMO, KDEMO = "MDPGSIT2", 30                     # Landover, Maryland: about 100 events for every pollutant
@@ -570,7 +584,10 @@ CITY_XY = {"Madison": (43.07, -89.40), "City_of_Raleigh": (35.78, -78.64), "Brow
            "Hampton": (37.03, -76.35), "Worcester": (42.26, -71.80), "Arlington": (38.88, -77.10),
            "City_of_Austin": (30.27, -97.74), "Chantilly": (38.89, -77.43), "Woodbury": (44.92, -92.96),
            "Portland": (45.52, -122.68), "Chesapeake": (36.77, -76.29), "Chesterfield": (37.38, -77.59),
-           "Indianapolis": (39.77, -86.16)}
+           "Indianapolis": (39.77, -86.16), "City_of_Portland": (45.52, -122.68), "Milwaukee": (43.04, -87.91),
+           "Ann_Arbor": (42.28, -83.74), "City_of_Greensboro": (36.07, -79.79), "City_of_Charlotte": (35.23, -80.84),
+           "Newport News": (37.07, -76.52), "Seattle": (47.61, -122.33)}
+COUNTY_XY = {"VA_Chesterfield_County": (37.38, -77.59)}      # NSQD column State_County, for sites without a city
 STATE_XY = {"DE": (39.0, -75.5), "MD": (39.0, -76.7)}
 
 
@@ -592,15 +609,16 @@ def f_map():
     import json
     import check_copollutant_leakage as L
     import compute_equivalent_events as CE
-    raw = pd.read_csv(L.RAW, usecols=[CE.SITE, "Lat_DD", "Lon_DD", "State", "Jurisdiction_City"], low_memory=False,
+    raw = pd.read_csv(L.RAW, usecols=[CE.SITE, "Lat_DD", "Lon_DD", "State", "State_County", "Jurisdiction_City"], low_memory=False,
                       dtype={CE.SITE: str})
     loc = raw.groupby(CE.SITE).first()
     oof = pd.read_csv(G.OUT / "part1_geo_smc_oof.csv", dtype={"site": str})
     used = oof.site.unique(); long_ = set(oof[oof.n_events.ge(20)].site)
     s = loc.loc[used].copy(); rng = np.random.default_rng(3)
     miss = s.Lat_DD.isna()
-    for i in s.index[miss]:                          # no coordinates: city (or state) centre, jittered
-        lat, lon = CITY_XY.get(s.at[i, "Jurisdiction_City"], STATE_XY.get(s.at[i, "State"], (np.nan, np.nan)))
+    for i in s.index[miss]:                          # no coordinates: city, county or state centre, jittered
+        lat, lon = CITY_XY.get(s.at[i, "Jurisdiction_City"],
+                               COUNTY_XY.get(s.at[i, "State_County"], STATE_XY.get(s.at[i, "State"], (np.nan, np.nan))))
         s.at[i, "Lat_DD"], s.at[i, "Lon_DD"] = lat + rng.normal(0, 0.08), lon + rng.normal(0, 0.08)
     s = s.dropna(subset=["Lat_DD"]); s["long"] = s.index.isin(long_)
     states = json.load(open(NE / "ne_50m_admin_1_states_provinces_lakes.geojson", encoding="utf-8"))
@@ -622,20 +640,21 @@ def f_map():
     cty = json.load(open(NE / "ne_110m_admin_0_countries.geojson", encoding="utf-8"))
     ix = fig.add_axes([0.0, 0.0, 0.3, 0.27])
     for ft in cty["features"]:
-        hl = ft["properties"].get("ADM0_A3") in ("USA", "NLD", "AUS")
+        hl = ft["properties"].get("ADM0_A3") in ("USA", "NLD", "SWE", "AUS")
         for ring in _rings(ft["geometry"]):
             ix.fill(ring[:, 0], ring[:, 1], fc="#E6E6E6" if not hl else "#D3D3D3", ec="white", lw=0.2, zorder=1)
-    for (lat, lon, lab, dx, dy) in ((52.1, 5.3, "Netherlands\n(10–19 sites)", -20, 24),
-                                    (-37.81, 144.96, "Melbourne\n(3–6 sites)", -80, -18)):
-        ix.scatter(lon, lat, s=40, marker="*", color=C.ADAPTED, edgecolor="white", lw=0.4, zorder=3)
-        ix.text(lon + dx, lat + dy, lab, fontsize=5.6, color=C.ADAPTED, ha="left", va="center", zorder=4, linespacing=1.0)
+    for (lat, lon, lab, dx, dy, ha_) in ((52.1, 5.3, "Netherlands\n(10–19 sites)", -4, 22, "right"),
+                                    (60.0, 15.5, "Sweden\n(4–10 sites)", 11, 9, "left"),
+                                    (-37.81, 144.96, "Australia\n(5–8 sites)", -80, -18, "left")):
+        ix.scatter(lon, lat, s=26, marker="*", color=C.ADAPTED, edgecolor="white", lw=0.4, zorder=3)
+        ix.text(lon + dx, lat + dy, lab, fontsize=5.6, color=C.ADAPTED, ha=ha_, va="center", zorder=4, linespacing=1.0)
     ix.set_xlim(-170, 180); ix.set_ylim(-58, 80); ix.set_aspect("equal"); ix.axis("off")
     fig.text(0.01, 0.97, "NSQD (USA) sites and the new regions", fontsize=8, va="top")
     fig_done(fig, "Fig_S1_site_map",
              f"Supplementary Fig. 1 | Study sites. NSQD sites used for the prior SMC ({len(s)} of {len(used)} mapped); dark blue, "
              f"sites with at least 20 events, also used for the monitoring analysis; {int(miss.sum())} sites without "
              "coordinates are placed at their city centre. Inset, stars: new regions used for transfer (the "
-             "Netherlands; Melbourne, Australia). Boundaries, Natural Earth.")
+             "Netherlands; Sweden; Melbourne, Australia). Boundaries, Natural Earth.")
     return s
 
 
@@ -655,20 +674,18 @@ def f_within():
 
 
 def f_worth():
-    # drawn by plot_fig3_prior_then_assimilation.py --nofill --worth (the old top row of Fig. 3)
+    # drawn by plot_fig3_prior_then_assimilation.py --nofill --worth (worth = R / P0, part2_prior_worth_ci.py; Methods, equation (5))
     for ext in ("png", "pdf"):
         shutil.copy(config.FIG_DIR / f"prior_worth_events_nofill.{ext}", OUT / f"Fig_S13_prior_worth.{ext}")
     n = int(pd.read_csv(G.OUT / "part1_prior_equivalent_events.csv").query("pollutant == 'TSS'").sites.iloc[0])
     FIGS["Fig_S13_prior_worth"] = (
         f"Supplementary Fig. 13 | Worth of each prior in monitored events. a, TSS at {n} sites with at least 20 events: "
-        "median and 90% interval of the ratio of the monitoring-only estimate to the observed SMC, pooled over sites, "
-        "against the number of monitored events, k. Each coloured bar is as long as a prior’s 90% interval and is drawn "
-        "on the monitoring-only interval at the number of events at which that interval is equally wide, the prior’s "
-        "worth (numbers); only the bar’s length, not its position, is the prior’s (each prior’s own interval is "
-        "shown at k = 0 in Supplementary Fig. 5). Dashed line, events at which monitoring only reaches the target "
-        "precision. b, Worth of each prior for six pollutants; black ticks, events monitoring only needs to reach the "
-        "target precision; <1, worth less than one event. 95% intervals from resampling sites are given in "
-        "Supplementary Table 4.")
+        "90% interval of the estimated/observed SMC expected with monitoring only, from the within-site variance R "
+        "(lines), against the number of monitored events, k. Each coloured bar is the 90% interval of a prior alone, "
+        "from its error variance P0 (as at k = 0 in Fig. 3a), drawn where monitoring only has the same interval, at "
+        "the prior's worth, k_eq = R/P0 (numbers; Methods, equation (5)). b, Worth of each prior for six pollutants; "
+        "black ticks and black numbers, events monitoring only needs to reach the target precision. Values, with "
+        "95% intervals from resampling sites, in Supplementary Table 4.")
 
 
 def f_crossover():

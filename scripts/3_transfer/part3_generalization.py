@@ -10,6 +10,11 @@ Predictions for every threshold site (never using the site's own data)
   Background (monitored)     site-held-out background model (Part 1)
   Background (new state)     background model trained on other states only (GroupKFold by state, 5 folds)
   National mean (new state)  mean SMC of the other states
+  Regional model (monitored)  the background model with only the 16 variables also available in the new regions
+                              (part3_transfer.REGIONAL_VARIABLES), site-held-out folds as Background (monitored)
+  Regional model (new state)  the same model, trained on other states only (state folds as Background (new state))
+The two regional-model predictions are written to part3_site_predictions.csv only (the NSQD reference errors of
+prior 2 in the new regions); they do not enter part3_levels.csv or part3_distance_sites.csv.
 Outputs (<OUTPUT_ROOT>/part3_generalization)
   part3_site_predictions.csv  the predictions above, per pollutant and site
   part3_levels.csv            dRMSE% vs national mean (all threshold sites) and equivalent monitored events
@@ -34,6 +39,8 @@ import part1_no_monitoring as P1                                 # noqa: E402
 import part1_layers as PL                                        # noqa: E402
 import part1_geo_smc as G                                        # noqa: E402
 import part1_prior_equivalent_events as E                        # noqa: E402
+import part3_transfer as T                                       # noqa: E402
+import precision as PR                                           # noqa: E402
 
 OUT = config.P3_DIR
 FEAT = G.FEAT
@@ -100,6 +107,15 @@ def main():
             tr, te = folds_st != j, folds_st == j
             pred["Background (new state)"][te] = weighted_fit(X, y, n, R, tr, 30000 + int(j)).predict(X[te])
             pred["National mean (new state)"][te] = y[tr].mean()
+        # prior 2 of the new regions: the same model with the 16 regional variables only, site and state held out
+        Xr = d[T.REGIONAL_VARIABLES].to_numpy(float)
+        regional = {v: np.full(len(d), np.nan) for v in ("Regional model (monitored)", "Regional model (new state)")}
+        for k in sorted(d.fold.unique()):
+            tr, te = d.fold.ne(k).to_numpy(), d.fold.eq(k).to_numpy()
+            regional["Regional model (monitored)"][te] = weighted_fit(Xr, y, n, R, tr, 30000 + int(k)).predict(Xr[te])
+        for j in np.unique(folds_st):
+            tr, te = folds_st != j, folds_st == j
+            regional["Regional model (new state)"][te] = weighted_fit(Xr, y, n, R, tr, 30000 + int(j)).predict(Xr[te])
         # 1. dRMSE and equivalent events
         long = n >= E.MIN_EVENTS
         cv = curves[curves.pollutant.eq(p)].sort_values("k")
@@ -109,7 +125,7 @@ def main():
             lr = pred[v][long] - y[long]
             rows.append(dict(pollutant=p, level=v, sites=len(d), long_sites=int(long.sum()), drmse_pct=dp, lo=lo, hi=hi,
                              nse=1 - np.mean((pred[v] - y) ** 2) / y.var(),
-                             k_eq_width=E.k_eq(cv.width.to_numpy(), E.width(lr))))
+                             k_eq_factor=E.k_eq(np.log(cv.factor.to_numpy()), PR.spread(lr))))
         # 2. distance to the nearest training site
         ok = d[C.SITE].isin(coords.index).to_numpy()
         lat = coords.loc[d[C.SITE][ok], "nsqd_lat"].to_numpy(float)
@@ -123,7 +139,8 @@ def main():
                 dist[te] = nearest(lat[te], lon[te], lat[~te], lon[~te])
             dist_rows.append(pd.DataFrame({"pollutant": p, "scheme": scheme, "site": dd[C.SITE], "dist_km": dist,
                                            "e2": (pred[pv][ok] - y[ok]) ** 2, "e2_nat": (pred[pn][ok] - y[ok]) ** 2}))
-        site_rows.append(pd.DataFrame({"pollutant": p, "site": d[C.SITE], "n_events": n, "obs": y, **pred}))
+        site_rows.append(pd.DataFrame({"pollutant": p, "site": d[C.SITE], "n_events": n, "obs": y, **pred,
+                                       **regional}))
         print(p, "done", flush=True)
     r = pd.DataFrame(rows)
     r.to_csv(OUT / "part3_levels.csv", index=False)
@@ -137,7 +154,7 @@ def main():
     print("\ndRMSE% vs national mean of the same scheme (95% site bootstrap)")
     print(r.pivot(index="level", columns="pollutant", values="t").loc[LEVELS, P].to_string())
     print("\nequivalent monitored events (full-record benchmark, sites >= 20 events)")
-    print(r.pivot(index="level", columns="pollutant", values="k_eq_width").loc[LEVELS, P].map(fmt).to_string())
+    print(r.pivot(index="level", columns="pollutant", values="k_eq_factor").loc[LEVELS, P].map(fmt).to_string())
     g = dist.groupby(["bin", "scheme"], observed=True).agg(sites=("e2", "size"), e2=("e2", "mean"), e2n=("e2_nat", "mean"))
     g["drmse_pct"] = 100 * (np.sqrt(g.e2 / g.e2n) - 1)
     print("\nskill vs distance to the nearest training site (pooled over pollutants)")

@@ -8,6 +8,7 @@ data/melbourne/
 # intermediate and binary files elsewhere
 *.pkl
 *.xlsx
+!data/new_regions/country/Country_values_and_sources_v5.xlsx
 *.zip
 
 # figures and documents
@@ -23,3 +24,4 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+outputs_rerun_*/

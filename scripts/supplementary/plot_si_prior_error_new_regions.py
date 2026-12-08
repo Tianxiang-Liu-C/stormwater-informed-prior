@@ -1,8 +1,8 @@
 """Supplementary Fig. 8 (file name Fig_S15_..., the numbering before the final SI order): the prior SMC in the new
 regions for the four priors of Supplementary Fig. 7 (the predictions behind the events needed there).
 
-a, b  Netherlands (target city held out) and Melbourne (target site held out): ratio of the prior SMC to the full-record
-      SMC at the target units, per pollutant and prior; points, median over sites; bars, 5th-95th percentiles; log axis;
+a, b  Netherlands and Melbourne (each site held out in turn): ratio of the prior SMC to the full-record
+      SMC at the target sites, per pollutant and prior; points, median over sites; bars, 5th-95th percentiles; log axis;
       dashed line, ratio 1.
 c     Error of each prior (RMSE of ln SMC against the observed SMC, noise-corrected) for the nine region-pollutant
       combinations; bars and numbers, medians.
