@@ -105,9 +105,10 @@ readme = pd.DataFrame([
  ('Units', 'TSS, TN and TP in mg/L; Cu, Pb and Zn (total) in ug/L.'),
  ('Rules fixed before computing', 'Residential (preferred) or mixed urban separate-sewer runoff; storm-event based; total metals; '
   'TN only (TKN alone not used; TN = TKN + NOx where both reported); no road-, roof- or industrial-only values; no percentiles '
-  'other than the median; no first-flush-only grab samples; no routine (non-event) monitoring; no sites with sewage or leachate '
-  'inputs; no multi-country pools; Pb only from after leaded petrol. One value per source and pollutant (residential preferred); '
-  'several sites of one study combined as a geometric mean.'),
+  'other than the median; no first-flush-only grab samples; no routine (non-event) monitoring; no values the source attributes '
+  'to sewage or leachate inputs; no multi-country pools; Pb only from after leaded petrol. Values are recorded per site, or per '
+  'regional summary, as reported in a source; where one row covers several sites reported separately, their values are combined '
+  'as a geometric mean.'),
  ('Overlap with the test data', 'Sources derived from the STOWA database (Netherlands) or the McCarthy et al. Melbourne catchments '
   'are excluded (sheet Values excluded). For the Swedish test, the Cu and Zn values of Galfi et al. (2017; Ostersund), which share '
   'test sites, are also left out of the country term and the literature prior.'),
@@ -125,7 +126,9 @@ readme = pd.DataFrame([
   'without the term: term = 0).'),
  ('Income groups', 'World Bank classification. Test countries: the Netherlands, Sweden and Australia.'),
  ('Flags', 'Iran Pb (276 ug/L, Tehran residential station, 5 events) is kept under the fixed rules but is implausibly high; values '
-  'built partly on US data (Australian MUSIC defaults) are flagged in the sheet Values used.'),
+  'built partly on US data (Australian MUSIC defaults) are flagged in the sheet Values used. The Dutch NWRW calculation values for '
+  'quiet residential streets (Geldof et al. 1997) are used as residential values, an exception to the rule on road-only values '
+  '(flagged in the sheet Values used).'),
 ], columns=['Item', 'Description'])
 
 sheets = [('README', readme), ('Values used', used), ('Values excluded', excl), ('National levels', natT),
