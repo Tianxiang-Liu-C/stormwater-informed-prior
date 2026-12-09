@@ -94,7 +94,7 @@ def main():
                                                                          list(C.POLS)].to_string())
     r["txt"] = r.apply(lambda z: f"{z.k_eq_mse:.1f} [{z.lo_mse:.1f}, {z.hi_mse:.1f}]", axis=1)
     print()
-    print("worth in monitored events, closed form (k_eq_mse; Methods, equation (5)), 95% interval from",
+    print("worth in monitored events, closed form (k_eq_mse; earlier measure), 95% interval from",
           NBOOT_MSE, "site resamples")
     print(r.pivot(index="method", columns="pollutant", values="txt").loc[LEVELS, list(C.POLS)].to_string())
 

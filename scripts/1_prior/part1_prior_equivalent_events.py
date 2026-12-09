@@ -6,7 +6,8 @@ to the site's true SMC and can be treated as the reference, as in McCarthy's des
 mean, background, background + co-monitored; site-held-out predictions), the error is ln(prediction / full-record
 SMC).
 
-Worth quoted in the paper (Methods, equation (5)), column k_eq_mse, in closed form:
+Closed-form worth over the full-record benchmark, column k_eq_mse (an earlier measure; the worth in the paper, Methods
+equation (5), is R/P0 from part2_prior_worth_ci.py):
     k_eq_mse = rbar / mse
   rbar  mean over the evaluation sites of the within-site variance of ln EMC (divisor n: numpy var, ddof=0)
   mse   mean squared error of the prior over the same sites (prior mean - observed ln SMC, the site mean of ln EMC
@@ -15,7 +16,7 @@ The mean of k events drawn with replacement from a site's record has a mean squa
 the full-record mean, so k_eq_mse is the number of events at which monitoring only is as accurate as the prior. It
 needs no random draws and is defined below one event as well.
 
-Comparison (not the worth quoted in the paper), from resampled events: for each site, k events are drawn with
+Comparison, from resampled events: for each site, k events are drawn with
 replacement (B draws) and the monitoring-only estimate is the mean ln EMC of the draws; its error is the ln ratio to
 the full-record SMC (McCarthy). Errors are pooled over sites (equal weight per site).
   k_eq_factor  events at which the F90 of monitoring only (factor within which 90% of the estimates agree with the
@@ -64,7 +65,7 @@ def k_eq(curve, target):
 
 
 def k_eq_mse(var_n, lr):
-    """Closed-form worth (Methods, equation (5)): mean within-site variance of ln EMC (var_n, divisor n, one value per
+    """Closed-form worth (earlier measure; see the module docstring): mean within-site variance of ln EMC (var_n, divisor n, one value per
     evaluation site) over the mean squared error of the prior at the same sites (lr = prior mean - observed ln SMC)."""
     return float(np.mean(var_n) / np.mean(np.square(lr)))
 
@@ -109,7 +110,7 @@ def main():
     pd.concat(curves).to_csv(G.OUT / "part1_monitoring_only_curves.csv", index=False)
     P = list(C.POLS)
     fmt = lambda v: "< 1" if np.isnan(v) else f"{v:.1f}"
-    print("worth in monitored events, closed form (k_eq_mse = rbar / mse; Methods, equation (5))")
+    print("worth in monitored events, closed form (k_eq_mse = rbar / mse; earlier measure)")
     print(r.pivot(index="level", columns="pollutant", values="k_eq_mse").loc[LEVELS, P].round(2).to_string())
     print("rbar:", {p: round(float(v), 4) for p, v in r.groupby("pollutant").rbar.first().loc[P].items()})
     for col in ("k_eq_factor", "k_eq_rmse"):
