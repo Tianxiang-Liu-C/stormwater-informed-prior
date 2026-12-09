@@ -9,7 +9,7 @@ Run in this order, after Parts 1 and 2 (step numbers as in the main README). Out
 | 12 | `p0_reference_nsqd.py` | `p0_reference_nsqd.csv` | NSQD prior variances (`P0_ref`, over the evaluated NSQD sites with at least 20 events) used in the new regions |
 | 14 | `part3_initial_smc_nl.py city` | `part3_initial_smc_nl_city.csv`, `part3_initial_smc_nl_city_sites.csv` | Dutch prior SMCs (target city held out), as a check of step 16a |
 | 15 | `part3_local_sites_crossover.py` | `part3_local_sites_crossover.csv`, `..._summary.csv` | earlier analysis, not in the paper |
-| 16a | `part3_transfer_priors.py` | `part3_transfer_priors.pkl` | priors of the target sites: prior 1 (NSQD national mean) and prior 2 without local data; prior 2 retrained with the other local sites, for every hold-out set of one and two sites; the pickle is also read by the new-region analysis (step 28) as a check |
+| 16a | `part3_transfer_priors.py` | `part3_transfer_priors.pkl` | priors of the target sites: prior 1 (NSQD national mean) and prior 2 without local data; prior 2 retrained with the other local sites, for every hold-out set of one and two sites; the pickle is also an input of the new-region analysis (step 28): the target sites, observed SMCs, US-model predictions and NSQD national level behind Fig. 4 and Supplementary Tables 5, 6 and 8 |
 | 16b | `part3_transfer_events.py` | `transfer_five_approaches_seeds_boots.pkl`, `fig4_transfer_events.csv` | events needed in the earlier transfer analysis (not in the paper); step 17 turns them into `transfer_five_approaches.csv`, read by step 28 |
 | 16c | `part3_transfer_prior_error.py` | `prior_err_abroad.csv` | prior error before monitoring and the prior variances used (earlier transfer analysis, not in the paper) |
 

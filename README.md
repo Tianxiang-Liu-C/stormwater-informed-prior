@@ -141,7 +141,7 @@ Supplementary Information
 | Supplementary Data 1 (national stormwater concentrations) | `4_new_regions/build_supp_data1.py` | `data/new_regions/country`, `run_new_regions.py` |
 
 `make_si.py` writes the file names and caption numbers of the drafting order (mapped to the final items in its
-docstring); the docstrings of the other scripts give the final numbers. The NSQD reference prior variances
+docstring); the docstrings of the scripts behind the final items give the final numbers. The NSQD reference prior variances
 (`p0_reference_nsqd.py`) set the prior variance in the new regions.
 
 ## Environment

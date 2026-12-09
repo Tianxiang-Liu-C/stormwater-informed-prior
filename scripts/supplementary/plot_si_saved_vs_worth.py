@@ -1,5 +1,5 @@
 """Draft panel: events saved by each prior against its worth k_eq = R / P0 (NSQD sites with at least 20 events).
-Colours = priors (as in Fig. 3), symbols = pollutants (as in Supplementary Fig. 9). Solid line 1:1 (saving equal to
+Colours = priors (as in Fig. 3), symbols = pollutants (as in Supplementary Fig. 7). Solid line 1:1 (saving equal to
 the worth); dashed line, the median ratio over the priors that do not meet the target alone. TN priors 2 and 3 meet
 the target alone, so their saving is capped by the events monitoring only needs (open symbols).
 Output: <FIG_DIR>/saved_vs_worth.png/.pdf."""

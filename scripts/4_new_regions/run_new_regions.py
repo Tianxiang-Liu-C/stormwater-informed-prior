@@ -1,4 +1,4 @@
-"""New regions: Fig. 4, Supplementary Tables 5-8 and Supplementary Data 1 (the Netherlands, Sweden and Melbourne,
+"""New regions: Fig. 4, Supplementary Tables 5, 6 and 8 and Supplementary Data 1 (the Netherlands, Sweden and Melbourne,
 Australia; 13 region-pollutant pairs).
 
 The scripts of this folder run in a run folder, <OUTPUT_ROOT>/new_regions, which this script fills first:
@@ -14,7 +14,7 @@ Steps
   melb_priors, swe_base   site-information priors of the Australian and Swedish sites
   nl_B ... nl_B3          the three regions with all priors (run side by side)
   lc, site                Fig. 4c (prior as local sites are added) and Fig. 4b (single TSS sites)
-  pack, model_family, tables   Fig. 4 data pack; US-model prior check; Supplementary Tables 5-8
+  pack, model_family, tables   Fig. 4 data pack; US-model prior check; Supplementary Tables 5, 6 and 8
   supp_data1              Supplementary Data 1 -> <OUTPUT_ROOT>/supplementary_data/Supplementary_Data_1.xlsx
 Needs README steps 1, 2, 11, 12, 16 and 17, and the Melbourne tables in data/melbourne (not public; data/README.md).
 The scripts use Windows path separators. About 1.5 h (the regions side by side).

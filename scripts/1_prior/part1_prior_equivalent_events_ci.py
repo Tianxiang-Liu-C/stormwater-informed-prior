@@ -1,7 +1,8 @@
 """Site-bootstrap 95% intervals for the equivalent events of each prior (full-record benchmark, as
 part1_prior_equivalent_events.py).
 
-Worth quoted in the paper (Methods, equation (5); columns k_eq_mse, lo_mse, hi_mse on the rows of the three priors):
+Closed-form worth over the full-record benchmark (columns k_eq_mse, lo_mse, hi_mse on the rows of the three priors; the
+worth reported in the paper, R/P0 as given to the filter, is computed by part2_prior_worth_ci.py):
 k_eq_mse = rbar / mse in closed form. In each of NBOOT_MSE replicates the evaluation sites are resampled with
 replacement (the same resampled sites for the three priors) and rbar and mse are recomputed from them; no events are
 resampled. These replicates use their own random generator (SEED_MSE), so the columns below do not depend on them.
@@ -11,7 +12,8 @@ give the monitoring-only errors; the prior error is ln(prediction / full-record 
 sites are resampled with replacement, the F90 (precision.spread) of monitoring only and of each prior is recomputed
 from the resampled sites only, and k_eq (k_eq_factor of part1_prior_equivalent_events.py; for monitoring only, the
 events to the target precision) is re-derived with the same log-k interpolation.
-Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (Supplementary Fig. 6 and Table 4)."""
+Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (read by
+plot_fig3_prior_then_assimilation.py --worth; Supplementary Fig. 6 and Table 4 use part2_prior_worth_ci.py)."""
 import sys
 from pathlib import Path
 

@@ -32,7 +32,8 @@ scripts behind them are listed in README.md (section "Paper items and scripts", 
   Fig_S14_local_sites_crossover           not in the final SI    f_crossover
   Fig_S6_single_site                      not in the final SI    f_single
   Fig_S7_accuracy_crps                    not in the final SI    f_accuracy
-Final Supplementary Tables 3 and 5-9 come from other scripts (README.md). The captions of Fig_S15-S18 are read from
+Final Supplementary Tables 3, 5, 6, 8 and 9 come from other scripts, and Table 7 is text
+(README.md). The captions of Fig_S15-S18 are read from
 captions/ next to this script (Fig_S16: the final caption of Supplementary Fig. 7; the other three are not in the
 final SI)."""
 import sys

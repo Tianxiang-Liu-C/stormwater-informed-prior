@@ -1,5 +1,6 @@
-"""Fig. 4 (transfer to new regions), Nature double column (183 mm).
-Paper version: --two --box --plain -> <FIG_DIR>/fig4_transfer_events.png/.pdf
+"""Earlier Fig. 4 design (transfer to new regions; not in the paper, whose Fig. 4 is drawn by
+scripts/figures/fig4_new_regions/fig4_v43.py), Nature double column (183 mm).
+Version run by step 23: --two --box --plain -> <FIG_DIR>/fig4_transfer_events.png/.pdf
   a, b  Monitored events needed to reach the target precision in the Netherlands (a) and Melbourne (b), each site
         held out in turn: monitoring only, the US prior (site information without co-pollutants)
         with no local data, and the prior retrained with the other local sites.
@@ -134,7 +135,7 @@ def summary(ax, r, part=None):
         cols.append((None, (100 * (k[A[0]] - k[a]) / k[A[0]]).to_numpy(), STY[a][0], k.index.get_level_values(0)))
     names = ["United\nStates\n(Fig. 3)", "New region,\nno local\ndata", "New region,\nretrained\nlocally"]
     ax.axhline(0, color="0.55", ls=(0, (3, 2)), lw=0.7, zorder=1)   # 0 = no events saved (monitoring only); grey
-    # dashed and unlabelled, as in Supplementary Fig. 7c (the y axis already measures the saving against monitoring only)
+    # dashed and unlabelled, as in Fig_S18c, plot_si_transfer_five_approaches.py (the y axis already measures the saving against monitoring only)
     box = "--box" in sys.argv
     if box:                                                 # box = quartiles, whiskers 1.5 IQR; every case drawn
         tint = {"0.6": "0.9", STY[A[1]][0]: "#C9DDEF", STY[A[2]][0]: "#EBCFDF"}

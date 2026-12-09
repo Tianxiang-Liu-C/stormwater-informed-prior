@@ -24,8 +24,8 @@ the full-record SMC (McCarthy). Errors are pooled over sites (equal weight per s
   k_eq_rmse    the same with the root mean squared ln ratio of the draws, extrapolated with RMSE(k) ~ 1/sqrt(k) below
                one event (the resampled counterpart of k_eq_mse; differs from it by Monte Carlo noise and the log-k
                interpolation only)
-Outputs (<OUTPUT_ROOT>/geo_smc): part1_prior_equivalent_events.csv (worth of each prior; Supplementary Fig. 6 and
-Table 4) and part1_monitoring_only_curves.csv (monitoring-only ratio quantiles by k).
+Outputs (<OUTPUT_ROOT>/geo_smc): part1_prior_equivalent_events.csv (an earlier measure of the worth, read by
+plot_fig3_prior_then_assimilation.py; the worth in Supplementary Fig. 6 and Table 4 is from part2_prior_worth_ci.py) and part1_monitoring_only_curves.csv (monitoring-only ratio quantiles by k).
 """
 import sys
 from pathlib import Path
