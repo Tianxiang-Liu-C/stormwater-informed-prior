@@ -9,7 +9,7 @@ seeds and inverse-variance weighted HGB as part1_information_groups.py; the eigh
 part1_within_group_shapley_contexts.csv (per context). Run with OMP_NUM_THREADS=1; workers set by --jobs
 (7232 variable sets x 5 folds per pollutant; Pb, the smallest, took 5.5 min with 8 workers on a 14-core laptop, all
 six pollutants roughly 35-65 min).
-Supplementary Fig. 12 and Supplementary Table 5."""
+Supplementary Fig. 8 and Supplementary Table 10."""
 import itertools
 import math
 import sys

@@ -12,7 +12,7 @@ q chosen from a grid by leave-one-site-out (minimum squared error vs the referen
 Coverage: 90% predictive interval for the reference, var = P_k + 3.85 q + R/10 (random-walk drift over the next
 10 events plus their sampling noise).
 Outputs (<OUTPUT_ROOT>/part2_full_record): part2_kalman_drift_summary.csv and part2_kalman_drift_q.csv
-(Supplementary Table 7)."""
+(not in the final SI)."""
 import sys
 from pathlib import Path
 

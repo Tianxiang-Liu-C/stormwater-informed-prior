@@ -1,4 +1,4 @@
-"""Source data of Figs 1-4: one Excel file per figure, with the figure noted in the file (Nature Water, 'Source Data').
+"""Source data of Figs 1-3: one Excel file per figure, with the figure noted in the file (Nature Water, 'Source Data').
 
 Each workbook has a sheet 'Info' (what each sheet holds) and one sheet per panel with the plotted values, read from
 the same files as the figure scripts:
@@ -8,10 +8,10 @@ the same files as the figure scripts:
           (plot_information_groups_rmse.py --nse)
   Fig. 3  a: TSS, 90% interval of the estimated / observed SMC against the number of monitored events, the prior alone
           (k = 0) and the events needed; b: events needed, all pollutants (plot_fig3_prior_then_assimilation.py)
-  Fig. 4  a, b: events needed in the Netherlands and Melbourne; c: share of events saved, with the box-plot
-          statistics as drawn (plot_fig4_transfer_events.py --two --box --plain)
-Values are stored at full precision (Excel shows them rounded). Run after steps 1-16 (README).
-Output: <OUTPUT_ROOT>/source_data/Source_Data_Fig1.xlsx ... Source_Data_Fig4.xlsx (needs openpyxl).
+  Fig. 4 is written by scripts/figures/fig4_new_regions/make_source_data_fig4.py; fig4() below belongs to the earlier
+          Fig. 4 design (plot_fig4_transfer_events.py) and is not called.
+Values are stored at full precision (Excel shows them rounded). Run after steps 1-22 (README).
+Output: <OUTPUT_ROOT>/source_data/Source_Data_Fig1.xlsx ... Source_Data_Fig3.xlsx (needs openpyxl).
 """
 import sys
 from pathlib import Path

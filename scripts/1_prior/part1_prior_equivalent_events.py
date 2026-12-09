@@ -25,7 +25,7 @@ the full-record SMC (McCarthy). Errors are pooled over sites (equal weight per s
                one event (the resampled counterpart of k_eq_mse; differs from it by Monte Carlo noise and the log-k
                interpolation only)
 Outputs (<OUTPUT_ROOT>/geo_smc): part1_prior_equivalent_events.csv (worth of each prior; Supplementary Fig. 6 and
-Table 3) and part1_monitoring_only_curves.csv (monitoring-only ratio quantiles by k).
+Table 4) and part1_monitoring_only_curves.csv (monitoring-only ratio quantiles by k).
 """
 import sys
 from pathlib import Path

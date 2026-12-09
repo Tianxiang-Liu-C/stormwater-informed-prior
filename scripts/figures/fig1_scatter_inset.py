@@ -1,5 +1,5 @@
 """Fig. 1 data parts (the figure itself was assembled in Visio from these PNGs).
-1. v9_scatter_prior3.png: predicted (prior 3, site information including co-pollutants; site held out) against
+1. v9_scatter_prior3.png: predicted (prior 3, full site information; site held out) against
    observed ln SMC for TSS at NSQD sites with at least 20 events; band = prediction +- 1.645 sqrt(P0), P0 = prior
    error variance of prior 3 for TSS (mean of the leave-one-site-out values, part2_full_record_summary.csv); the
    vertical bar marks the 90% prior interval (labelled P0) at the median prediction (mu-hat_0).

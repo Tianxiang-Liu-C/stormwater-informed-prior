@@ -33,7 +33,8 @@ scripts behind them are listed in README.md (section "Paper items and scripts", 
   Fig_S6_single_site                      not in the final SI    f_single
   Fig_S7_accuracy_crps                    not in the final SI    f_accuracy
 Final Supplementary Tables 3 and 5-9 come from other scripts (README.md). The captions of Fig_S15-S18 are read from
-captions/ next to this script."""
+captions/ next to this script (Fig_S16: the final caption of Supplementary Fig. 7; the other three are not in the
+final SI)."""
 import sys
 from pathlib import Path
 
@@ -298,7 +299,7 @@ def f_scatter():
     fig.subplots_adjust(left=0.08, right=0.98, top=0.88, bottom=0.07)
     fig_done(fig, "Fig_S2_predicted_vs_observed",
              "Supplementary Fig. 2 | Prior SMC against observed SMC. a, Site-held-out predictions with prior 2 (site "
-             "information without co-pollutants; blue) and prior 3 (site information including co-pollutants; red); line, 1:1; shading, within a factor of two. "
+             "information without co-pollutants; blue) and prior 3 (full site information; red); line, 1:1; shading, within a factor of two. "
              "b, Predicted/observed SMC for the three priors; boxes, interquartile range; whiskers, 5th–95th percentiles; "
              "numbers, share of sites within a factor of two.")
 
@@ -742,7 +743,7 @@ def f_crossover():
 
 def f_saving():
     # figures drawn (and copied to the SI folder) by plot_si_prior_error_new_regions.py, plot_si_saving_factors_us.py,
-    # plot_si_what_sets_saving.py and plot_si_transfer_five_approaches.py; captions (final numbering) from captions/
+    # plot_si_what_sets_saving.py and plot_si_transfer_five_approaches.py; captions from captions/ (see the docstring)
     for name in ("Fig_S15_prior_error_new_regions", "Fig_S16_what_sets_saving_usa", "Fig_S17_what_sets_saving_new_regions",
                  "Fig_S18_transfer_five_approaches"):
         if not (OUT / f"{name}.png").exists():

@@ -8,7 +8,8 @@ c TSS: monitoring combined with each prior (precision-weighted updating); dashed
 d Events needed with each prior, all pollutants.
 Red ticks in b and d = events monitoring only needs. Priors are offset vertically in b and d in the same order.
 --cd: main-text Fig. 3 = c, d relabelled a, b.
---worth: the worth of each prior in monitored events (Supplementary Fig. 6), two panels with their own content;
+--worth: the worth of each prior in monitored events (earlier version of Supplementary Fig. 6, which is now drawn by
+  plot_si_prior_worth_six.py), two panels with their own content;
   the worth is k_eq = R / P0 as the filter uses them (part2_prior_worth_ci.py; Methods, equation (5)), not the
   F90-based equivalent events that a and b of the 2 x 2 figure draw.
   a TSS: error standard deviation of the monitoring-only estimate on the ln scale, sqrt(R / k), against k; each
@@ -21,7 +22,7 @@ Bars at k = 0 (the prior alone), tick 0 labelled '0' over a smaller '(prior)' (-
 Paper versions:
   Fig. 3                      --f90 --nofill --cd --ticks1 --dots --shade=inside --stated0
                               -> <FIG_DIR>/fig3_prior_then_assimilation_f90_nofill_cd_t1_dots_shade_inside_stated0.png/.pdf
-  Supplementary Fig. 6        --nofill --worth  -> <FIG_DIR>/prior_worth_events_nofill.png/.pdf
+  earlier Supp. Fig. 6         --nofill --worth  -> <FIG_DIR>/prior_worth_events_nofill.png/.pdf
 Inputs: part1_prior_equivalent_events.py, part1_monitoring_only_curves.csv, part2_full_record.py; with --worth also
 part1_prior_equivalent_events_ci.py."""
 import sys
@@ -50,7 +51,7 @@ COPRIOR = "#C0392B"
 COL = dict(zip(LEVELS, [C.NATIONAL, C.BACKGROUND, COPRIOR]))
 TXT = dict(zip(LEVELS, ["#6E6E6E", C.BACKGROUND, COPRIOR]))
 LAB = dict(zip(LEVELS, ["Prior 1: NSQD national mean", "Prior 2: site information (no co-pollutants)",
-                        "Prior 3: full site information"]))  # numbered as in Supplementary Figs 9 and 10
+                        "Prior 3: full site information"]))  # as in Supplementary Fig. 7
 DY = dict(zip(LEVELS, [0.25, 0.0, -0.25]))
 EX = "TSS"
 XMAX, KPLOT = 13, 16

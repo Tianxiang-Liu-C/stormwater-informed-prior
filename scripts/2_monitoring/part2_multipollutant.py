@@ -1,7 +1,8 @@
 """Multi-pollutant assimilation: does monitoring the other pollutants in the same events help the target SMC?
 
 Same sites, reference, draws and criterion as part2_full_record.py (long-record sites >= 20 events, full-record
-geometric-mean SMC as reference, k events drawn with replacement, B = 1000, McCarthy 90%-interval width < 1.0).
+geometric-mean SMC as reference, k events drawn with replacement, B = 1000, target precision of src/precision.py,
+90% within a factor of 1.62).
 State = site ln SMC of the target and of every co-pollutant that has a background prediction at the site.
 Prior N(mu0, P0): mu0 = site-held-out background predictions (Part 1); P0 = covariance of prior errors across
 pollutants, mean(e_q e_r) minus the sampling noise of the observed SMCs (R_qr n_qr / (n_q n_r)); the target's own
@@ -14,7 +15,7 @@ Scenarios for the target T after k drawn events:
   M1 target only         background prior + T measured (= univariate Part 2 result)
   M2 co-pollutants only  background prior + the other pollutants measured in the same events, T not analysed
   M3 all pollutants      background prior + T and the other pollutants
-Output: <OUTPUT_ROOT>/part2_full_record/part2_multipollutant_summary.csv (+ curves; Supplementary Table 6).
+Output: <OUTPUT_ROOT>/part2_full_record/part2_multipollutant_summary.csv (+ curves; not in the final SI).
 --national: same with the NSQD national-mean prior for every pollutant (suffix _national)."""
 import sys
 from pathlib import Path

@@ -2,6 +2,8 @@
 #   A  how each prior is built (words only)        B  events needed, 3 x 2 design        C  the country term
 # Names: US mean / US site model / Country literature (without local data; the US priors include the country term);
 #        Corrected US mean / Retrained US site model / Local mean (with local sites).
+# Final SI: A = Supplementary Table 8, B = Table 6, C = Table 5; final names US-mean, US-model, Literature, Corrected
+#        US-mean, Retrained US-model and Local-mean prior (README.md).
 # Data: option-B reruns (Netherlands nl_tkn_check_B3.csv, Melbourne melb_aug2_B2.csv, Sweden sweden_p2_B2_eval.csv).
 import os
 import os, html
@@ -87,7 +89,7 @@ H.append('<p><b>Supplementary Table A | Priors used in the new regions.</b> Each
          'Country term, the variance of national levels around the US mean (Supplementary Note 2). Error variances are net of the sampling variance of the observed '
          'SMCs. Shrinkage: weight <i>m</i>/(<i>m</i> + 16) on the local value for <i>m</i> other local sites. Dutch TN is Kjeldahl nitrogen: the US mean, its variance and '
          '<i>R</i> are those of NSQD Kjeldahl nitrogen, and the prediction of the site model is shifted by the NSQD difference between Kjeldahl and total nitrogen. '
-         'Equations are in Supplementary Note 2.</p>')
+         'Equations (6)–(9) are in Methods.</p>')
 H.append('<table><tr class="top h2"><th class="l">Prior</th><th class="l">Variant of</th><th class="l">Prior centre</th><th class="l">Prior variance</th><th class="l"><i>R</i></th></tr>')
 for i, d in enumerate(DEF):
     if d[1] is None:
@@ -114,7 +116,7 @@ H.append('<p><b>Supplementary Table B | Events needed in the new regions.</b> Mo
          'Priors as in Supplementary Table A; without local data, the two US priors include the country term (Supplementary Table C gives them without it). '
          'Bold, more events than monitoring only; 0, the prior alone meets the target; –, no literature level for this pollutant (in the summary rows these two pairs '
          'take the US mean). With local sites, all other local sites are used (3–18); the corrected US mean then approaches the local mean by construction, and the US '
-         f'mean matters when there are no or few local sites (Fig. 4d). The medians of the share saved differ between columns more than the events do: pair by pair, the '
+         f'mean matters when there are no or few local sites (Fig. 4c). The medians of the share saved differ between columns more than the events do: pair by pair, the '
          f'retrained US site model needed fewer events than the corrected US mean in {int((de < -0.05).sum())} pairs and more in {int((de > 0.05).sum())} '
          f'(median paired difference in the share saved, {float(ds.median()):.1f} percentage points). Without local data, the US site model needed fewer events than the '
          f'US mean in {int((dm < -0.05).sum())} pair and more in {int((dm > 0.05).sum())}. Correcting the US site model with the local sites in the same way as the US mean, '

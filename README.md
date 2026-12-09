@@ -91,7 +91,7 @@ Runtimes: Windows 11 laptop (Intel i9-12900H, 14 cores, 16 GB).
 | 21 | `scripts/figures/plot_information_groups_rmse.py --nse` | Fig. 2 | 4 s |
 | 22 | `scripts/figures/plot_fig3_prior_then_assimilation.py --f90 --nofill --cd --ticks1 --dots --shade=inside --stated0`, then `--nofill --worth`; `scripts/supplementary/plot_si_prior_worth_six.py` | Fig. 3; Supplementary Fig. 6 | 10 s |
 | 23 | `scripts/figures/plot_fig4_transfer_events.py --two --box --plain` | earlier Fig. 4 design (not in the paper) | 3 s |
-| 28 | `scripts/4_new_regions/run_new_regions.py` | `new_regions/` (country term, the three regions, Fig. 4 data pack, Supplementary Tables 5-8); `supplementary_data/Supplementary_Data_1.xlsx` | about 1.5 h |
+| 28 | `scripts/4_new_regions/run_new_regions.py` | `new_regions/` (country term, the three regions, Fig. 4 data pack, Supplementary Tables 5, 6 and 8); `supplementary_data/Supplementary_Data_1.xlsx` | about 1.5 h |
 | 29 | `scripts/supplementary/prior3/rank_prior3_current.py`, `rank_prior3.py`, `nse_earlier.py`, `p3_savings_earlier.py` (output folder `OUTPUT_ROOT/prior3`) | `prior3/` (Supplementary Tables 3 and 9) | about 3 h |
 | 30 | `scripts/figures/fig4_new_regions/fig4_v43.py`, then `make_source_data_fig4.py` | Fig. 4; `source_data/Source_Data_Fig4.xlsx` | 10 s |
 | 24 | `scripts/supplementary/plot_within_group_bubbles.py --all` | Supplementary Fig. 8 | 4 s |
@@ -128,18 +128,20 @@ Supplementary Information
 | Supplementary Fig. 7 (what sets the events a prior saves, USA) | `plot_si_saving_factors_us.py` | `part2_p0_scaling_nsqd.py` |
 | Supplementary Fig. 8 (contribution of each variable) | `plot_within_group_bubbles.py --all` | `part1_within_group_shapley.py` |
 | Supplementary Fig. 9 (weight of the prior against monitored events) | `make_si.py` (`f_gain`) | `part2_full_record.py` |
-| Supplementary Table 1 (sites and events) | `make_si.py` (`t_data`), new-region columns from the region inputs | `part1_mccarthy_threshold.py`, `part1_geo_smc.py`, `part2_full_record.py`, `data/new_regions`, `data/netherlands` |
+| Supplementary Table 1 (sites and events) | `make_si.py` (`t_data`) for the NSQD site counts; the event counts and the new-region columns were counted from `data/nsqd/nsqd_events.csv` and the region inputs of `run_new_regions.py` (the Netherlands and Melbourne columns written by `t_data` are those of the earlier transfer analysis) | `part1_mccarthy_threshold.py`, `part1_geo_smc.py`, `part2_full_record.py`, `data/new_regions`, `data/netherlands`, `data/melbourne` |
 | Supplementary Table 2 (variables in each information group) | `make_si.py` (`t_vars`) | `src/part1_layers_landuse_pct.py`, `src/part1_v3_conditional_value.py` |
 | Supplementary Table 3 (ranking of sites within held-out states) | `prior3/rank_prior3_current.py`, `rank_prior3.py`, `nse_earlier.py` | `part1_geo_smc.py` |
 | Supplementary Table 4 (worth of each prior; bottom block, events saved with whole sites, cities or states held out) | `make_si.py` (`t_keq`); bottom block from `grouped_cv/grouped_cv_events.csv` | `part2_prior_worth_ci.py`, `part2_saved_ci.py`, `part2_full_record.py`, `part2_grouped_cv.py` |
-| Supplementary Tables 5-8 (country term; events needed in the new regions; site information there; the priors) | `4_new_regions/si_plan/build_tables_v2.py` | `run_new_regions.py` |
+| Supplementary Tables 5, 6 and 8 (country term; events needed in the new regions; the priors) | `4_new_regions/si_plan/build_tables_v2.py` (drafts C, B and A, with the drafting names of the priors: US mean, US site model, Country literature, Corrected US mean, Retrained US site model, Local mean) | `run_new_regions.py` |
+| Supplementary Table 7 (site information in the test regions) | text | sources in `data/README.md` |
 | Supplementary Table 9 (prior 3 with co-pollutants from earlier storms) | `prior3/p3_savings_earlier.py` | `part2_full_record.py` |
 | Supplementary Table 10 (contribution of each variable) | `make_si.py` (`t_within`) | `part1_within_group_shapley.py` |
-| Supplementary Table 11 (calibration of the prior and posterior SMC) | `make_si.py` (`t_coverage`) | `part2_full_record.py` (`coverage_k0`, and `coverage90` of the curves) |
+| Supplementary Table 11 (calibration of the prior and posterior SMC) | from `part2_full_record_summary.csv` (`coverage_k0`, k = 0) and `part2_full_record_curves.csv` (`coverage90` at k = 1, 3, 10 and 30); `make_si.py` (`t_coverage`) writes the k = 3 and 10 columns only | `part2_full_record.py` |
 | Supplementary Note 2 (country term) | text | `run_new_regions.py` (`re_v5_tauUS_point.csv`, `loo_country_v5_B.csv`) |
 | Supplementary Data 1 (national stormwater concentrations) | `4_new_regions/build_supp_data1.py` | `data/new_regions/country`, `run_new_regions.py` |
 
-`make_si.py` writes the file names of the drafting order (listed in its docstring). The NSQD reference prior variances
+`make_si.py` writes the file names and caption numbers of the drafting order (mapped to the final items in its
+docstring); the docstrings of the other scripts give the final numbers. The NSQD reference prior variances
 (`p0_reference_nsqd.py`) set the prior variance in the new regions.
 
 ## Environment
@@ -152,7 +154,7 @@ change results at the level of 1e-16 with a different number of threads.
 ## Reproducibility
 
 The first version of this release reproduced the authors' archived outputs byte for byte from the input tables in
-`data/`. This version follows the revised manuscript (December 2026): the target precision of 90% of the estimates
+`data/`. This version follows the submitted manuscript (December 2026): the target precision of 90% of the estimates
 within a factor of 1.62 of the observed SMC (`src/precision.py`) and the minimum events it implies; the prior variance
 as the noise-corrected mean squared error; the worth of a prior as R/P0; the new-region analysis with the country term
 and Sweden; and the analyses of prior 3 with co-pollutants from earlier storms.

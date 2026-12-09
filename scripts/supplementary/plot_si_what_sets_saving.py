@@ -1,12 +1,12 @@
-"""Supplementary Fig. 10 (file name Fig_S17_..., the numbering before the final SI order): what sets the events a
-prior saves in the new regions (the NSQD counterpart is plot_si_saving_factors_us.py, Supplementary Fig. 9).
+"""Earlier transfer analysis, not in the final SI (file name Fig_S17_...): what sets the events a
+prior saves in the new regions (the NSQD counterpart is plot_si_saving_factors_us.py, Supplementary Fig. 7).
 Events needed (fraction of monitoring only)
 a, against the prior's error, with the Kalman-filter theory for a prior variance stated equal to the actual error:
    1 - (sigma*/RMSE)^2;
 b, the same fraction against the prior variance stated to the filter relative to the realized prior MSE (b), each
    relative to its R, because the filter weighs the prior against each event by P0/R and R without local data comes
    from the NSQD: b = (P0 / R given to the filter) / (MSE / realized R); dashed, monitoring only; black dashed, the
-   USA fit of Supplementary Fig. 9b;
+   USA fit of Supplementary Fig. 7b;
 c, against the theory with the stated variance (a = MSE/sigma*^2, b as in b; f_needed = smallest f from which
    a(1 + f a b^2)/(1 + f a b)^2 stays <= 1; Supplementary Note 1).
 
@@ -112,11 +112,11 @@ pa.set_ylabel("Events needed\n(fraction of monitoring only)")
 pa.set_title("Prior error", fontsize=7.5)
 
 # b: events needed (as in a and c) against the stated variance relative to the realized MSE (axes as in
-# Supplementary Fig. 9b)
+# Supplementary Fig. 7b)
 pb.axhline(1.0, color="0.55", ls=(0, (3, 2)), lw=0.7, zorder=0)
 pb.axvline(1.0, color="0.55", ls=":", lw=0.7, zorder=0)
 pb.text(13, 1.02, "monitoring only", fontsize=5.6, color="0.4", ha="right", va="bottom")
-uf = pd.read_csv(OUT / "Fig_S16_what_sets_saving_usa_bfit_events.csv").iloc[0]   # USA fit (Supplementary Fig. 9b)
+uf = pd.read_csv(OUT / "Fig_S16_what_sets_saving_usa_bfit_events.csv").iloc[0]   # USA fit (Supplementary Fig. 7b)
 xb = np.exp(np.linspace(np.log(uf.b_min), np.log(uf.b_max), 300))
 Lx = np.log(xb)
 yb = uf.c0 + uf.cL * Lx ** 2 * (Lx < 0) + uf.cR * Lx ** 2 * (Lx > 0)
@@ -155,7 +155,7 @@ for ax, l in zip((pa, pb, pc), "abc"):
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(labelsize=6.2)
 fig.tight_layout(w_pad=1.0, rect=(0, 0.13, 1, 1))
-# legend as in Supplementary Fig. 9: colour = prior (patches), symbol = region; lines labelled in the panels
+# legend as in Supplementary Fig. 7: colour = prior (patches), symbol = region; lines labelled in the panels
 hb = [Patch(facecolor=NOLOC, edgecolor="none", label="Prior 2, no local data"),
       Patch(facecolor=RETR, edgecolor="none", label="Prior 2, retrained with other local sites")]
 hl = [Line2D([], [], marker="o", ls="", color="0.45", ms=4.6, label="Netherlands"),

@@ -1,4 +1,4 @@
-"""Supplementary Fig. 7 (file name Fig_S18_..., the numbering before the final SI order): storm events needed in the
+"""Earlier transfer analysis, not in the final SI (file name Fig_S18_...): storm events needed in the
 new regions with monitoring only and four priors (Fig. 4 shows three of these five approaches).
 
 a, b  Netherlands and Melbourne (each site held out in turn): events needed with
@@ -12,7 +12,7 @@ c     Share of the monitored events saved relative to monitoring only for each p
 Inputs (<OUTPUT_ROOT>/part3_generalization, written by the transfer analysis, scripts/3_transfer/README.md):
 transfer_five_approaches_seeds_boots.pkl (events needed and the paired bootstrap resamples) and
 fig4_transfer_events.csv; the three approaches shared with Fig. 4 must reproduce fig4_transfer_events.csv exactly
-(checked below). Outputs: transfer_five_approaches.csv (Supplementary Table 4), <FIG_DIR>/<NAME>.png/.pdf, copied to
+(checked below). Outputs: transfer_five_approaches.csv (read by step 28), <FIG_DIR>/<NAME>.png/.pdf, copied to
 <SI_DIR>.
 """
 import sys

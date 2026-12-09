@@ -1,5 +1,5 @@
 """How many local units does the mean of local sites need to match the US model updated with local data?
-(Supplementary Fig. 11.)
+(Earlier analysis, not in the paper.)
 
 For every target site, n other local units (Dutch cities) are drawn at random (up to NSUB subsets, all subsets when
 fewer), never including the target's own unit, and three priors for the target's ln SMC are compared with its

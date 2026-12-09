@@ -26,7 +26,7 @@ which are not public) into a run folder, `OUTPUT_ROOT/new_regions`, and runs the
 | site | `country/run_B.py site` (`per_site_needed.py`) | single TSS sites (Fig. 4b) | `regions/per_site_needed_B.csv` |
 | pack | `country/run_B.py pack` (`build_fig4_pack.py`) | Fig. 4 data pack | `fig4_pack_B/` |
 | model_family | `country/model_family.py` | US-model prior corrected with local sites | `regions/model_family.csv` |
-| tables | `si_plan/build_tables_v2.py` | Supplementary Tables 5-8 (HTML draft and the events needed) | `si_plan/si_tables_draft.html`, `si_tables_draft_events.csv` |
+| tables | `si_plan/build_tables_v2.py` | Supplementary Tables 5, 6 and 8 (HTML drafts C, B and A, and the events needed) | `si_plan/si_tables_draft.html`, `si_tables_draft_events.csv` |
 | supp_data1 | `build_supp_data1.py` | Supplementary Data 1 | `OUTPUT_ROOT/supplementary_data/Supplementary_Data_1.xlsx` |
 
 Fig. 4 and its source data are then drawn by `scripts/figures/fig4_new_regions/fig4_v43.py` and

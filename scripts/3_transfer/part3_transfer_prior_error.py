@@ -1,5 +1,5 @@
-"""Prior error at the target sites of the new regions, before any event is monitored (Supplementary Figs 8, 10 and
-11); step 16c of the release (README).
+"""Prior error at the target sites of the new regions, before any event is monitored (earlier
+transfer analysis, not in the paper); step 16c of the release (README).
 
 For prior 2 without local data, prior 1 (NSQD national mean), prior 2 retrained with other local sites and the mean
 of other local sites (target site held out; part3_transfer_priors.py), with e = prior - observed ln SMC over the

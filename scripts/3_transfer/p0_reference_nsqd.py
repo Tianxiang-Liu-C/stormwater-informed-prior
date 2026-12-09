@@ -6,7 +6,7 @@ least part2_full_record.MIN_EVENTS = 20 events), the sites over which R is avera
 with R = within-site variance of ln EMC averaged over these sites (part2_full_record_summary.csv). The predictions
 themselves come from models fitted on all sites with at least the minimum number of events (part3_generalization.py).
 P0_ref_threshold_sites: the same over all those sites (the earlier definition), used only by
-part3_local_sites_crossover.py (Supplementary Fig. 11).
+part3_local_sites_crossover.py (not in the paper).
 Priors used in the new regions (src/part3_transfer.py):
   National mean (new state), Regional model (new state)   state held out: P0 of prior 1 and of prior 2 (the model with
                                                           the 16 regional variables) without other local sites

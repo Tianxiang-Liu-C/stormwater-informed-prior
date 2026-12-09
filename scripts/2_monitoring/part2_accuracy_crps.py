@@ -5,7 +5,7 @@ For each k = 0..KMAX (k = 0, the prior alone):
   log-RMSE  sqrt(mean over sites and draws of (estimate - reference)^2), reference = full-record SMC (ln)
   CRPS      of the Gaussian predictive distribution N(mu_k, P_k) for the reference (ln scale), mean over sites and
             draws; monitoring only uses N(ybar_k, R/k) with the pooled (leave-one-site-out) R.
-Output: <OUTPUT_ROOT>/part2_full_record/part2_accuracy_crps_curves.csv (Supplementary Fig. 15)"""
+Output: <OUTPUT_ROOT>/part2_full_record/part2_accuracy_crps_curves.csv (not in the final SI)"""
 import sys
 from pathlib import Path
 

@@ -5,7 +5,7 @@ within-site variance of ln EMC, divisor n - 1; P0 = mean squared prior error aga
 sampling variance of the observed SMC); k_eq = mean over the evaluated sites of R_i / P0_i, the column k0 of
 part2_full_record_summary.csv. In each of NBOOT resamples the evaluated sites are drawn with replacement (each drawn
 copy counts as a site) and R_i, P0_i and k_eq are recomputed in the same way; no events are resampled.
-Output: <OUTPUT_ROOT>/part2_full_record/part2_prior_worth_ci.csv (Supplementary Fig. 6b and Table 3)."""
+Output: <OUTPUT_ROOT>/part2_full_record/part2_prior_worth_ci.csv (Supplementary Fig. 6 and Table 4)."""
 import sys
 from pathlib import Path
 

@@ -6,6 +6,7 @@ scipy==1.14.1
 matplotlib==3.11.0
 joblib==1.4.2
 openpyxl==3.1.5           # Excel source data (make_source_data.py)
+XlsxWriter==3.2.9         # Supplementary Data 1 (scripts/4_new_regions/build_supp_data1.py)
 # optional: only for `make_si.py --pptx` (slide deck of the Supplementary Information)
 # python-pptx==1.0.2
 # Pillow==11.0.0

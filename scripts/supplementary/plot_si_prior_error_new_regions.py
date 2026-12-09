@@ -1,5 +1,5 @@
-"""Supplementary Fig. 8 (file name Fig_S15_..., the numbering before the final SI order): the prior SMC in the new
-regions for the four priors of Supplementary Fig. 7 (the predictions behind the events needed there).
+"""Earlier transfer analysis, not in the final SI (file name Fig_S15_...): the prior SMC in the new regions for the
+four priors of plot_si_transfer_five_approaches.py (the predictions behind the events needed there).
 
 a, b  Netherlands and Melbourne (each site held out in turn): ratio of the prior SMC to the full-record
       SMC at the target sites, per pollutant and prior; points, median over sites; bars, 5th-95th percentiles; log axis;
@@ -32,7 +32,7 @@ NAME = "Fig_S15_prior_error_new_regions"
 plt.rcParams.update({"font.family": "Arial", "font.size": 7, "axes.linewidth": 0.6,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6})
 
-PRI = ["NSQD national mean", "US prior, no local data", "Retrained", "Local mean"]      # as in Supplementary Fig. 7
+PRI = ["NSQD national mean", "US prior, no local data", "Retrained", "Local mean"]      # as in plot_si_transfer_five_approaches.py
 LAB = {"NSQD national mean": "Prior 1: NSQD national mean, no other local sites",
        "US prior, no local data": "Prior 2: site information, no other local sites",
        "Retrained": "Prior 2 retrained with other local sites",

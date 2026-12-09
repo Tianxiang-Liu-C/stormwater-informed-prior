@@ -126,7 +126,7 @@ One row per storm-sewer site.
 | column | content |
 |---|---|
 | `site` | site (= `location` in `stowa_samples.csv`) |
-| `city` | municipality: the cluster resampled for the 95% intervals of the transfer analysis (and the unit held out in Supplementary Fig. 11) |
+| `city` | municipality: the cluster resampled for the 95% intervals of the transfer analysis |
 | `site_type` | `storm_sewer` or `storm_sewer (road-dominated)` |
 | site-information variables | names and units as in `nsqd_site_table.csv`; available in the Netherlands: drainage area (STOWA site descriptions), population density and poverty rate (Statistics Netherlands, Kerncijfers wijken en buurten: neighbourhood for `tract_`, municipality for `county_`; poverty rate = share of households at or below 101% of the social minimum) and the river field and laboratory variables (Rijkswaterstaat); the other columns are empty |
 | `local_<p>_log_smc`, `local_<p>_events` | observed ln SMC and number of events of pollutant `<p>` at the site (TN = Kjeldahl N) |
@@ -146,7 +146,7 @@ catchments of upper Dandenong Creek (2019-2020; Prodanovic et al. 2022), which a
 
 | file | content |
 |---|---|
-| `rgoj_site_rows.csv` | one row per Melbourne site (the McCarthy et al. sites and the Dandenong Creek sites RG, OJ): the site-information variables available there (names and units as in `nsqd_site_table.csv`) |
+| `rgoj_site_rows.csv` | one row per upper Dandenong Creek site (RG, OJ; the McCarthy et al. sites are in `melbourne_site_table.csv`): `site`, the site-information variables available there (names and units as in `nsqd_site_table.csv`) and `local_<p>_log_smc`, `local_<p>_events` for TSS, TN and TP (columns as in `melbourne_site_table.csv`) |
 | `dandenong_events.csv` | one row per Dandenong Creek event: `site`, `event`, `date`, `method` (EMC of a composite sample, flow-weighted mean of discrete samples, or unweighted mean where no flow record exists), `samples`, `discrete_cover`, and the EMCs of TSS, TP, TN (mg/L) and Cu, Pb, Zn (µg/L) |
 
 Without these files the transfer analysis (`scripts/3_transfer/part3_transfer_*.py`) runs for the Netherlands only,
@@ -168,7 +168,7 @@ Data 1 is built from these files (`scripts/4_new_regions/build_supp_data1.py`).
 | file | content |
 |---|---|
 | `clean_levels_v5.csv` | one row per source and pollutant (274 rows, 232 used): `id` (row of the compilation), `country`, `pollutant`, `value` (mg/L or µg/L), `stat` (`mean`, `median`, `geomean`, `default`, `range_mid`), `source`, `flag_us` (1 = derived from US data, e.g. NURP), `include` (1 = used), `why` (reason when not used) |
-| `Country_values_and_sources_v5.xlsx` | the same values with the quotes, units and sampling details as reported in each source, and the values excluded with the reason |
+| `Country_values_and_sources_v5.xlsx` | the same values with the quotes, units and sampling details as reported in each source (sheet `Values used`), and the values excluded with the reason (sheet `Values excluded`); the national levels, country term and leave-one-country-out check are in Supplementary Data 1 |
 
 ### Sweden and literature levels (`new_regions/regions/`)
 

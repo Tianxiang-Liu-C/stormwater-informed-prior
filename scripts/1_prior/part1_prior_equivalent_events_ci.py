@@ -11,7 +11,7 @@ give the monitoring-only errors; the prior error is ln(prediction / full-record 
 sites are resampled with replacement, the F90 (precision.spread) of monitoring only and of each prior is recomputed
 from the resampled sites only, and k_eq (k_eq_factor of part1_prior_equivalent_events.py; for monitoring only, the
 events to the target precision) is re-derived with the same log-k interpolation.
-Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (Supplementary Fig. 6 and Table 3)."""
+Output: <OUTPUT_ROOT>/geo_smc/part1_prior_equivalent_events_ci.csv (Supplementary Fig. 6 and Table 4)."""
 import sys
 from pathlib import Path
 

@@ -1,5 +1,6 @@
-"""Events needed in the new regions with monitoring only and with each prior (Fig. 4, Supplementary Fig. 7,
-Supplementary Table 4; Methods, 'Transferring the prior to new regions'); step 16b of the release (README).
+"""Events needed in the new regions with monitoring only and with each prior, in the earlier transfer analysis (not
+in the paper; its outputs feed step 17, whose transfer_five_approaches.csv is read by the new-region analysis, step
+28); step 16b of the release (README).
 
 Each target site is held out in turn (part3_transfer_priors.py). Priors, within-site variance R and prior variance P0:
   No local data      prior 2 without local data; R from the NSQD; P0 = NSQD 'Regional model (new state)' (the model
@@ -11,17 +12,18 @@ Each target site is held out in turn (part3_transfer_priors.py). Priors, within-
                      shrunk towards NSQD 'State mean'
 As in the NSQD (part2_full_record.py), k = 1..30 events are drawn with replacement at every site (1,000 draws per k,
 one run with seed part3_events_by_method.SEED) and combined with each prior by the Kalman filter (Q = 0); the events
-needed follow from the pooled 90% interval of the estimate / observed SMC (part3_events_by_method.needed). 95%
+needed follow from the target precision, 90% of the pooled estimates within a factor of 1.62 of the observed SMC
+(part3_events_by_method.needed). 95%
 intervals: 500 paired cluster-bootstrap resamples over the same draws (Dutch cities, Melbourne sites; the same
 resample for all approaches).
 Outputs (<OUTPUT_ROOT>/part3_generalization):
   transfer_five_approaches_seeds_boots.pkl   events needed ('ks': one value per region, pollutant and approach, in a
                                              list), events needed in each resample ('boots') and the numbers of sites
-                                             and clusters ('meta'); Supplementary Fig. 7 and Table 4
-  fig4_transfer_events.csv                   Fig. 4: events needed and the 95% interval of the 500 resamples, for
+                                             and clusters ('meta'); read by plot_si_transfer_five_approaches.py (step 17)
+  fig4_transfer_events.csv                   earlier Fig. 4 design (plot_fig4_transfer_events.py; not in the paper): events needed and the 95% interval of the 500 resamples, for
                                              monitoring only, prior 2 without local data and prior 2 retrained with
                                              other local sites
-Printed: the share of events saved (100 (k_mon - k) / k_mon) per combination and its median (Results).
+Printed: the share of events saved (100 (k_mon - k) / k_mon) per combination and its median.
 """
 import pickle
 import sys

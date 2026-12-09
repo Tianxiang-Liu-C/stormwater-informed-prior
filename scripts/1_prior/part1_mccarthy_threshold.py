@@ -3,7 +3,8 @@ our reproduction of their Melbourne analysis).
 
 SMC = total load / total volume = sum(EMC_i V_i) / sum(V_i), original scale.
 For k events drawn with replacement from a site's record, the estimate is the volume-weighted mean of the drawn
-EMCs; ratio = estimate / full-record SMC; k* = first k whose 90% ratio interval (p95 - p05) is < 1.0.
+EMCs; ratio = estimate / full-record SMC; k* = first k at which 90% of the ratios lie within a factor
+of 1.62 of 1 (precision.spread < precision.TARGET; src/precision.py).
 k_geo: the same criterion for the geometric-mean SMC exp(mean ln EMC) (the SMC definition used in the paper).
 Volumes: NSQD event runoff depth (Runoff_mm; drainage area is constant within a site, so depth is proportional to
 volume). Only sites where every event has runoff are used for the volume-weighted version.

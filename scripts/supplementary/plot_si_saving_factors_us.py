@@ -5,7 +5,7 @@ a, against the prior's error (noise-corrected RMSE of ln SMC), with the prior va
    equal to the actual error (as in Fig. 3); line, theory 1 - (sigma*/RMSE)^2.
 b, the same fraction against the stated prior variance relative to the actual squared error (P0 multiplied by
    0.25-4; same sites, event draws and errors); dashed, monitoring only; black dashed, asymmetric fit
-   (written to <NAME>_bfit_events.csv and drawn again in Supplementary Fig. 10b, plot_si_what_sets_saving.py; an older
+   (written to <NAME>_bfit_events.csv and drawn again by plot_si_what_sets_saving.py, not in the final SI; an older
    fit to the events needed minus the theory in a is written to <NAME>_bfit.csv).
 c, both together: observed against the theory f_needed(a, b), a = MSE/sigma*^2, b = stated/actual; line, 1:1.
 

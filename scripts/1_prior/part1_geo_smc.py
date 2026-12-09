@@ -2,8 +2,9 @@
 
 SMC = geometric mean of a site's EMCs (mean ln EMC; the median of the approximately lognormal EMC distribution and
 the quantity estimated by the Kalman update in Part 2); modelled and evaluated on the ln scale.
-Threshold k*_p = median over sites (>= 15 events) of the first k whose 90% ratio interval (k-event / full-record
-geometric-mean SMC, events drawn with replacement) is narrower than 1.0 (McCarthy criterion;
+Threshold k*_p = median over sites (>= 15 events) of the first k at which 90% of the k-event / full-record
+geometric-mean SMC ratios (events drawn with replacement) lie within a factor of 1.62 (adapted from McCarthy et al.;
+src/precision.py;
 part1_mccarthy_threshold.py, column k_geo), rounded up. A site has an SMC for pollutant p only if it has >= k*_p
 events; this applies to training and evaluation sites and to co-pollutant inputs.
 

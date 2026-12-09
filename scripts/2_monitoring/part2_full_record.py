@@ -14,11 +14,12 @@ mean(pred - obs)^2 - mean(R / n). Both are estimated leave-one-site-out over the
 settings used for site i come from the other evaluated sites only, so no site informs its own prior weight, and the
 weight reflects the prior's error on long-record sites. (An earlier version used the shorter-record sites, whose
 larger prior errors under-weighted the prior and made the first monitored event widen the interval.)
-Criterion (McCarthy): 90% interval of estimate / reference (pooled over sites and draws) narrower than 1.0.
+Criterion (adapted from McCarthy): 90% of the estimates (pooled over sites and draws) within a factor of 1.62 of the
+reference (precision.spread < precision.TARGET).
 k_needed = first k meeting it (also a log-k interpolated value); 0 if the prior alone already meets it. Coverage: share of draws whose 90% posterior interval
 mu_k +- 1.645 sqrt(P_k), P_k = 1 / (1/P0 + k/R), contains the reference.
 Outputs (<OUTPUT_ROOT>/part2_full_record): part2_full_record_summary.csv and part2_full_record_curves.csv (Fig. 3;
-Supplementary Figs 5 and 13, Tables 3 and 8).
+Supplementary Figs 5 and 9, Tables 4 and 11).
 """
 import sys
 from pathlib import Path

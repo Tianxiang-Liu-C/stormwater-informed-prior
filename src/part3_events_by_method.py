@@ -5,12 +5,12 @@ Import-only: trimmed from the authors' part3_events_by_method.py to the parts th
   NU              shrinkage of the prior variance towards its NSQD value, P0 = lam P0_local + (1 - lam) P0_ref with
                   lam = m / (m + NU) (m = number of other local sites; part3_transfer.strict_prior)
   OUT             folder with the inputs and outputs of the new-region analyses (config.P3_DIR)
-  needed          events needed to reach the target precision from a curve of 90% interval widths
+  needed          events needed to reach the target precision from a curve of spreads (precision.spread)
   event_tables    ln EMC of every event at the new-region sites (Netherlands, Melbourne)
 Kalman (Q = 0) on ln EMC with the within-site variance R and the prior variance P0 set in part3_transfer.py (priors
 without other local sites: both from the NSQD; with other local sites: R from the other local sites, P0 from their
-errors shrunk towards the NSQD value). Reference = mean ln EMC of all events at the site. Criterion: pooled 90%
-interval of estimate / reference narrower than 1.0 (see needed()). The draws are those of the NSQD analysis
+errors shrunk towards the NSQD value). Reference = mean ln EMC of all events at the site. Criterion: 90% of the pooled
+estimates within a factor of 1.62 of the reference (precision.spread < precision.TARGET; see needed()). The draws are those of the NSQD analysis
 (part2_full_record.py): k = 1..30 events, 1,000 draws per k, one run.
 """
 import numpy as np
@@ -24,10 +24,11 @@ OUT = config.P3_DIR
 
 
 def needed(width, prior_err=None):
-    """Events needed = the number of events from which the 90% interval stays below 1.0 (Methods), k = 0 being the
-    prior alone; log-k interpolated. A prior that meets the target alone counts 0 only if the interval also stays
-    below 1.0 as events are added; one that is outweighted by the first noisy events is counted from where the interval
-    is back below the target. part2_full_record.py (first k below 1.0, 0 when the prior alone meets the target) gives
+    """Events needed = the number of events from which the spread stays below precision.TARGET (90% within a factor of
+    1.62; Methods), k = 0 being the prior alone; log-k interpolated. A prior that meets the target alone counts 0 only
+    if the spread also stays below the target as events are added; one that is outweighted by the first noisy events is
+    counted from where the spread is back below the target. part2_full_record.py (first k below the target, 0 when the
+    prior alone meets the target) gives
     the same NSQD results, because there every width curve falls monotonically and no prior that meets the target
     alone is pushed above it by the first events."""
     width = np.asarray(width, float)                     # spread per k (precision.spread)

@@ -3,7 +3,7 @@ supplementary figure on what sets the saving). Same sites, event draws (part2_fu
 leave-one-site-out R_i and P0_i as Fig. 3; only P0_i is multiplied by m in {0.25, 0.5, 0.75, 1, 1.5, 2, 4}.
 Output: <OUTPUT_ROOT>/part2_full_record/part2_p0_scaling.csv with, per pollutant, prior and m: k_mon, k_pri, the
 noise-corrected prior MSE (mean e0^2 minus the mean sampling variance of the references), b = mean(m P0_i)/MSE and
-a = MSE/sigma*^2 (Supplementary Fig. 9)."""
+a = MSE/sigma*^2 (Supplementary Fig. 7)."""
 import sys
 from pathlib import Path
 
