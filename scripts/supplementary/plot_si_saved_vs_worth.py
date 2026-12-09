@@ -25,7 +25,7 @@ LEVELS = ["National mean", "Background", "Background + co-monitored"]
 APP = dict(zip(LEVELS, ["National-mean prior", "Background prior", "Co-monitored prior"]))
 COL = dict(zip(LEVELS, [C.NATIONAL, C.BACKGROUND, "#C0392B"]))
 LAB = dict(zip(LEVELS, ["Prior 1: NSQD national mean", "Prior 2: site information (no co-pollutants)",
-                        "Prior 3: site information"]))
+                        "Prior 3: full site information"]))
 
 
 def main():

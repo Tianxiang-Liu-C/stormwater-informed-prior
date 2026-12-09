@@ -3,34 +3,37 @@ written to config.SI_DIR (default <OUTPUT_ROOT>/SI). Uses existing outputs only 
 --pptx: also write SI_draft.pptx (one item per slide with its caption; needs python-pptx and Pillow).
 
 File names and the caption numbers written by this script follow the numbering used while the SI was drafted; the
-final SI was renumbered by order of first citation (Supplementary Fig. 6-11 and 13-15 and Tables 3-6 and 8 changed).
+final SI was renumbered by order of first citation, and some drafted items were left out. The final SI items and the
+scripts behind them are listed in README.md (section "Paper items and scripts", Supplementary Information).
   file (this script)                      final SI item          built by
   Table_S1_data                           Table 1                t_data (site counts of the new regions from
                                                                  fig4_transfer_events.csv)
   Table_S2_variables                      Table 2                t_vars
-  Table_S4_equivalent_events              Table 3                t_keq
-  Table_S5_events_new_regions             Table 4                t_fig5 (transfer_five_approaches.csv)
-  Table_S10_within_group_attribution      Table 5                t_within
-  Table_S8_joint_assimilation             Table 6                t_multi
-  Table_S7_time_order                     Table 7                t_drift
-  Table_S3_coverage                       Table 8                t_coverage
+  Table_S4_equivalent_events              Table 4 (top block;    t_keq
+                                          bottom block from
+                                          part2_grouped_cv.py)
+  Table_S10_within_group_attribution      Table 10               t_within
+  Table_S3_coverage                       Table 11               t_coverage
+  Table_S5_events_new_regions             not in the final SI    t_fig5 (transfer_five_approaches.csv)
+  Table_S8_joint_assimilation             not in the final SI    t_multi
+  Table_S7_time_order                     not in the final SI    t_drift
   Fig_S1_site_map                         Fig. 1                 f_map
   Fig_S2_predicted_vs_observed            Fig. 2                 f_scatter
   Fig_S3_groups_by_pollutant              Fig. 3                 f_groups
   Fig_S4_marginal_gain_by_pollutant       Fig. 4                 f_groups
   Fig_S5_assimilation_all_pollutants      Fig. 5                 f_assim
-  Fig_S13_prior_worth                     Fig. 6                 f_worth (plot_fig3_prior_then_assimilation.py
-                                                                 --nofill --worth)
-  Fig_S18_transfer_five_approaches        Fig. 7                 plot_si_transfer_five_approaches.py
-  Fig_S15_prior_error_new_regions         Fig. 8                 plot_si_prior_error_new_regions.py
-  Fig_S16_what_sets_saving_usa            Fig. 9                 plot_si_saving_factors_us.py
-  Fig_S17_what_sets_saving_new_regions    Fig. 10                plot_si_what_sets_saving.py
-  Fig_S14_local_sites_crossover           Fig. 11                f_crossover
-  Fig_S12_within_group_attribution        Fig. 12                f_within (plot_within_group_bubbles.py --all)
-  Fig_S8_gain_and_sd                      Fig. 13                f_gain
-  Fig_S6_single_site                      Fig. 14                f_single
-  Fig_S7_accuracy_crps                    Fig. 15                f_accuracy
-The captions of Fig_S15-S18 (already in the final numbering) are read from captions/ next to this script."""
+  Fig_S16_what_sets_saving_usa            Fig. 7                 plot_si_saving_factors_us.py
+  Fig_S12_within_group_attribution        Fig. 8                 f_within (plot_within_group_bubbles.py --all)
+  Fig_S8_gain_and_sd                      Fig. 9                 f_gain
+  Fig_S13_prior_worth                     not in the final SI    f_worth (final Fig. 6 is plot_si_prior_worth_six.py)
+  Fig_S18_transfer_five_approaches        not in the final SI    plot_si_transfer_five_approaches.py
+  Fig_S15_prior_error_new_regions         not in the final SI    plot_si_prior_error_new_regions.py
+  Fig_S17_what_sets_saving_new_regions    not in the final SI    plot_si_what_sets_saving.py
+  Fig_S14_local_sites_crossover           not in the final SI    f_crossover
+  Fig_S6_single_site                      not in the final SI    f_single
+  Fig_S7_accuracy_crps                    not in the final SI    f_accuracy
+Final Supplementary Tables 3 and 5-9 come from other scripts (README.md). The captions of Fig_S15-S18 are read from
+captions/ next to this script."""
 import sys
 from pathlib import Path
 
@@ -61,7 +64,7 @@ LEVELS = ["National mean", "Background", "Background + co-monitored"]
 APP = dict(zip(LEVELS, ["National-mean prior", "Background prior", "Co-monitored prior"]))
 COL = dict(zip(LEVELS, [NAT, BG, CO]))
 LAB = dict(zip(LEVELS, ["Prior 1: NSQD national mean", "Prior 2: site information (no co-pollutants)",
-                        "Prior 3: site information"]))
+                        "Prior 3: full site information"]))
 GN = ["G1", "G2", "G3", "G4", "G5", "G6"]
 GLAB = {"G1": "Landscape", "G2": "Socioeconomic", "G3": "River field", "G4": "River laboratory",
         "G5": "Cross-class co-pollutants", "G6": "Same-class co-pollutants"}
@@ -749,6 +752,7 @@ def f_saving():
 
 def t_within():
     m = pd.read_csv(G.OUT / "part1_within_group_shapley.csv")
+    m["item"] = m["item"].replace({"Conductance": "Specific conductance"})   # same name as Supplementary Table 2
     name = {"G1": "Landscape", "G2": "Socioeconomic", "G3": "River field", "G4": "River laboratory",
             "G5": "Cross-class co-pollutants", "G6": "Same-class co-pollutants"}
     rows = []

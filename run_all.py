@@ -24,6 +24,8 @@ STEPS = dict([
     ('7', S('scripts/2_monitoring/part2_full_record.py')),
     ('7b', S('scripts/2_monitoring/part2_prior_worth_ci.py')),
     ('7c', S('scripts/2_monitoring/part2_saved_ci.py', '--jobs=6')),
+    ('7d', S('scripts/2_monitoring/part2_grouped_cv.py')),
+    ('7e', S('scripts/2_monitoring/part2_pooled_ci.py', '--jobs=8')),
     ('8a', S('scripts/2_monitoring/part2_multipollutant.py')),
     ('8b', S('scripts/2_monitoring/part2_multipollutant.py', '--national')),
     ('9', S('scripts/2_monitoring/part2_kalman_drift.py')),

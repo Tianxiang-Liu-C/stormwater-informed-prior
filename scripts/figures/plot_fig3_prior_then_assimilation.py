@@ -50,7 +50,7 @@ COPRIOR = "#C0392B"
 COL = dict(zip(LEVELS, [C.NATIONAL, C.BACKGROUND, COPRIOR]))
 TXT = dict(zip(LEVELS, ["#6E6E6E", C.BACKGROUND, COPRIOR]))
 LAB = dict(zip(LEVELS, ["Prior 1: NSQD national mean", "Prior 2: site information (no co-pollutants)",
-                        "Prior 3: site information"]))  # numbered as in Supplementary Figs 9 and 10
+                        "Prior 3: full site information"]))  # numbered as in Supplementary Figs 9 and 10
 DY = dict(zip(LEVELS, [0.25, 0.0, -0.25]))
 EX = "TSS"
 XMAX, KPLOT = 13, 16

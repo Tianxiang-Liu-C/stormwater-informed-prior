@@ -1,4 +1,4 @@
-"""Supplementary Fig. 9 (file name Fig_S16_..., the numbering before the final SI order): what sets the events a prior
+"""Supplementary Fig. 7 (file name Fig_S16_..., the numbering before the final SI order): what sets the events a prior
 saves at NSQD sites (USA). Events needed to reach the target with a prior, as a fraction of those with monitoring only.
 
 a, against the prior's error (noise-corrected RMSE of ln SMC), with the prior variance stated to the Kalman filter
@@ -39,7 +39,7 @@ SIG2 = (np.arcsinh(0.5) / 1.6449) ** 2                      # sigma*^2: target-i
 COL = {"National-mean prior": C.NATIONAL, "Background prior": C.BACKGROUND, "Co-monitored prior": "#C0392B"}
 LAB = {"National-mean prior": "Prior 1: NSQD national mean",
        "Background prior": "Prior 2: site information (no co-pollutants)",
-       "Co-monitored prior": "Prior 3: site information"}
+       "Co-monitored prior": "Prior 3: full site information"}
 MK = {"TSS": "o", "TN": "s", "TP": "^", "Cu": "D", "Pb": "v", "Zn": "P"}
 MS = {"TSS": 4.0, "TN": 3.6, "TP": 4.2, "Cu": 3.4, "Pb": 4.2, "Zn": 4.2}
 

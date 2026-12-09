@@ -3,7 +3,7 @@ Columns are variables grouped by information group, rows are pollutants. Bubble 
 variable's contribution to the group gain in NSE (Shapley over refitted models, averaged over the 32 contexts as in
 Fig. 2b); filled = positive, open = negative. Default: the four background groups (full width);
 --all adds the two co-pollutant groups (columns blank where a pollutant is not a co-pollutant of that class).
-Supplementary Fig. 12 = --all. Output: <FIG_DIR>/fig_within_group_bubbles[_all].png/pdf."""
+Final Supplementary Fig. 8 = --all. Output: <FIG_DIR>/fig_within_group_bubbles[_all].png/pdf."""
 import sys
 from pathlib import Path
 
@@ -37,6 +37,7 @@ def area(v):
 def main():
     plt.rcParams.update({"font.family": "Arial", "font.size": 7})
     m = pd.read_csv(G.OUT / "part1_within_group_shapley.csv")
+    m["item"] = m["item"].replace({"Conductance": "Specific conductance"})   # same name as Supplementary Table 2
     cols, x, spans = [], 0.0, {}
     for g in ["G1", "G2", "G3", "G4"]:
         items = m[m.group.eq(g)].groupby("item", sort=False).phi.mean().sort_values(ascending=False).index

@@ -30,7 +30,7 @@ GROUP = {"G1": "Landscape", "G2": "Socioeconomic", "G3": "River field", "G4": "R
          "G5": "Cross-class co-pollutants", "G6": "Same-class co-pollutants"}
 PRIOR = {"Monitoring only": "Monitoring only", "National-mean prior": "Prior 1: NSQD national mean",
          "Background prior": "Prior 2: site information (no co-pollutants)",
-         "Co-monitored prior": "Prior 3: site information"}
+         "Co-monitored prior": "Prior 3: full site information"}
 LEVEL = {"National mean": "National-mean prior", "Background": "Background prior",
          "Background + co-monitored": "Co-monitored prior"}
 A4 = {"Monitoring only": "Monitoring only",

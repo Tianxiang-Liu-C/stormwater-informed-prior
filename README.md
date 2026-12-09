@@ -56,7 +56,7 @@ All file locations are in `config.py`. Each can be set with an environment varia
 | `NATURAL_EARTH` | `DATA_ROOT/natural_earth` | map boundaries |
 | `NL_DIR` | `DATA_ROOT/netherlands` | Dutch (STOWA) samples and site table |
 | `MELB_DIR` | `DATA_ROOT/melbourne` | Melbourne and Dandenong Creek tables (on request) |
-| `OUTPUT_ROOT` | `./outputs` | analysis outputs (CSV), in `mccarthy/`, `geo_smc/`, `part2_full_record/`, `part3_generalization/`, `new_regions/`, `prior3/` |
+| `OUTPUT_ROOT` | `./outputs` | analysis outputs (CSV), in `mccarthy/`, `geo_smc/`, `part2_full_record/`, `grouped_cv/`, `part3_generalization/`, `new_regions/`, `prior3/` |
 | `FIG_DIR` | `OUTPUT_ROOT/figures` | figures (PNG, PDF) |
 | `SI_DIR` | `OUTPUT_ROOT/SI` | Supplementary Information build |
 
@@ -76,6 +76,8 @@ Runtimes: Windows 11 laptop (Intel i9-12900H, 14 cores, 16 GB).
 | 5 | `scripts/1_prior/part1_prior_equivalent_events.py` | `geo_smc/part1_prior_equivalent_events.csv`, `part1_monitoring_only_curves.csv` | 5 s |
 | 6 | `scripts/1_prior/part1_prior_equivalent_events_ci.py` | `geo_smc/part1_prior_equivalent_events_ci.csv` | 3 min |
 | 7 | `scripts/2_monitoring/part2_full_record.py`, then `part2_prior_worth_ci.py` and `part2_saved_ci.py` | `part2_full_record/part2_full_record_summary.csv`, `_curves.csv`; `part2_prior_worth_ci.csv`; `part2_saved_ci.csv` (site-bootstrap intervals of the other rows of Supplementary Table 4) | 5 s + 1 min + 15 min (6 workers) |
+| 7d | `scripts/2_monitoring/part2_grouped_cv.py` (runs step 2 again with whole cities and whole states held out) | `grouped_cv/grouped_cv_events.csv`, `grouped_cv_pooled.csv` (events saved with whole sites, cities or states held out: Supplementary Table 4, bottom block) | 9 min |
+| 7e | `scripts/2_monitoring/part2_pooled_ci.py --jobs=N` | `part2_full_record/part2_pooled_ci.csv` (95% intervals of the events saved over the six pollutants, Results) | 15 min (8 workers) |
 | 8 | `scripts/2_monitoring/part2_multipollutant.py`, then with `--national` | `part2_full_record/part2_multipollutant_summary[_national].csv`, `_curves` | 2 x 75 s |
 | 9 | `scripts/2_monitoring/part2_kalman_drift.py` | `part2_full_record/part2_kalman_drift_summary.csv`, `_q.csv` | 4 s |
 | 10 | `scripts/2_monitoring/part2_accuracy_crps.py` | `part2_full_record/part2_accuracy_crps_curves.csv` | 5 s |
@@ -110,6 +112,7 @@ Main text
 | Fig. 1 (framework; assembled in Visio) | `fig1_scatter_inset.py` (scatter, prior curve), `fig1_curves_panel_b.py`, `fig1_curves_panel_c.py` (schematic curves) | `part1_geo_smc.py`, `part2_full_record.py` |
 | Fig. 2 (information groups) | `plot_information_groups_rmse.py --nse` | `part1_information_groups.py` |
 | Fig. 3 (prior combined with monitoring) | `plot_fig3_prior_then_assimilation.py --f90 --nofill --cd --ticks1 --dots --shade=inside --stated0` | `part2_full_record.py` |
+| Results: events saved over the six pollutants and their 95% intervals (15%, 26%, 33%) | text | `part2_full_record.py` (point values), `part2_pooled_ci.py` (intervals) |
 | Fig. 4 (new regions) | `fig4_new_regions/fig4_v43.py` | `run_new_regions.py` (Fig. 4 data pack, Supplementary Table 6 values) |
 | Source data of Figs 1-4 | `make_source_data.py` (Figs 1-3), `fig4_new_regions/make_source_data_fig4.py` (Fig. 4) | the inputs of each figure script |
 
@@ -128,7 +131,7 @@ Supplementary Information
 | Supplementary Table 1 (sites and events) | `make_si.py` (`t_data`), new-region columns from the region inputs | `part1_mccarthy_threshold.py`, `part1_geo_smc.py`, `part2_full_record.py`, `data/new_regions`, `data/netherlands` |
 | Supplementary Table 2 (variables in each information group) | `make_si.py` (`t_vars`) | `src/part1_layers_landuse_pct.py`, `src/part1_v3_conditional_value.py` |
 | Supplementary Table 3 (ranking of sites within held-out states) | `prior3/rank_prior3_current.py`, `rank_prior3.py`, `nse_earlier.py` | `part1_geo_smc.py` |
-| Supplementary Table 4 (worth of each prior) | `make_si.py` (`t_keq`) | `part2_prior_worth_ci.py`, `part2_saved_ci.py`, `part2_full_record.py` |
+| Supplementary Table 4 (worth of each prior; bottom block, events saved with whole sites, cities or states held out) | `make_si.py` (`t_keq`); bottom block from `grouped_cv/grouped_cv_events.csv` | `part2_prior_worth_ci.py`, `part2_saved_ci.py`, `part2_full_record.py`, `part2_grouped_cv.py` |
 | Supplementary Tables 5-8 (country term; events needed in the new regions; site information there; the priors) | `4_new_regions/si_plan/build_tables_v2.py` | `run_new_regions.py` |
 | Supplementary Table 9 (prior 3 with co-pollutants from earlier storms) | `prior3/p3_savings_earlier.py` | `part2_full_record.py` |
 | Supplementary Table 10 (contribution of each variable) | `make_si.py` (`t_within`) | `part1_within_group_shapley.py` |
