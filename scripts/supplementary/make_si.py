@@ -820,7 +820,10 @@ def slides():
 
 
 def main():
-    t_data(); t_vars(); t_coverage(); t_keq(); t_fig5(); t_drift(); t_multi(); t_within()
+    t_data(); t_vars(); t_coverage(); t_keq()
+    if (D3 / "transfer_five_approaches.csv").exists():      # earlier transfer analysis (needs the Melbourne data)
+        t_fig5()
+    t_drift(); t_multi(); t_within()
     f_map(); f_scatter(); f_groups(); f_assim(); f_single(); f_accuracy(); f_gain(); f_within(); f_worth(); f_crossover()
     f_saving()
     if "--pptx" in sys.argv:                            # optional slide deck of all items (python-pptx, Pillow)

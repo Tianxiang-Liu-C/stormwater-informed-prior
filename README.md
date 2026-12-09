@@ -99,9 +99,9 @@ Runtimes: Windows 11 laptop (Intel i9-12900H, 14 cores, 16 GB).
 | 26 | `scripts/figures/fig1_scatter_inset.py`, `fig1_curves_panel_b.py`, `fig1_curves_panel_c.py` | Fig. 1 parts in `FIG_DIR/fig1_parts` | 4 s |
 | 27 | `scripts/figures/make_source_data.py` | Source data of Figs 1-3 (one Excel file per figure, one sheet per panel) in `OUTPUT_ROOT/source_data` | 2 s |
 
-Steps 1-27 except 16 run with public data. Step 16 needs the Melbourne data for its Melbourne rows (without them it
-runs for the Netherlands only); steps 28 and 30 need the Melbourne and Dandenong Creek tables (data/README.md,
-section 3).
+Without the Melbourne and Dandenong Creek tables (data/README.md, section 3), step 16 runs for the Netherlands only
+and steps 17, 18, 20, 23, 28 and 30 (the earlier transfer figures and the new-region analysis) stop with an error;
+`python run_all.py all --keep-going` runs all the other steps with the public data.
 
 ## Paper items and scripts
 

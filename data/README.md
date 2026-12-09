@@ -150,7 +150,8 @@ catchments of upper Dandenong Creek (2019-2020; Prodanovic et al. 2022), which a
 | `dandenong_events.csv` | one row per Dandenong Creek event: `site`, `event`, `date`, `method` (EMC of a composite sample, flow-weighted mean of discrete samples, or unweighted mean where no flow record exists), `samples`, `discrete_cover`, and the EMCs of TSS, TP, TN (mg/L) and Cu, Pb, Zn (µg/L) |
 
 Without these files the transfer analysis (`scripts/3_transfer/part3_transfer_*.py`) runs for the Netherlands only,
-and the new-region analysis does not run; all NSQD and Netherlands steps run without them.
+and steps 17, 18, 20, 23, 28 and 30 of README.md (the earlier transfer figures and the new-region analysis) do not
+run; all other steps run without them (`python run_all.py all --keep-going`).
 
 ## 4. Natural Earth
 
