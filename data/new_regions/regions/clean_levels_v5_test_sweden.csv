@@ -265,7 +265,7 @@ N75,New Zealand,Cu,15.0,median,"NZ residential sites (66 site rows, 707 samples)
 N76,New Zealand,Pb,2.3,median,"NZ residential sites (62 site rows, 99 samples), total Pb",0,1,
 N62-70,Netherlands,Pb,3.9,mean,Almere 2013-2014 (STOWA/RIONED report),0,0,published by STOWA; likely in the STOWA database (test data)
 N8-11,Sweden,TN,2.5,mean,Nordic 1970s compilation,0,0,multi-country Nordic compilation
-N83-85,Argentina,Zn,410.0,median,Buenos Aires? 3 grab events,0,0,"grab samples, fraction (total or dissolved) not stated, mostly below detection"
+N83-85,Argentina,Zn,410.0,median,"Mendoza, 3 grab events",0,0,"grab samples, fraction (total or dissolved) not stated, mostly below detection"
 N22,Brazil,TP,,range_mid,"Riacho Fundo, Brasilia",0,0,only a range of event EMCs read from a figure
 P1,Saudi Arabia,TSS,174.5,median,"Ishaq & Alassar 1999, Dhahran urban watershed, 12 storm composites 1984-86 (Table 2, read from PDF)",0,1,
 P1,Saudi Arabia,TN,4.73,median,same; TN = TKN + nitrate-N per storm,0,1,
